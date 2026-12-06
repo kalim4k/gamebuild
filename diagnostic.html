@@ -423,13 +423,18 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
    ══════════════════════════════════════════════════════════ */
 var LIEN_PAIEMENT = "https://kgpqinxc.mychariow.shop/prd_iiq2laak/checkout";
 var LIEN_CHAINE   = "https://www.whatsapp.com/channel/0029Vb8XIsmFnSzD0G0r5a2G";
-var PORTES_FERMEES = false;  /* true : le groupe est temporairement fermé (du 18 au 22/11/2026) */
+/* Dernier lancement de 2026 : portes fermées du samedi 12/12 à 23 h 59 au
+   mercredi 16/12 à 13 h, heure de Lomé (mêmes dates que api/_membres.mjs). */
+var FERMETURE_LANCEMENT = ["2026-12-12T23:59:00Z", "2026-12-16T13:00:00Z"];
+var PORTES_FERMEES = (function (t) {  /* true : le groupe est temporairement fermé */
+  return t >= Date.parse(FERMETURE_LANCEMENT[0]) && t < Date.parse(FERMETURE_LANCEMENT[1]);
+})(Date.now());
 /* L'ouverture limitée (jusqu'au mardi 24/11 à 23 h 59) : le prix affiché suit
    Chariow (/api/places). Au palier (ouverture.apres : 3 500 F puis 4 500 F depuis
    le 23/11), le groupe reste ouvert au prix suivant. Sans palier, quand l'ouverture
    est complète ou terminée, le diagnostic repasse en portes fermées. */
 var FIN_OUVERTURE = "2026-11-24T23:59:00Z";
-var TOTAL_DEPART  = "6 500 F";   /* le groupe et Jouable, à prévoir avant de se lancer */
+var TOTAL_DEPART  = "7 500 F";   /* le groupe et Jouable, à prévoir avant de se lancer */
 function montantDiag(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " F"; }
 try {
   fetch("/api/places").then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
@@ -439,9 +444,9 @@ try {
     if (Number.isFinite(p.prix)) { PRIX_GROUPE = montantDiag(p.prix); VALEUR_PIXEL = p.prix; TOTAL_DEPART = montantDiag(p.prix + 3000); }
   })["catch"](function () {});
 } catch (e) {}
-var PRIX_GROUPE   = "3 500 F";
+var PRIX_GROUPE   = "4 500 F";
 var PRIX_JOUABLE  = "3 000 F";
-var VALEUR_PIXEL  = 3500;     /* le prix du groupe, en F CFA, pour le pixel */
+var VALEUR_PIXEL  = 4500;     /* le prix du groupe, en F CFA, pour le pixel */
 
 (function () {
   "use strict";
@@ -1202,8 +1207,8 @@ var VALEUR_PIXEL  = 3500;     /* le prix du groupe, en F CFA, pour le pixel */
     });
     o.appendChild(ul);
     if (PORTES_FERMEES) {
-      o.appendChild(el("p", "o-ferme", "Les portes du groupe sont temporairement fermées."));
-      var suite = el("p", "o-jouable", "La réouverture sera annoncée sur la ");
+      o.appendChild(el("p", "o-ferme", "Les portes du groupe sont fermées jusqu'au mercredi 16 décembre à 13 h."));
+      var suite = el("p", "o-jouable", "Le dernier lancement de l'année sera annoncé sur la ");
       var lienChaine = el("a", null, "chaîne WhatsApp");
       lienChaine.href = LIEN_CHAINE;
       lienChaine.addEventListener("click", versChaine);

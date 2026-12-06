@@ -1,4 +1,14 @@
-/* Les bonus des 30 premiers membres, sur la page après achat (/bienvenue-r8m4t).
+/* Les bonus des premiers membres, sur la page après achat (/bienvenue-r8m4t).
+
+   Lancement de décembre 2026 : les bonus diminuent par paliers de places
+   (PALIERS dans _membres.mjs). Le palier est fixé quand le téléphone reçoit
+   son jeton (colonne palier de bonus_acces) : les 50 premiers ont les 6
+   bonus, les suivants moins. Les jetons des vagues de novembre (palier
+   vide) gardent leurs 2 bonus : le guide et les visuels.
+   Bonus du lancement : guide, fetes (les 10 jeux de fêtes), ebook (Attirer
+   des joueurs), visuels, jouable (le code de réduction Jouable, dans la
+   table reglages, clé « code-jouable »), relecture (le jeu relu par Kalim,
+   demandé sur WhatsApp avec le numéro de place).
 
    Bonus 1 : le guide PDF, rangé dans la base (table bonus_fichiers), jamais
              dans le dépôt, qui est public.
@@ -24,12 +34,13 @@
    POST {action: "generer", j, jeu}      -> lance les 5 images
    POST {action: "refaire", j, sorte}    -> refait une image
    GET  ?image=<id>[&dl=nom]             -> l'image (WebP)
-   GET  ?guide=1&j=                      -> le guide PDF */
+   GET  ?fichier=guide|fetes|ebook&j=    -> un PDF du palier (?guide=1 : le guide) */
 
 import { neon } from "@neondatabase/serverless";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import sharp from "sharp";
-import { lisProduit, bonusDe, BONUS_PLACES, BONUS_DEBUT } from "./_membres.mjs";
+import { lisProduit, bonusDe, BONUS_PLACES, BONUS_DEBUT, LANCEMENT, PALIERS, RETARD_BONUS,
+  phaseLancement, palierDe, placesAvec, departLancement } from "./_membres.mjs";
 
 const REFAITS_MAX = 2;          /* images refaites au choix du membre, en plus de la série */
 const ESSAIS_ECHEC = 3;         /* nouvelles tentatives gratuites quand Kie échoue */
@@ -42,6 +53,12 @@ const KIE = process.env.KIE_API || "https://api.kie.ai/api/v1";
 const SECRET = createHmac("sha256", process.env.HASH_SEL || process.env.DATABASE_URL || "bonus").update("gb-bonus-v2").digest();
 
 const SORTES = ["icone", "fond", "personnage", "objet", "obstacle"];
+const BONUS_NOVEMBRE = ["guide", "visuels"];  /* les jetons d'avant le lancement */
+const FICHIERS = {
+  guide: "Ton-jeu-en-ligne-etape-par-etape.pdf",
+  fetes: "10-jeux-de-fetes-prets-a-lancer.pdf",
+  ebook: "Attirer-des-joueurs-sur-ton-jeu.pdf"
+};
 const DETOUREES = new Set(["personnage", "objet", "obstacle"]);
 const NOMS_FICHIERS = { icone: "icone", fond: "fond", personnage: "personnage", objet: "objet", obstacle: "obstacle" };
 
@@ -68,6 +85,23 @@ function texte(v, min, max) {
   if (typeof v !== "string") return null;
   const t = v.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim();
   return t.length >= min ? t.slice(0, max) : null;
+}
+
+/* Les bonus d'un accès : ceux de son palier, ou ceux de novembre. */
+function bonusDuPalier(palier) {
+  return palier == null ? BONUS_NOVEMBRE : (PALIERS[palier] ? PALIERS[palier].bonus : []);
+}
+
+/* Le lancement est-il ouvert aux nouveaux jetons ? (avec un peu de retard permis) */
+function lancementOuvert(t = Date.now()) {
+  return t >= Date.parse(LANCEMENT.ouverture) && t < Date.parse(LANCEMENT.fin) + RETARD_BONUS;
+}
+
+async function reglage(cle) {
+  try {
+    const [r] = await sql`SELECT valeur FROM reglages WHERE cle = ${cle}`;
+    return r ? r.valeur : null;
+  } catch { return null; }
 }
 
 /* ---------- Le nombre de membres, gardé 30 s ---------- */
@@ -196,8 +230,9 @@ async function avance(venteId) {
 /* ---------- L'état d'un membre ---------- */
 
 async function etat(venteId) {
-  const [a] = await sql`SELECT jeu, refaits FROM bonus_acces WHERE vente_id = ${venteId}`;
+  const [a] = await sql`SELECT jeu, refaits, rang, palier FROM bonus_acces WHERE vente_id = ${venteId}`;
   if (!a) return null;
+  const liste = bonusDuPalier(a.palier);
   const lignes = await sql`SELECT DISTINCT ON (sorte) id, sorte, version, etat FROM bonus_images
                            WHERE vente_id = ${venteId} ORDER BY sorte, version DESC`;
   const echecs = await sql`SELECT sorte, count(*)::int AS n FROM bonus_images WHERE vente_id = ${venteId} AND etat = 'echec' GROUP BY sorte`;
@@ -212,7 +247,13 @@ async function etat(venteId) {
     images,
     refaitsRestants: Math.max(0, REFAITS_MAX - a.refaits),
     places: BONUS_PLACES,
-    visuels: !!CLE_KIE
+    visuels: !!CLE_KIE,
+    bonus: liste,
+    lancement: a.palier != null,
+    place: a.palier != null ? a.rang : null,
+    palierA: a.palier != null && PALIERS[a.palier] ? PALIERS[a.palier].a : null,
+    code: liste.includes("jouable") ? await reglage("code-jouable") : null,
+    code6: venteId.replace(/^m-/, "").slice(0, 6).toUpperCase()
   };
 }
 
@@ -250,11 +291,15 @@ export default async function handler(req, res) {
       const venteId = venteDuJeton(q.j);
       if (!venteId) { res.status(401).json({ erreur: "jeton" }); return; }
 
-      if (q.guide) {
-        const [f] = await sql`SELECT octets, type FROM bonus_fichiers WHERE nom = 'guide'`;
-        if (!f) { res.status(404).json({ erreur: "Le guide n'est pas encore en ligne." }); return; }
+      const nomFichier = q.guide ? "guide" : typeof q.fichier === "string" && FICHIERS[q.fichier] ? q.fichier : null;
+      if (nomFichier) {
+        const [a] = await sql`SELECT palier FROM bonus_acces WHERE vente_id = ${venteId}`;
+        if (!a) { res.status(401).json({ erreur: "jeton" }); return; }
+        if (!bonusDuPalier(a.palier).includes(nomFichier)) { res.status(403).json({ erreur: "Ce bonus n'est pas compris dans ta place." }); return; }
+        const [f] = await sql`SELECT octets, type FROM bonus_fichiers WHERE nom = ${nomFichier}`;
+        if (!f) { res.status(404).json({ erreur: "Ce bonus n'est pas encore en ligne." }); return; }
         res.setHeader("Content-Type", f.type);
-        res.setHeader("Content-Disposition", 'attachment; filename="Ton-jeu-en-ligne-etape-par-etape.pdf"');
+        res.setHeader("Content-Disposition", `attachment; filename="${FICHIERS[nomFichier]}"`);
         res.setHeader("Cache-Control", "private, max-age=3600");
         res.status(200).send(Buffer.from(f.octets));
         return;
@@ -277,6 +322,19 @@ export default async function handler(req, res) {
     if (corps.action === "ouvrir") {
       const p = await membres();
       if (!p) { res.status(503).json({ erreur: "indisponible" }); return; }
+      /* Pendant le lancement : le palier de la place. */
+      if (lancementOuvert()) {
+        const d = await departLancement(sql, p.membres);
+        if (d == null) { res.status(503).json({ erreur: "indisponible" }); return; }
+        const rang = Math.max(1, p.membres - d);
+        const palier = palierDe(rang);
+        if (palier < 0) { res.status(200).json({ ferme: true, place: rang }); return; }
+        const venteId = "m-" + randomBytes(8).toString("hex");
+        await sql`INSERT INTO bonus_acces (vente_id, rang, palier) VALUES (${venteId}, ${rang}, ${palier})`;
+        res.status(200).json({ jeton: jetonPour(venteId), ...(await etat(venteId)) });
+        return;
+      }
+      if (phaseLancement() !== "avant") { res.status(200).json({ ferme: true }); return; }
       const b = bonusDe(p);
       if (b.prises > b.places) { res.status(200).json({ ferme: true, places: b.places }); return; }
       const venteId = "m-" + randomBytes(8).toString("hex");
@@ -287,8 +345,9 @@ export default async function handler(req, res) {
 
     const venteId = venteDuJeton(corps.j);
     if (!venteId) { res.status(401).json({ erreur: "jeton" }); return; }
-    const [acces] = await sql`SELECT jeu, refaits FROM bonus_acces WHERE vente_id = ${venteId}`;
+    const [acces] = await sql`SELECT jeu, refaits, palier FROM bonus_acces WHERE vente_id = ${venteId}`;
     if (!acces) { res.status(401).json({ erreur: "jeton" }); return; }
+    if (!bonusDuPalier(acces.palier).includes("visuels")) { res.status(403).json({ erreur: "Les visuels ne sont pas compris dans ta place." }); return; }
     if (!CLE_KIE) { res.status(503).json({ erreur: "Le générateur n'est pas encore branché." }); return; }
 
     /* Créer la série de 5 images, une seule fois */
@@ -304,11 +363,19 @@ export default async function handler(req, res) {
       };
       const manque = Object.keys(jeu).filter((k) => !jeu[k]);
       if (manque.length) { res.status(400).json({ erreur: "champs", champs: manque }); return; }
-      const p = await membres();
-      const bp = p ? bonusDe(p) : null;
-      const plafond = (bp ? Math.min(bp.places, bp.prises) : BONUS_PLACES) + MARGE;
+      let plafond, debut;
+      if (acces.palier != null) {
+        /* Lancement : au plus une série par place qui a les visuels. */
+        plafond = placesAvec("visuels") + MARGE;
+        debut = LANCEMENT.ouverture;
+      } else {
+        const p = await membres();
+        const bp = p ? bonusDe(p) : null;
+        plafond = (bp ? Math.min(bp.places, bp.prises) : BONUS_PLACES) + MARGE;
+        debut = BONUS_DEBUT;
+      }
       /* Seulement les séries de la vague en cours : celles d'avant ne prennent pas les places des nouveaux. */
-      const [series] = await sql`SELECT count(*)::int AS n FROM bonus_acces WHERE jeu IS NOT NULL AND cree_le >= ${BONUS_DEBUT}::timestamptz`;
+      const [series] = await sql`SELECT count(*)::int AS n FROM bonus_acces WHERE jeu IS NOT NULL AND cree_le >= ${debut}::timestamptz`;
       if (series.n >= plafond) { res.status(429).json({ erreur: "complet" }); return; }
       const [pris] = await sql`UPDATE bonus_acces SET jeu = ${JSON.stringify(jeu)}::jsonb WHERE vente_id = ${venteId} AND jeu IS NULL RETURNING vente_id`;
       if (!pris) { res.status(409).json({ erreur: "deja" }); return; }

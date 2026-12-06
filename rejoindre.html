@@ -36,9 +36,13 @@
    affiche aucun. Pendant une ouverture limitée (réouverture du
    22/11/2026), le compteur montre les places restantes ; quand elles
    sont prises, la page se ferme, ou, au palier (23/11/2026 : 3 500 F
-   puis 4 500 F), le groupe reste ouvert au prix suivant. Les 2 bonus
-   (section noire) ne s'affichent que si /api/places dit qu'il en
-   reste. Même système visuel que chaine.html.
+   puis 4 500 F), le groupe reste ouvert au prix suivant.
+   Dernier lancement de 2026 (LANCEMENT dans le script, mêmes dates
+   que api/_membres.mjs) : fermée du 12/12 à 23 h 59 au 16/12 à 13 h,
+   avec le compte à rebours de l'ouverture ; puis ouverte à 4 500 F
+   avec l'échelle des bonus (section noire : les bonus diminuent par
+   paliers de 50 places) jusqu'au 20/12 à 23 h 59 ; puis 6 000 F, dès
+   que le prix est changé sur Chariow. Même système visuel que chaine.html.
    ══════════════════════════════════════════════════════════ */
 
 :root{
@@ -195,6 +199,49 @@ a{ color: var(--blue-ink); text-decoration: none; }
   .bonus-image{ aspect-ratio: 16 / 10; }
 }
 
+
+/* ---------- Le lancement : l'échelle des bonus ----------
+   Les bonus diminuent par paliers de places (PALIERS dans
+   api/_membres.mjs). Le palier en cours est orange, les paliers
+   complets sont barrés, les bonus partis sont grisés. */
+.echelle{
+  list-style: none; margin: clamp(8px, 2vw, 16px) 0 0; padding: 0;
+  width: 100%; max-width: 560px; display: grid; gap: 10px; text-align: left;
+}
+.echelle li{
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px;
+  padding: 15px 18px; border-radius: 16px; background: #1d1d1f;
+}
+.echelle b{ font-size: 18px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.echelle span{ font-size: 15px; line-height: 1.35; color: #a1a1a6; }
+.echelle em{ grid-column: 2; grid-row: 1 / span 2; font-style: normal; font-size: 14px; font-weight: 600; color: #a1a1a6; text-align: right; }
+.echelle li.en-cours{ background: #ff8a3d; color: #000; }
+.echelle li.en-cours span, .echelle li.en-cours em{ color: rgba(0,0,0,.75); }
+.echelle li.complet{ opacity: .45; }
+.echelle li.complet b{ text-decoration: line-through; }
+.echelle li.sans{ background: transparent; box-shadow: inset 0 0 0 1px #333336; }
+.bonus-pour{
+  justify-self: start; margin: 0 0 4px; padding: 4px 11px; border-radius: 980px;
+  background: rgba(255,138,61,.16); color: #ff8a3d; font-size: 13px; font-weight: 600; letter-spacing: 0;
+}
+.bonus-carte.parti{ opacity: .42; }
+.bonus-carte.parti .bonus-pour{ background: rgba(255,255,255,.1); color: #a1a1a6; }
+.bonus-image-fetes{ background: radial-gradient(circle at 70% 20%, #e8463a 0, #8a1630 55%, #3a0716 100%); }
+.bonus-image-ebook{ background: radial-gradient(circle at 30% 20%, #2bb673 0, #0d5a3a 55%, #04241a 100%); }
+.bonus-image-fetes img, .bonus-image-ebook img{ filter: drop-shadow(0 16px 28px rgba(0,0,0,.6)); }
+.bonus-image-jouable{ background: linear-gradient(160deg, #6a5cff 0%, #3b2bd1 60%, #1d1470 100%); }
+.bonus-image-relecture{ background: linear-gradient(160deg, #1aa37a 0%, #0f6e55 60%, #073a2d 100%); }
+.bonus-gros{ position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; color: #fff; text-align: center; padding: 16px; }
+.bonus-gros s{ font-size: 20px; color: rgba(255,255,255,.62); }
+.bonus-gros b{ font-size: clamp(44px, 9vw, 58px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
+.bonus-gros span{ font-size: 15px; color: rgba(255,255,255,.82); }
+.bonus-gros svg{ width: 70px; height: 70px; }
+@media (min-width: 900px){
+  .bonus-grille.six{ grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; }
+}
+@media (max-width: 640px){
+  .bonus-image.bonus-image-jouable, .bonus-image.bonus-image-relecture{ aspect-ratio: 2 / 1; }
+}
 
 /* ---------- Ce qu'on reçoit ---------- */
 
@@ -357,6 +404,15 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       <div class="ferme" role="status">
         <p class="ferme-t">Les portes du groupe sont temporairement fermées.</p>
         <p class="places-s ferme-suite">La réouverture sera annoncée sur la <a href="https://www.whatsapp.com/channel/0029Vb8XIsmFnSzD0G0r5a2G">chaîne WhatsApp</a>.</p>
+        <div class="chrono chrono-ouv" hidden>
+          <p class="chrono-t">Ouverture dans</p>
+          <div class="chrono-cases" role="timer" aria-label="Temps avant l'ouverture">
+            <div><b data-o="j">00</b><span>jours</span></div>
+            <div><b data-o="h">00</b><span>heures</span></div>
+            <div><b data-o="m">00</b><span>min</span></div>
+            <div><b data-o="s">00</b><span>sec</span></div>
+          </div>
+        </div>
       </div>
       <div class="chrono ouvert" hidden>
         <p class="chrono-t">Les portes ferment dans</p>
@@ -369,7 +425,7 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
         <p class="chrono-d"></p>
       </div>
       <div class="prix ouvert">
-        <b class="js-prix">3&nbsp;500&nbsp;F</b>
+        <b class="js-prix">4&nbsp;500&nbsp;F</b>
         <span>une seule fois, pour rejoindre le groupe</span>
       </div>
       <div class="places ouvert" id="places" hidden>
@@ -389,31 +445,81 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- ═══════════════ LES 2 BONUS ═══════════════ -->
+<!-- ═══════════════ LES BONUS DU LANCEMENT ═══════════════
+     Cachée hors du lancement. Les places de chaque bonus et l'échelle
+     viennent des paliers (LANCEMENT.paliers, ou /api/places). -->
 <section class="bonus" id="bonus" hidden>
   <div class="wrap stack">
-    <p class="eyebrow" id="bonus-sur">Pour les 50 places de cette ouverture</p>
-    <h2 class="t-head">2 bonus offerts, en plus du groupe.</h2>
-    <p class="t-body measure" id="bonus-intro">Offerts à chacune des 50&nbsp;places. Tu les reçois sur la page qui s'ouvre juste après ton paiement.</p>
-    <div class="bonus-grille">
-      <article class="bonus-carte">
-        <div class="bonus-image bonus-image-guide">
-          <img src="media/bonus-guide.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Ton jeu en ligne, étape par étape">
+    <p class="eyebrow" id="bonus-sur">Dernier lancement de 2026</p>
+    <h2 class="t-head" id="bonus-titre">Jusqu'à 6 bonus, pour les premiers.</h2>
+    <p class="t-body measure" id="bonus-intro">Plus tu rejoins tôt, plus tu as de bonus&nbsp;: ils diminuent à mesure que les places partent. Tu les reçois sur la page qui s'ouvre juste après ton paiement.</p>
+    <ol class="echelle" id="echelle" aria-label="Les bonus selon ta place"></ol>
+    <div class="bonus-grille six">
+      <article class="bonus-carte" data-bonus="relecture">
+        <div class="bonus-image bonus-image-relecture">
+          <div class="bonus-gros" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+            <span>Mes conseils en vocal</span>
+          </div>
         </div>
         <div class="bonus-texte">
-          <p class="bonus-num">Bonus 1</p>
-          <h3>Le guide pas à pas</h3>
-          <p>36 pages à suivre dans l'ordre&nbsp;: choisir ton jeu, le construire avec l'IA, le mettre en ligne, y mettre la publicité et faire venir tes joueurs. Avec les messages à copier et les listes à cocher.</p>
+          <p class="bonus-pour">Pour les 50 premiers</p>
+          <h3>Ton jeu relu par moi</h3>
+          <p>Quand ton jeu est en ligne, tu m'envoies son lien&nbsp;: je l'essaie et je te réponds en vocal, avec ce qu'il faut améliorer pour garder tes joueurs.</p>
         </div>
       </article>
-      <article class="bonus-carte">
+      <article class="bonus-carte" data-bonus="jouable">
+        <div class="bonus-image bonus-image-jouable">
+          <div class="bonus-gros" aria-hidden="true">
+            <s>3&nbsp;000&nbsp;F</s>
+            <b>2&nbsp;000&nbsp;F</b>
+            <span>pour mettre ton jeu en ligne</span>
+          </div>
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 50 premiers</p>
+          <h3>Jouable à 2&nbsp;000&nbsp;F</h3>
+          <p>Ton code de réduction pour Jouable, qui met ton jeu en ligne&nbsp;: 2&nbsp;000&nbsp;F au lieu de 3&nbsp;000&nbsp;F, une seule fois.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="visuels">
         <div class="bonus-image bonus-image-visuel">
           <img src="media/bonus-visuel.webp" width="480" height="480" loading="lazy" alt="Un personnage créé pour un jeu de vendeur de mangues">
         </div>
         <div class="bonus-texte">
-          <p class="bonus-num">Bonus 2</p>
+          <p class="bonus-pour">Pour les 100 premiers</p>
           <h3>Les visuels de ton jeu</h3>
-          <p>Tu décris ton jeu, et tu reçois en 2&nbsp;minutes son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle. Tu les donnes à l'IA, et ton jeu a son propre style dès le départ.</p>
+          <p>Tu décris ton jeu, et tu reçois en 2&nbsp;minutes son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle. Ton jeu a son propre style dès le départ.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="ebook">
+        <div class="bonus-image bonus-image-ebook">
+          <img src="media/bonus-ebook.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Attirer des joueurs sur ton jeu">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 100 premiers</p>
+          <h3>Attirer des joueurs sur ton jeu</h3>
+          <p>22 pages pour faire venir tes premiers joueurs sans payer&nbsp;: les vidéos qui les attirent, la régularité, et comment les garder avec ta chaîne WhatsApp.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="fetes">
+        <div class="bonus-image bonus-image-fetes">
+          <img src="media/bonus-fetes.webp" width="560" height="792" loading="lazy" alt="La couverture du guide 10 jeux de fêtes prêts à lancer">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 150 premiers</p>
+          <h3>10 jeux de fêtes prêts à lancer</h3>
+          <p>10 idées de jeux pour Noël et le Nouvel An, chacune avec son message à donner à Claude et son visuel. Pendant les fêtes, les gens ont le temps de jouer.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="guide">
+        <div class="bonus-image bonus-image-guide">
+          <img src="media/bonus-guide.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Ton jeu en ligne, étape par étape">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 150 premiers</p>
+          <h3>Le guide pas à pas</h3>
+          <p>36 pages à suivre dans l'ordre&nbsp;: choisir ton jeu, le construire avec l'IA, le mettre en ligne, y mettre la publicité et faire venir tes joueurs.</p>
         </div>
       </article>
     </div>
@@ -430,6 +536,8 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       <li><b>Les vidéos de formation</b><span>Je crée mes jeux et je les mets en ligne devant toi, étape par étape.</span></li>
       <li><b>Telegram et la publicité</b><span>Comment publier un jeu sur Telegram et y mettre de la publicité.</span></li>
       <li><b>Mes réponses quand tu bloques</b><span>Directement dans le groupe.</span></li>
+      <li><b>L'assistant IA des formations</b><span>Il répond à tes questions à partir de mes vidéos, jour et nuit, et t'envoie au bon moment de la bonne vidéo.</span></li>
+      <li class="js-lancement" hidden><b>Le défi «&nbsp;ton jeu en ligne avant Noël&nbsp;»</b><span>Du 21 au 24 décembre, une étape par jour dans le groupe, pour que ton jeu soit en ligne avant les fêtes.</span></li>
       <li><b>Les nouvelles vidéos</b><span>Au fur et à mesure, sans rien payer de plus.</span></li>
       <li><b>Le pack Game Build</b><span>Les 2 guides et la vidéo pas à pas, à télécharger tout de suite.</span></li>
     </ul>
@@ -525,7 +633,7 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
 <!-- ═══════════════ BARRE MOBILE ═══════════════ -->
 <div class="dock" id="dock">
   <div class="dock-l">
-    <b class="js-prix">3&nbsp;500&nbsp;F</b>
+    <b class="js-prix">4&nbsp;500&nbsp;F</b>
     <span id="dock-s">pour rejoindre le groupe</span>
   </div>
   <a class="btn js-payer" data-mesure="barre mobile" href="https://kgpqinxc.mychariow.shop/prd_iiq2laak/checkout">Rejoindre</a>
@@ -535,115 +643,251 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
 /* ══════════════════════════════════════════════════════════
    RÉGLAGES — le lien de paiement, et le prix envoyé au pixel
    tant que /api/places n'a pas répondu.
+
+   LANCEMENT : le dernier lancement de 2026. Mêmes dates et mêmes
+   paliers que api/_membres.mjs (heure de Lomé = UTC). La page suit
+   l'heure du téléphone :
+   - avant le samedi 12/12 à 23 h 59 : la page habituelle (prix de Chariow) ;
+   - jusqu'au mercredi 16/12 à 13 h : fermée, avec le compte à rebours
+     de l'ouverture et l'échelle des bonus ;
+   - jusqu'au dimanche 20/12 à 23 h 59 : ouverte, avec l'échelle des
+     bonus, les places du palier en cours et le compte à rebours du prix ;
+   - ensuite : « passe à 6 000 F dans quelques minutes » tant que
+     Chariow affiche encore 4 500 F, puis la page habituelle au nouveau prix.
    ══════════════════════════════════════════════════════════ */
 var LIEN_PAIEMENT = "https://kgpqinxc.mychariow.shop/prd_iiq2laak/checkout";
-var VALEUR_PIXEL  = 3500;
+var VALEUR_PIXEL  = 4500;
+var LANCEMENT = {
+  fermeture: "2026-12-12T23:59:00Z",
+  ouverture: "2026-12-16T13:00:00Z",
+  fin:       "2026-12-20T23:59:00Z",
+  prix: 4500,
+  apres: 6000,
+  paliers: [
+    { de: 1,   a: 50,  bonus: ["guide", "fetes", "visuels", "ebook", "jouable", "relecture"] },
+    { de: 51,  a: 100, bonus: ["guide", "fetes", "visuels", "ebook"] },
+    { de: 101, a: 150, bonus: ["guide", "fetes"] }
+  ]
+};
 
 (function () {
   "use strict";
 
   var $ = function (id) { return document.getElementById(id); };
+  var tous = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
   $("year").textContent = new Date().getFullYear();
 
   /* Espaces insécables : « 3 500 F » ne se coupe jamais en fin de ligne. */
-  function montant(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " F"; }
+  function montant(n) { return String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " F"; }
 
-  /* ---------- Les places ----------
-     Le nombre vient de Chariow. S'il ne vient pas, la phrase déjà écrite
-     dans la page reste : elle est vraie sans chiffre du jour. */
-  /* ---------- Les 2 bonus ----------
-     Rien ne s'affiche tant que /api/places n'a pas dit qu'il en reste. */
-  /* Les bonus suivent exactement les places de l'ouverture : un seul compteur suffit. */
-  function bonusInclus(b, o) { return !!(b && o && b.places === o.places && b.restantes === o.restantes); }
-
-  function afficheBonus(b, o) {
-    if (!b || !(b.restantes > 0)) return;
-    var r = b.restantes;
-    if (bonusInclus(b, o)) {
-      $("bonus-sur").textContent = "Pour les " + b.places + " places de cette ouverture";
-      $("bonus-intro").textContent = "Offerts à chacune des " + b.places + " places. Tu les reçois sur la page qui s'ouvre juste après ton paiement.";
-      $("bonus-compte").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + ", avec les 2 bonus.";
-      $("bonus").hidden = false;
-      return;
-    }
-    $("bonus-sur").textContent = "Pour les " + b.places + " premiers membres";
-    $("bonus-intro").textContent = "Tu les reçois sur la page qui s'ouvre juste après ton paiement. Quand les " + b.places + " places sont parties, ils ne sont plus offerts.";
-    var phrase = r > 1 ? "Plus que " + r + " places avec les 2 bonus" : "Plus qu'une place avec les 2 bonus";
-    $("bonus-t").textContent = phrase;
-    $("bonus-s").textContent = (b.prises ? b.prises + " sur " + b.places + " déjà prises. " : "") +
-      "Le guide pas à pas et les visuels de ton jeu, offerts aux " + b.places + " premiers membres.";
-    $("bonus-compte").textContent = phrase + ".";
-    $("dock-s").textContent = "2 bonus offerts : plus que " + r + (r > 1 ? " places" : " place");
-    $("cloture").textContent = "Rejoins le groupe et démarre avec la première vidéo. Les 2 bonus partent avec les " + b.places + " premiers : il en reste " + r + ".";
-    $("bonus-places").hidden = false;
-    $("bonus").hidden = false;
-    setTimeout(function () { $("bonus-jauge").style.width = Math.min(100, b.prises / b.places * 100) + "%"; }, 60);
+  function phase(t) {
+    if (t < Date.parse(LANCEMENT.fermeture)) return "avant";
+    if (t < Date.parse(LANCEMENT.ouverture)) return "ferme";
+    if (t < Date.parse(LANCEMENT.fin)) return "ouvert";
+    return "fini";
   }
+  var PHASE = phase(Date.now());
+
+  /* La page ouverte au moment de la fermeture ou de l'ouverture se recharge
+     d'elle-même (la fin est gérée par le compte à rebours du prix). */
+  (function prochaine() {
+    var t = Date.now();
+    var bornes = [LANCEMENT.fermeture, LANCEMENT.ouverture].map(Date.parse).filter(function (b) { return b > t; });
+    if (bornes.length && bornes[0] - t < 864e5) setTimeout(function () { location.reload(); }, bornes[0] - t + 1500);
+  })();
 
   /* L'ouverture est finie (places prises ou date passée) : la page se ferme
      d'elle-même. Au palier (o.apres), le groupe reste ouvert : la page attend
      seulement que le prix passe au suivant sur Chariow. */
   function ferme(texte, suite) {
     document.documentElement.setAttribute("data-portes", "fermees");
-    Array.prototype.forEach.call(document.querySelectorAll(".ferme-t, .ferme-raison"), function (e) { e.textContent = texte; });
-    if (suite) Array.prototype.forEach.call(document.querySelectorAll(".ferme-suite"), function (e) { e.textContent = suite; });
+    tous(".ferme-t, .ferme-raison").forEach(function (e) { e.textContent = texte; });
+    if (suite) tous(".ferme-suite").forEach(function (e) { e.textContent = suite; });
   }
-  var MSG_DATE = "Les inscriptions sont terminées : le groupe est fermé.";
+  var MSG_DATE = "Les inscriptions sont terminées : le groupe est fermé.";
   function finOuverture(o, prix, parDate) {
-    if (!o.apres) { ferme(parDate ? MSG_DATE : "Les " + o.places + " places sont prises : le groupe est fermé."); return; }
+    if (!o.apres) { ferme(parDate ? MSG_DATE : "Les " + o.places + " places sont prises : le groupe est fermé."); return; }
     ferme(parDate ? "Les places à " + montant(prix) + ", c'est fini." : "Les " + o.places + " places à " + montant(prix) + " sont parties.",
-      " Le groupe reste ouvert : il passe à " + montant(o.apres) + " dans quelques minutes. Recharge la page un peu plus tard.");
+      " Le groupe reste ouvert : il passe à " + montant(o.apres) + " dans quelques minutes. Recharge la page un peu plus tard.");
   }
 
-  /* La date limite, à l'heure du téléphone du visiteur : « mardi 24 novembre à 23 h 59 ». */
+  /* Une date, à l'heure du téléphone du visiteur : « mardi 24 novembre à 23 h 59 ». */
   function dateFin(fin) {
     var d = new Date(fin);
     /* Espaces insécables : « 23 h 59 » et « 24 novembre » ne se coupent jamais. */
-    return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/ (?=\D+$)/, " ") + " à " +
-      d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
+    return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }).replace(/ (?=\D+$)/, " ") + " à " +
+      d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", " h ");
   }
   function deux(n) { return (n < 10 ? "0" : "") + n; }
-  /* Le compte à rebours, à la seconde : les cases en haut et en bas, et la
-     barre mobile. Moins de 24 heures : les cases passent à l'orange. À zéro,
-     la page se ferme. */
+  function ecris(liste, v) { liste.forEach(function (e) { if (e.textContent !== v) e.textContent = v; }); }
+
+  /* Le compte à rebours du prix, à la seconde : les cases en haut et en bas,
+     et la barre mobile. Moins de 24 heures : les cases passent à l'orange.
+     À zéro : o.auBout(), ou la page se ferme. */
   function compteARebours(o, prix) {
     var fin = o.fin, t = Date.parse(fin);
     if (!t) return;
-    var chronos = document.querySelectorAll(".chrono");
-    Array.prototype.forEach.call(document.querySelectorAll(".chrono-t"), function (e) {
+    var chronos = tous(".chrono:not(.chrono-ouv)");
+    tous(".chrono:not(.chrono-ouv) .chrono-t").forEach(function (e) {
       e.textContent = o.apres ? "Le prix passe à " + montant(o.apres) + " dans" : "Les portes ferment dans";
     });
     var avantDock = o.apres ? "Prix en hausse dans " : "Ferme dans ";
-    var cases = { j: document.querySelectorAll("[data-c=j]"), h: document.querySelectorAll("[data-c=h]"),
-                  m: document.querySelectorAll("[data-c=m]"), s: document.querySelectorAll("[data-c=s]") };
-    Array.prototype.forEach.call(document.querySelectorAll(".chrono-d"), function (e) {
+    var cases = { j: tous("[data-c=j]"), h: tous("[data-c=h]"), m: tous("[data-c=m]"), s: tous("[data-c=s]") };
+    tous(".chrono:not(.chrono-ouv) .chrono-d").forEach(function (e) {
       var d = dateFin(fin);
       e.textContent = d.charAt(0).toUpperCase() + d.slice(1);
     });
-    Array.prototype.forEach.call(chronos, function (c) { c.hidden = false; });
+    chronos.forEach(function (c) { c.hidden = false; });
     var dock = $("dock-s");
     dock.classList.add("dock-chrono");
-    function ecris(liste, v) { Array.prototype.forEach.call(liste, function (e) { if (e.textContent !== v) e.textContent = v; }); }
     (function tic() {
       var reste = t - Date.now();
-      if (reste <= 0) { finOuverture(o, prix, true); return; }
+      if (reste <= 0) { if (o.auBout) o.auBout(); else finOuverture(o, prix, true); return; }
       var s = Math.floor(reste / 1000), j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
           m = Math.floor(s % 3600 / 60), sec = s % 60;
       ecris(cases.j, deux(j)); ecris(cases.h, deux(h)); ecris(cases.m, deux(m)); ecris(cases.s, deux(sec));
-      Array.prototype.forEach.call(chronos, function (c) { c.classList.toggle("urgent", s < 86400); });
-      dock.textContent = avantDock + (j ? j + " j " : "") + deux(h) + ":" + deux(m) + ":" + deux(sec);
+      chronos.forEach(function (c) { c.classList.toggle("urgent", s < 86400); });
+      dock.textContent = avantDock + (j ? j + " j " : "") + deux(h) + ":" + deux(m) + ":" + deux(sec);
       setTimeout(tic, 1000 - Date.now() % 1000 + 20);
     })();
   }
 
+  /* Le compte à rebours de l'ouverture, quand les portes sont fermées. À zéro, la page se recharge. */
+  function reboursOuverture(debut) {
+    var t = Date.parse(debut), c = document.querySelector(".chrono-ouv");
+    if (!c || !t) return;
+    var cases = { j: tous("[data-o=j]"), h: tous("[data-o=h]"), m: tous("[data-o=m]"), s: tous("[data-o=s]") };
+    c.hidden = false;
+    (function tic() {
+      var reste = t - Date.now();
+      if (reste <= 0) { location.reload(); return; }
+      var s = Math.floor(reste / 1000);
+      ecris(cases.j, deux(Math.floor(s / 86400))); ecris(cases.h, deux(Math.floor(s % 86400 / 3600)));
+      ecris(cases.m, deux(Math.floor(s % 3600 / 60))); ecris(cases.s, deux(s % 60));
+      c.classList.toggle("urgent", s < 86400);
+      setTimeout(tic, 1000 - Date.now() % 1000 + 20);
+    })();
+  }
+
+  /* ---------- Le lancement : l'échelle des bonus ---------- */
+
+  /* Le nombre de places qui reçoivent ce bonus (les paliers s'emboîtent). */
+  function placesAvec(paliers, bonus) {
+    var n = 0;
+    paliers.forEach(function (x) { if (x.bonus.indexOf(bonus) >= 0) n = x.a; });
+    return n;
+  }
+  /* Le palier de la prochaine place, -1 s'il n'y en a plus, null sans compte. */
+  function palierEnCours(paliers, prises) {
+    if (prises == null) return null;
+    for (var i = 0; i < paliers.length; i++) if (prises < paliers[i].a) return i;
+    return -1;
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+
+  function echelle(paliers, prises) {
+    var ol = $("echelle"), max = paliers[0].bonus.length;
+    ol.textContent = "";
+    paliers.forEach(function (x, i) {
+      var li = el("li"), etat = el("em");
+      var n = x.bonus.length;
+      if (prises != null) {
+        if (prises >= x.a) { li.className = "complet"; etat.textContent = "Complet"; }
+        else if (prises >= x.de - 1) {
+          var r = x.a - prises;
+          li.className = "en-cours";
+          etat.textContent = r > 1 ? "Plus que " + r + " places" : "Plus qu'une place";
+        } else etat.textContent = "Ensuite";
+      }
+      li.appendChild(el("b", null, "Places " + x.de + " à " + x.a));
+      li.appendChild(etat);
+      li.appendChild(el("span", null, n === max ? "Les " + n + " bonus" : n + " bonus sur " + max));
+      ol.appendChild(li);
+    });
+    var der = paliers[paliers.length - 1];
+    var sans = el("li", "sans");
+    sans.appendChild(el("b", null, "À partir de la place " + (der.a + 1)));
+    sans.appendChild(el("em"));
+    sans.appendChild(el("span", null, "Le groupe, sans bonus"));
+    ol.appendChild(sans);
+
+    tous("[data-bonus]").forEach(function (c) {
+      var n = placesAvec(paliers, c.getAttribute("data-bonus"));
+      var parti = prises != null && prises >= n;
+      c.hidden = !n;
+      c.classList.toggle("parti", parti);
+      c.querySelector(".bonus-pour").textContent = parti ? "Parti : il était pour les " + n + " premiers" : "Pour les " + n + " premiers";
+    });
+  }
+
+  /* Les portes sont fermées jusqu'à l'ouverture : le compte à rebours, et
+     l'échelle des bonus pour donner envie d'être là le jour J. */
+  function pageFermee() {
+    var quand = dateFin(LANCEMENT.ouverture);
+    ferme("Les portes du groupe sont fermées.", " Elles rouvrent le " + quand + ", pour le dernier lancement de l'année.");
+    reboursOuverture(LANCEMENT.ouverture);
+    var max = LANCEMENT.paliers[0].bonus.length;
+    $("bonus-sur").textContent = "Le " + quand;
+    $("bonus-titre").textContent = "Jusqu'à " + max + " bonus, pour les premiers.";
+    $("bonus-intro").textContent = "Le jour de l'ouverture, plus tu rejoins tôt, plus tu as de bonus : ils diminuent à mesure que les places partent.";
+    echelle(LANCEMENT.paliers, null);
+    $("bonus").hidden = false;
+  }
+
+  /* Le lancement est fini, et Chariow affiche encore l'ancien prix. */
+  function finLancement() {
+    ferme("Le lancement est terminé.", " Le groupe reste ouvert : il passe à " + montant(LANCEMENT.apres) + " dans quelques minutes. Recharge la page un peu plus tard.");
+    $("bonus").hidden = true;
+  }
+
+  /* Pendant le lancement. p : la réponse de /api/places, ou null. */
+  function afficheLancement(p) {
+    var L = p && p.lancement && p.lancement.paliers ? p.lancement : null;
+    var paliers = L ? L.paliers : LANCEMENT.paliers;
+    var prises = L && Number.isFinite(L.prises) ? L.prises : null;
+    var prix = p && Number.isFinite(p.prix) ? p.prix : LANCEMENT.prix;
+    VALEUR_PIXEL = prix;
+    tous(".js-prix").forEach(function (b) { b.textContent = montant(prix); });
+    tous(".js-lancement").forEach(function (e) { e.hidden = false; });
+
+    var max = paliers[0].bonus.length;
+    $("bonus-titre").textContent = "Jusqu'à " + max + " bonus, pour les premiers.";
+    echelle(paliers, prises);
+
+    var phraseFin = "Le prix passe à " + montant(LANCEMENT.apres) + " le " + dateFin(LANCEMENT.fin) + ".";
+    var i = palierEnCours(paliers, prises);
+    if (i != null && i >= 0) {
+      var x = paliers[i], r = x.a - prises, n = x.bonus.length, suiv = paliers[i + 1];
+      var phrase = r > 1 ? "Plus que " + r + " places avec " + (n === max ? "les " : "") + n + " bonus"
+                         : "Plus qu'une place avec " + (n === max ? "les " : "") + n + " bonus";
+      $("bonus-t").textContent = phrase;
+      $("bonus-s").textContent = "Places " + x.de + " à " + x.a + ". Ensuite : " +
+        (suiv ? suiv.bonus.length + " bonus pour les places " + suiv.de + " à " + suiv.a : "plus de bonus") + ".";
+      $("bonus-compte").textContent = phrase + ".";
+      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + n + " bonus. " + phraseFin;
+      $("bonus-places").hidden = false;
+      setTimeout(function () { $("bonus-jauge").style.width = Math.min(100, (prises - x.de + 1) / (x.a - x.de + 1) * 100) + "%"; }, 60);
+      $("bonus").hidden = false;
+    } else if (i === -1) {
+      /* Tous les bonus sont partis : le prix tient jusqu'à la fin du lancement. */
+      $("places-repli").textContent = "Les places avec bonus sont toutes parties. Le groupe reste à " + montant(prix) + " jusqu'au " + dateFin(LANCEMENT.fin) + ".";
+      $("places-repli").hidden = false;
+      $("cloture").textContent = "Rejoins le groupe et démarre avec la première vidéo. " + phraseFin;
+    } else {
+      $("cloture").textContent = "Les bonus diminuent à mesure que les places partent. " + phraseFin;
+      $("bonus").hidden = false;
+    }
+    compteARebours({ fin: LANCEMENT.fin, apres: LANCEMENT.apres, auBout: finLancement }, prix);
+  }
+
+  /* ---------- Hors lancement : les places et le prix de Chariow ---------- */
   function affichePlaces(p) {
     if (!p || !Number.isFinite(p.prix)) return;
     var o = p.ouverture;
     if (o && o.restantes === 0) { finOuverture(o, p.prix, false); return; }
     if (o && (o.terminee || (o.fin && Date.parse(o.fin) <= Date.now()))) { finOuverture(o, p.prix, true); return; }
-    afficheBonus(p.bonus, o);
     VALEUR_PIXEL = p.prix;
-    Array.prototype.forEach.call(document.querySelectorAll(".js-prix"), function (b) { b.textContent = montant(p.prix); });
+    tous(".js-prix").forEach(function (b) { b.textContent = montant(p.prix); });
     if (p.restantes == null) { $("places-repli").hidden = true; return; }
     if (o) {
       var r = o.restantes, mots = r > 1 ? " places restantes" : " place restante";
@@ -656,10 +900,10 @@ var VALEUR_PIXEL  = 3500;
         $("places-s").textContent = (o.prises ? o.prises + " déjà prises sur " + o.places + ". " : "") + "Ensuite, le prix passe à " + montant(o.apres) + ".";
       } else {
         $("places-t").textContent = r + mots + " sur " + o.places;
-        $("places-s").textContent = o.prises ? o.prises + " déjà prises." : bonusInclus(p.bonus, o) ? "Les 2 bonus sont compris dans chaque place." : "";
+        $("places-s").textContent = o.prises ? o.prises + " déjà prises." : "";
       }
       $("dock-s").textContent = r + mots;
-      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + (o.apres ? " à " + montant(p.prix) : "") + (bonusInclus(p.bonus, o) ? ", avec les 2 bonus" : "") + ". " + avant;
+      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + (o.apres ? " à " + montant(p.prix) : "") + ". " + avant;
       $("places-repli").hidden = true;
       $("places").hidden = false;
       if (o.fin) compteARebours(o, p.prix);
@@ -679,12 +923,27 @@ var VALEUR_PIXEL  = 3500;
     $("places").hidden = false;
     setTimeout(function () { $("jauge").style.width = Math.min(100, p.membres / p.seuil * 100) + "%"; }, 60);
   }
-  /* Portes fermées : ni prix ni places à afficher. */
+
+  /* ---------- Quoi montrer ----------
+     Portes fermées à la main (data-portes dans <html>) : rien.
+     Pendant la fermeture du lancement : sans attendre /api/places.
+     Après le lancement, si /api/places ne répond pas : le nouveau prix. */
   var FERME = document.documentElement.getAttribute("data-portes") === "fermees";
-  if (!FERME) fetch("/api/places")
-    .then(function (rep) { return rep.ok ? rep.json() : null; })
-    .then(affichePlaces)
-    ["catch"](function () {});
+  if (!FERME && PHASE === "ferme") pageFermee();
+  else if (!FERME) {
+    if (PHASE === "fini") tous(".js-prix").forEach(function (b) { b.textContent = montant(LANCEMENT.apres); });
+    fetch("/api/places")
+      .then(function (rep) { return rep.ok ? rep.json() : null; })
+      ["catch"](function () { return null; })
+      .then(function (p) {
+        if (PHASE === "ouvert") afficheLancement(p);
+        else if (PHASE === "fini") {
+          if (p && p.prix === LANCEMENT.prix) finLancement();
+          else if (p) affichePlaces(p);
+          else VALEUR_PIXEL = LANCEMENT.apres;
+        } else affichePlaces(p);
+      });
+  }
 
   /* ---------- Boutons vers le paiement ----------
      Comme sur chaine.html : on laisse au pixel le temps de partir

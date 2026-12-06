@@ -16,7 +16,7 @@
 
 import { neon } from "@neondatabase/serverless";
 import { createHash } from "node:crypto";
-import { ouvertureTerminee, lisProduit, FERME_A_LA_FIN, OUVERTURE_PRIX } from "./_membres.mjs";
+import { ouvertureTerminee, lisProduit, FERME_A_LA_FIN, LANCEMENT, phaseLancement } from "./_membres.mjs";
 
 /* Haiku 5.5 : choisi le 02/11 pour le coût (environ 1 F par diagnostic,
    contre 20 à 27 F avec Opus 5.5) et pour la vitesse. */
@@ -62,11 +62,16 @@ const VISUELS = ["billes", "fruits", "pop-it", "glacage", "vis", "aucun"];
 
 /* true quand le groupe est temporairement fermé (du 18 au 22/11/2026).
    Il se ferme aussi tout seul à la date limite de l'ouverture, sauf quand
-   elle débouche sur un palier de prix (_membres.mjs). */
+   elle débouche sur un palier de prix (_membres.mjs), et pendant la
+   fermeture du lancement de décembre 2026 (FERME_LANCEMENT, avec la date). */
 const PORTES_FERMEES = false;
 const FERME = `
 
 En ce moment, les portes du groupe d'accompagnement sont temporairement fermées, et la date de réouverture n'est pas fixée. N'écris jamais qu'on peut le rejoindre aujourd'hui, et ne donne aucune date. Dans le plan, la première étape devient : rejoindre l'accompagnement dès sa réouverture, qui sera annoncée sur la chaîne WhatsApp, et en attendant préciser son idée de jeu.`;
+
+const FERME_LANCEMENT = `
+
+En ce moment, les portes du groupe d'accompagnement sont fermées. Elles rouvrent le mercredi 16 décembre à 13 h, heure de Lomé, pour le dernier lancement de l'année, qui sera annoncé sur la chaîne WhatsApp. N'écris jamais qu'on peut le rejoindre aujourd'hui. Dans le plan, la première étape devient : rejoindre l'accompagnement à sa réouverture le 16 décembre, et en attendant préciser son idée de jeu.`;
 
 const SYSTEME = `Tu rédiges, à la première personne, le diagnostic personnalisé que je donne aux personnes qui veulent créer et monétiser des jeux vidéo avec l'IA. Je suis formateur, en Afrique de l'Ouest. Ces personnes viennent de ma chaîne WhatsApp et ont répondu à 10 questions. Tu écris comme moi : tutoiement, chaleureux, direct, encourageant, concret. Phrases courtes, français simple, sans jargon. Tu parles à une seule personne : sers-toi de ses réponses, de son prénom, de son pays, de ses passions, de son idée. Aucune phrase toute faite qui pourrait s'appliquer à n'importe qui.
 
@@ -224,11 +229,12 @@ function propre(c, prenom) {
 }
 
 /* Le prix du groupe, lu sur Chariow comme sur /rejoindre : il change avec les paliers. */
-const montant = (n) => String(n).replace(/B(?=(d{3})+$)/g, " ") + " F";
+const montant = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, " ") + " F";
 async function systeme() {
   const p = await lisProduit().catch(() => null);
-  const prix = p && Number.isFinite(p.prix) ? p.prix : OUVERTURE_PRIX;
+  const prix = p && Number.isFinite(p.prix) ? p.prix : LANCEMENT.prix;
   const s = SYSTEME.replace("{{PRIX}}", montant(prix)).replace("{{TOTAL}}", montant(prix + 3000));
+  if (phaseLancement() === "ferme") return s + FERME_LANCEMENT;
   return PORTES_FERMEES || (FERME_A_LA_FIN && ouvertureTerminee()) ? s + FERME : s;
 }
 

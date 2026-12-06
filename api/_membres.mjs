@@ -24,7 +24,7 @@ export const VENTES_AU_LANCEMENT = 171;  /* les ventes de l'ancien pack, avant l
    OUVERTURE_PRIX : le prix de l'ouverture ; tant que Chariow affiche un autre
    prix, aucun compteur ne s'affiche (c'est le cas une fois passé au palier).
    OUVERTURE_PLACES à null : pas d'ouverture limitée (ni compteur ni fermeture). */
-export const OUVERTURE_PLACES = 100;
+export const OUVERTURE_PLACES = null;   /* finie le 24/11 ; c'était 100 */
 export const OUVERTURE_DEPART = 188;
 export const OUVERTURE_FIN = "2026-11-24T23:59:00Z";
 export const OUVERTURE_PRIX = 3500;
@@ -78,6 +78,91 @@ export async function lisProduit() {
   if (!Number.isFinite(prix) || !Number.isFinite(vendus)) return null;
   const q = data && data.quantity ? data.quantity.value : null;
   return { prix, membres: Math.max(0, vendus - VENTES_AU_LANCEMENT), quantite: Number.isFinite(q) ? q : null };
+}
+
+/* ══════════════ Le dernier lancement de 2026 ══════════════
+   Les portes ferment le samedi 12/12 à 23 h 59, rouvrent le mercredi 16/12
+   à 13 h et le lancement finit le dimanche 20/12 à 23 h 59 (heure de Lomé,
+   UTC). Pendant le lancement, le groupe est à LANCEMENT.prix ; ensuite, il
+   passe à LANCEMENT.apres. Le prix ne change pas tout seul sur Chariow :
+   c'est à faire à la main à la fin, et la page attend le nouveau prix.
+   Mêmes dates dans rejoindre.html (LANCEMENT) et diagnostic.html.
+
+   Les bonus diminuent par paliers de places (PALIERS) : les 50 premiers ont
+   tous les bonus, les 50 suivants en ont moins, etc. Chaque palier garde
+   une partie des bonus du précédent. Le rang d'un membre = les membres
+   comptés par Chariow moins ceux du moment de l'ouverture (le « départ »).
+   Le départ est relevé dans la base (table reglages) au premier passage
+   après l'ouverture, puis ne bouge plus ; LANCEMENT_DEPART le force à la
+   main si besoin. */
+export const LANCEMENT = {
+  id: "2026-12",
+  fermeture: "2026-12-12T23:59:00Z",
+  ouverture: "2026-12-16T13:00:00Z",
+  fin: "2026-12-20T23:59:00Z",
+  prix: 4500,
+  apres: 6000
+};
+export const LANCEMENT_DEPART = null;
+/* a : la dernière place du palier. Les bonus, dans l'ordre de la page après achat. */
+export const PALIERS = [
+  { a: 50,  bonus: ["guide", "fetes", "visuels", "ebook", "jouable", "relecture"] },
+  { a: 100, bonus: ["guide", "fetes", "visuels", "ebook"] },
+  { a: 150, bonus: ["guide", "fetes"] }
+];
+/* Les bonus restent ouverts 3 h après la fin : pour qui a payé à 23 h 58
+   et ouvre la page après achat un peu plus tard. */
+export const RETARD_BONUS = 3 * 3600e3;
+
+export function phaseLancement(t = Date.now()) {
+  if (t < Date.parse(LANCEMENT.fermeture)) return "avant";
+  if (t < Date.parse(LANCEMENT.ouverture)) return "ferme";
+  if (t < Date.parse(LANCEMENT.fin)) return "ouvert";
+  return "fini";
+}
+
+/* L'indice du palier de la place n (1 = la première), ou -1 après le dernier. */
+export function palierDe(n) { return PALIERS.findIndex((p) => n <= p.a); }
+
+/* Le nombre de places qui reçoivent ce bonus (les paliers s'emboîtent). */
+export function placesAvec(bonus) {
+  let n = 0;
+  for (const p of PALIERS) if (p.bonus.includes(bonus)) n = p.a;
+  return n;
+}
+
+let depart = LANCEMENT_DEPART;
+/* Les membres au moment de l'ouverture : relevés une fois, au premier
+   passage après l'ouverture. null avant l'ouverture ou sans base. */
+export async function departLancement(sql, membres, t = Date.now()) {
+  if (depart != null) return depart;
+  if (!sql || t < Date.parse(LANCEMENT.ouverture)) return null;
+  const cle = "lancement-" + LANCEMENT.id + "-depart";
+  if (Number.isFinite(membres)) {
+    await sql`INSERT INTO reglages (cle, valeur) VALUES (${cle}, ${String(membres)}) ON CONFLICT (cle) DO NOTHING`;
+  }
+  const [r] = await sql`SELECT valeur FROM reglages WHERE cle = ${cle}`;
+  const n = r ? parseInt(r.valeur, 10) : NaN;
+  if (Number.isFinite(n)) depart = n;
+  return depart;
+}
+
+/* Ce que /api/places dit du lancement. p : ce que renvoie lisProduit (ou null).
+   prises : les places prises depuis l'ouverture ; palier : celui de la
+   prochaine place (-1 : plus de bonus). */
+export async function lancementDe(p, sql, t = Date.now()) {
+  const phase = phaseLancement(t);
+  const l = {
+    phase, fermeture: LANCEMENT.fermeture, ouverture: LANCEMENT.ouverture, fin: LANCEMENT.fin,
+    prix: LANCEMENT.prix, apres: LANCEMENT.apres,
+    paliers: PALIERS.map((x, i) => ({ de: i ? PALIERS[i - 1].a + 1 : 1, a: x.a, bonus: x.bonus })),
+    prises: null, palier: null
+  };
+  if ((phase === "ouvert" || phase === "fini") && p) {
+    const d = await departLancement(sql, p.membres, t).catch((e) => { console.error("lancement: départ", e && e.message); return null; });
+    if (d != null) { l.prises = Math.max(0, p.membres - d); l.palier = palierDe(l.prises + 1); }
+  }
+  return l;
 }
 
 /* Les places des bonus. p : ce que renvoie lisProduit (membres et quantité).
