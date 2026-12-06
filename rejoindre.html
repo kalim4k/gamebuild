@@ -227,8 +227,7 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .bonus-carte.parti{ opacity: .42; }
 .bonus-carte.parti .bonus-pour{ background: rgba(255,255,255,.1); color: #a1a1a6; }
 .bonus-image-fetes{ background: radial-gradient(circle at 70% 20%, #e8463a 0, #8a1630 55%, #3a0716 100%); }
-.bonus-image-ebook{ background: radial-gradient(circle at 30% 20%, #2bb673 0, #0d5a3a 55%, #04241a 100%); }
-.bonus-image-fetes img, .bonus-image-ebook img{ filter: drop-shadow(0 16px 28px rgba(0,0,0,.6)); }
+.bonus-image-fetes img{ filter: drop-shadow(0 16px 28px rgba(0,0,0,.6)); }
 .bonus-image-jouable{ background: linear-gradient(160deg, #6a5cff 0%, #3b2bd1 60%, #1d1470 100%); }
 .bonus-image-relecture{ background: linear-gradient(160deg, #1aa37a 0%, #0f6e55 60%, #073a2d 100%); }
 .bonus-gros{ position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; color: #fff; text-align: center; padding: 16px; }
@@ -242,6 +241,84 @@ a{ color: var(--blue-ink); text-decoration: none; }
 @media (max-width: 640px){
   .bonus-image.bonus-image-jouable, .bonus-image.bonus-image-relecture{ aspect-ratio: 2 / 1; }
 }
+
+/* ---------- Le lancement de décembre : les bonus en cadeaux de Noël ----------
+   Fond rouge de nuit, quelques étincelles qui tombent, le Papa Noël qui
+   tend son cadeau (media/noel-cadeaux.webp, Kie AI), l'or à la place de
+   l'orange. Visible seulement pendant la fermeture et le lancement. */
+.bonus.noel{
+  position: relative; overflow: hidden;
+  background: radial-gradient(110% 60% at 50% 0%, #5e0b1c 0%, #2b0611 46%, #0d0306 100%);
+}
+.bonus.noel::before{
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(2px 2px at 24px 30px, rgba(255,255,255,.8), transparent 70%),
+    radial-gradient(1.6px 1.6px at 132px 92px, rgba(255,214,140,.9), transparent 70%),
+    radial-gradient(1.2px 1.2px at 206px 168px, rgba(255,255,255,.7), transparent 70%),
+    radial-gradient(2px 2px at 268px 44px, rgba(255,214,140,.7), transparent 70%),
+    radial-gradient(1.4px 1.4px at 74px 196px, rgba(255,255,255,.6), transparent 70%);
+  background-size: 300px 230px;
+  animation: etincelles 22s linear infinite;
+}
+@keyframes etincelles{ from{ background-position: 0 0; } to{ background-position: 0 230px; } }
+@media (prefers-reduced-motion: reduce){ .bonus.noel::before{ animation: none; } }
+.bonus.noel .wrap{ position: relative; }
+.bonus.noel .eyebrow{ color: #ffcf6e; }
+.noel-image{
+  width: min(100%, 520px); aspect-ratio: 4 / 3; margin: -8px auto -14px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 60%, transparent 100%);
+}
+.noel-image img{ display: block; width: 100%; height: 100%; object-fit: cover; }
+.bonus.noel .bonus-carte{ background: #24090f; box-shadow: inset 0 0 0 1px rgba(255,207,110,.18); }
+.bonus.noel .bonus-pour{ background: rgba(255,207,110,.14); color: #ffcf6e; }
+.bonus.noel .bonus-pour::before{
+  content: ""; display: inline-block; width: 13px; height: 13px; margin: 0 6px -2px 0;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7.5h2V12h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-11 0a1.2 1.2 0 1 1 1.6-1.1L11 7Zm6 0h-2l.4-1.1A1.2 1.2 0 1 1 15 7ZM4 13.5V20a1 1 0 0 0 1 1h6v-7.5Zm9 7.5h6a1 1 0 0 0 1-1v-6.5h-7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7.5h2V12h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-11 0a1.2 1.2 0 1 1 1.6-1.1L11 7Zm6 0h-2l.4-1.1A1.2 1.2 0 1 1 15 7ZM4 13.5V20a1 1 0 0 0 1 1h6v-7.5Zm9 7.5h6a1 1 0 0 0 1-1v-6.5h-7Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.bonus.noel .bonus-carte.parti .bonus-pour{ background: rgba(255,255,255,.1); color: #a1a1a6; }
+.bonus.noel .echelle li{ background: #24090f; }
+.bonus.noel .echelle li.en-cours{ background: #ffcf6e; color: #2b0611; }
+.bonus.noel .echelle li.en-cours span, .bonus.noel .echelle li.en-cours em{ color: rgba(43,6,17,.78); }
+.bonus.noel .echelle li.sans{ background: transparent; box-shadow: inset 0 0 0 1px rgba(255,207,110,.22); }
+.bonus.noel .bonus-compte{ color: #ffcf6e; }
+.bonus.noel .t-body{ color: #d9c3c7; }
+/* 5 cadeaux : les rangées incomplètes restent centrées. */
+.bonus-grille.six{ display: flex; flex-wrap: wrap; justify-content: center; }
+.bonus-grille.six > .bonus-carte{ flex: 0 1 calc(50% - 10px); }
+@media (min-width: 900px){ .bonus-grille.six > .bonus-carte{ flex-basis: calc(33.333% - 14px); } }
+@media (max-width: 640px){ .bonus-grille.six > .bonus-carte{ flex-basis: 100%; } }
+
+/* ---------- Ce qui est compris dans le prix ---------- */
+.inclus{ list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 9px; text-align: left; font-size: 15px; line-height: 1.35; }
+.inclus li{ display: grid; grid-template-columns: 20px 1fr; column-gap: 10px; align-items: start; }
+.inclus li[hidden]{ display: none; }
+.inclus li::before{
+  content: "✓"; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; line-height: 1;
+}
+.inclus li.cadeau::before{
+  content: "";
+  background: #c8102e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7.5h2V12h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-11 0a1.2 1.2 0 1 1 1.6-1.1L11 7Zm6 0h-2l.4-1.1A1.2 1.2 0 1 1 15 7ZM4 13.5V20a1 1 0 0 0 1 1h6v-7.5Zm9 7.5h6a1 1 0 0 0 1-1v-6.5h-7Z'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+
+/* ---------- La plateforme des membres, filmée ---------- */
+.plateforme-grille{ display: grid; gap: clamp(32px, 6vw, 64px); align-items: center; justify-items: center; }
+.plateforme-texte{ display: grid; gap: 18px; justify-items: center; text-align: center; max-width: 520px; }
+.plateforme-texte .recoit{ margin: 4px 0 0; }
+@media (min-width: 900px){
+  .plateforme-grille{ grid-template-columns: 1fr auto; }
+  .plateforme-texte{ justify-items: start; text-align: left; }
+}
+.telephone{
+  width: min(76vw, 320px); aspect-ratio: 390 / 844; margin: 0;
+  border-radius: 46px; padding: 10px; background: #1d1d1f;
+  box-shadow: 0 30px 60px rgba(0,0,0,.22), inset 0 0 0 2px #3a3a3c;
+}
+.telephone video{ display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 37px; background: #fff; }
 
 /* ---------- Ce qu'on reçoit ---------- */
 
@@ -426,8 +503,13 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       </div>
       <div class="prix ouvert">
         <b class="js-prix">4&nbsp;500&nbsp;F</b>
-        <span>une seule fois, pour rejoindre le groupe</span>
+        <span>une seule fois, tout compris</span>
       </div>
+      <ul class="inclus ouvert">
+        <li>Le groupe d'accompagnement sur WhatsApp</li>
+        <li>La plateforme des formations : toutes les vidéos et l'assistant IA</li>
+        <li class="cadeau js-lancement" id="inclus-cadeau" hidden>Tes cadeaux de Noël, selon ta place</li>
+      </ul>
       <div class="places ouvert" id="places" hidden>
         <p class="places-t" id="places-t"></p>
         <div class="jauge" aria-hidden="true"><i id="jauge"></i></div>
@@ -448,11 +530,12 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
 <!-- ═══════════════ LES BONUS DU LANCEMENT ═══════════════
      Cachée hors du lancement. Les places de chaque bonus et l'échelle
      viennent des paliers (LANCEMENT.paliers, ou /api/places). -->
-<section class="bonus" id="bonus" hidden>
+<section class="bonus noel" id="bonus" hidden>
   <div class="wrap stack">
-    <p class="eyebrow" id="bonus-sur">Dernier lancement de 2026</p>
-    <h2 class="t-head" id="bonus-titre">Jusqu'à 6 bonus, pour les premiers.</h2>
-    <p class="t-body measure" id="bonus-intro">Plus tu rejoins tôt, plus tu as de bonus&nbsp;: ils diminuent à mesure que les places partent. Tu les reçois sur la page qui s'ouvre juste après ton paiement.</p>
+    <div class="noel-image"><img src="media/noel-cadeaux.webp" width="1200" height="900" loading="lazy" alt="Le Papa Noël qui tend un cadeau, avec sa hotte pleine de cadeaux"></div>
+    <p class="eyebrow" id="bonus-sur">Mes cadeaux de Noël</p>
+    <h2 class="t-head" id="bonus-titre">Jusqu'à 5 cadeaux, pour les premiers.</h2>
+    <p class="t-body measure" id="bonus-intro">C'est Noël&nbsp;: pour le dernier lancement de l'année, voici mes cadeaux. Plus tu rejoins tôt, plus tu en reçois&nbsp;: ils diminuent à mesure que les places partent. Tu les ouvres sur la page qui s'affiche juste après ton paiement.</p>
     <ol class="echelle" id="echelle" aria-label="Les bonus selon ta place"></ol>
     <div class="bonus-grille six">
       <article class="bonus-carte" data-bonus="relecture">
@@ -492,16 +575,6 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           <p>Tu décris ton jeu, et tu reçois en 2&nbsp;minutes son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle. Ton jeu a son propre style dès le départ.</p>
         </div>
       </article>
-      <article class="bonus-carte" data-bonus="ebook">
-        <div class="bonus-image bonus-image-ebook">
-          <img src="media/bonus-ebook.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Attirer des joueurs sur ton jeu">
-        </div>
-        <div class="bonus-texte">
-          <p class="bonus-pour">Pour les 100 premiers</p>
-          <h3>Attirer des joueurs sur ton jeu</h3>
-          <p>22 pages pour faire venir tes premiers joueurs sans payer&nbsp;: les vidéos qui les attirent, la régularité, et comment les garder avec ta chaîne WhatsApp.</p>
-        </div>
-      </article>
       <article class="bonus-carte" data-bonus="fetes">
         <div class="bonus-image bonus-image-fetes">
           <img src="media/bonus-fetes.webp" width="560" height="792" loading="lazy" alt="La couverture du guide 10 jeux de fêtes prêts à lancer">
@@ -524,6 +597,24 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       </article>
     </div>
     <p class="bonus-compte" id="bonus-compte"></p>
+  </div>
+</section>
+
+<!-- ═══════════════ LA PLATEFORME DES MEMBRES ═══════════════
+     Enregistrement d'écran du vrai site (/membres, puis une vraie question
+     à l'assistant), le 06/12/2026. Ne tourne qu'à l'écran (data-autoloop). -->
+<section class="plateforme">
+  <div class="wrap plateforme-grille">
+    <div class="plateforme-texte">
+      <p class="eyebrow">Compris dans le prix</p>
+      <h2 class="t-head">Toutes mes formations, et une IA qui les connaît par cœur.</h2>
+      <p class="t-body">En plus du groupe, tu as accès à la plateforme des membres. Toutes les vidéos de formation y sont rangées par thème. Tu poses ta question à l'assistant IA&nbsp;: il te répond à partir de mes vidéos, jour et nuit, et te montre le passage à regarder.</p>
+      <ul class="recoit">
+        <li><b>Toutes les vidéos de formation</b><span>Créer ton jeu, le mettre en ligne, y mettre la pub, retirer tes gains. Et les nouvelles, au fur et à mesure.</span></li>
+        <li><b>L'assistant IA, 24&nbsp;h sur 24</b><span>Il a regardé toutes les vidéos, et t'envoie au bon moment de la bonne vidéo.</span></li>
+      </ul>
+    </div>
+    <figure class="telephone"><video src="media/plateforme-membres.mp4" poster="media/plateforme-membres.jpg" data-autoloop muted loop playsinline preload="none" aria-label="La plateforme des membres : la bibliothèque des formations, puis l'assistant IA qui répond à une question"></video></figure>
   </div>
 </section>
 
@@ -664,8 +755,8 @@ var LANCEMENT = {
   prix: 4500,
   apres: 6000,
   paliers: [
-    { de: 1,   a: 50,  bonus: ["guide", "fetes", "visuels", "ebook", "jouable", "relecture"] },
-    { de: 51,  a: 100, bonus: ["guide", "fetes", "visuels", "ebook"] },
+    { de: 1,   a: 50,  bonus: ["guide", "fetes", "visuels", "jouable", "relecture"] },
+    { de: 51,  a: 100, bonus: ["guide", "fetes", "visuels"] },
     { de: 101, a: 150, bonus: ["guide", "fetes"] }
   ]
 };
@@ -801,14 +892,14 @@ var LANCEMENT = {
       }
       li.appendChild(el("b", null, "Places " + x.de + " à " + x.a));
       li.appendChild(etat);
-      li.appendChild(el("span", null, n === max ? "Les " + n + " bonus" : n + " bonus sur " + max));
+      li.appendChild(el("span", null, n === max ? "Les " + n + " cadeaux" : n + " cadeaux sur " + max));
       ol.appendChild(li);
     });
     var der = paliers[paliers.length - 1];
     var sans = el("li", "sans");
     sans.appendChild(el("b", null, "À partir de la place " + (der.a + 1)));
     sans.appendChild(el("em"));
-    sans.appendChild(el("span", null, "Le groupe, sans bonus"));
+    sans.appendChild(el("span", null, "Le groupe et la plateforme, sans cadeau"));
     ol.appendChild(sans);
 
     tous("[data-bonus]").forEach(function (c) {
@@ -827,9 +918,8 @@ var LANCEMENT = {
     ferme("Les portes du groupe sont fermées.", " Elles rouvrent le " + quand + ", pour le dernier lancement de l'année.");
     reboursOuverture(LANCEMENT.ouverture);
     var max = LANCEMENT.paliers[0].bonus.length;
-    $("bonus-sur").textContent = "Le " + quand;
-    $("bonus-titre").textContent = "Jusqu'à " + max + " bonus, pour les premiers.";
-    $("bonus-intro").textContent = "Le jour de l'ouverture, plus tu rejoins tôt, plus tu as de bonus : ils diminuent à mesure que les places partent.";
+    $("bonus-titre").textContent = "Jusqu'à " + max + " cadeaux, pour les premiers.";
+    $("bonus-intro").textContent = "C'est Noël : pour le dernier lancement de l'année, voici mes cadeaux. Le jour de l'ouverture, plus tu rejoins tôt, plus tu en reçois : ils diminuent à mesure que les places partent.";
     echelle(LANCEMENT.paliers, null);
     $("bonus").hidden = false;
   }
@@ -851,30 +941,31 @@ var LANCEMENT = {
     tous(".js-lancement").forEach(function (e) { e.hidden = false; });
 
     var max = paliers[0].bonus.length;
-    $("bonus-titre").textContent = "Jusqu'à " + max + " bonus, pour les premiers.";
+    $("bonus-titre").textContent = "Jusqu'à " + max + " cadeaux, pour les premiers.";
     echelle(paliers, prises);
 
     var phraseFin = "Le prix passe à " + montant(LANCEMENT.apres) + " le " + dateFin(LANCEMENT.fin) + ".";
     var i = palierEnCours(paliers, prises);
     if (i != null && i >= 0) {
       var x = paliers[i], r = x.a - prises, n = x.bonus.length, suiv = paliers[i + 1];
-      var phrase = r > 1 ? "Plus que " + r + " places avec " + (n === max ? "les " : "") + n + " bonus"
-                         : "Plus qu'une place avec " + (n === max ? "les " : "") + n + " bonus";
+      var phrase = r > 1 ? "Plus que " + r + " places avec " + (n === max ? "les " : "") + n + " cadeaux"
+                         : "Plus qu'une place avec " + (n === max ? "les " : "") + n + " cadeaux";
       $("bonus-t").textContent = phrase;
       $("bonus-s").textContent = "Places " + x.de + " à " + x.a + ". Ensuite : " +
-        (suiv ? suiv.bonus.length + " bonus pour les places " + suiv.de + " à " + suiv.a : "plus de bonus") + ".";
+        (suiv ? suiv.bonus.length + " cadeaux pour les places " + suiv.de + " à " + suiv.a : "plus de cadeaux") + ".";
       $("bonus-compte").textContent = phrase + ".";
-      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + n + " bonus. " + phraseFin;
+      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + n + " cadeaux. " + phraseFin;
       $("bonus-places").hidden = false;
       setTimeout(function () { $("bonus-jauge").style.width = Math.min(100, (prises - x.de + 1) / (x.a - x.de + 1) * 100) + "%"; }, 60);
       $("bonus").hidden = false;
     } else if (i === -1) {
       /* Tous les bonus sont partis : le prix tient jusqu'à la fin du lancement. */
-      $("places-repli").textContent = "Les places avec bonus sont toutes parties. Le groupe reste à " + montant(prix) + " jusqu'au " + dateFin(LANCEMENT.fin) + ".";
+      $("places-repli").textContent = "Les places avec cadeaux sont toutes parties. Le groupe reste à " + montant(prix) + " jusqu'au " + dateFin(LANCEMENT.fin) + ".";
       $("places-repli").hidden = false;
+      $("inclus-cadeau").hidden = true;
       $("cloture").textContent = "Rejoins le groupe et démarre avec la première vidéo. " + phraseFin;
     } else {
-      $("cloture").textContent = "Les bonus diminuent à mesure que les places partent. " + phraseFin;
+      $("cloture").textContent = "Les cadeaux diminuent à mesure que les places partent. " + phraseFin;
       $("bonus").hidden = false;
     }
     compteARebours({ fin: LANCEMENT.fin, apres: LANCEMENT.apres, auBout: finLancement }, prix);

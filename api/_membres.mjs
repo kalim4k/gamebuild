@@ -104,10 +104,11 @@ export const LANCEMENT = {
   apres: 6000
 };
 export const LANCEMENT_DEPART = null;
-/* a : la dernière place du palier. Les bonus, dans l'ordre de la page après achat. */
+/* a : la dernière place du palier. Les bonus, dans l'ordre de la page après achat.
+   L'e-book « Attirer des joueurs » n'en fait plus partie : tous les membres l'ont déjà. */
 export const PALIERS = [
-  { a: 50,  bonus: ["guide", "fetes", "visuels", "ebook", "jouable", "relecture"] },
-  { a: 100, bonus: ["guide", "fetes", "visuels", "ebook"] },
+  { a: 50,  bonus: ["guide", "fetes", "visuels", "jouable", "relecture"] },
+  { a: 100, bonus: ["guide", "fetes", "visuels"] },
   { a: 150, bonus: ["guide", "fetes"] }
 ];
 /* Les bonus restent ouverts 3 h après la fin : pour qui a payé à 23 h 58

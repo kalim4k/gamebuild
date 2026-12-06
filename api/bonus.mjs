@@ -5,10 +5,11 @@
    son jeton (colonne palier de bonus_acces) : les 50 premiers ont les 6
    bonus, les suivants moins. Les jetons des vagues de novembre (palier
    vide) gardent leurs 2 bonus : le guide et les visuels.
-   Bonus du lancement : guide, fetes (les 10 jeux de fêtes), ebook (Attirer
-   des joueurs), visuels, jouable (le code de réduction Jouable, dans la
+   Bonus du lancement : guide, fetes (les 10 jeux de fêtes), visuels, jouable (le code de réduction Jouable, dans la
    table reglages, clé « code-jouable »), relecture (le jeu relu par Kalim,
-   demandé sur WhatsApp avec le numéro de place).
+   demandé sur WhatsApp avec le numéro de place). Le fichier ebook reste
+   servi si un palier le contient, mais aucun ne le contient plus : tous les
+   membres ont déjà l'e-book.
 
    Bonus 1 : le guide PDF, rangé dans la base (table bonus_fichiers), jamais
              dans le dépôt, qui est public.
