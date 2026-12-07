@@ -5,7 +5,7 @@
    son jeton (colonne palier de bonus_acces) : les 50 premiers ont les 3
    bonus, les suivants moins. Les jetons des vagues de novembre (palier
    vide) gardent leurs 2 bonus : le guide et les visuels.
-   Bonus du lancement : guide, jeu (Tour de Cadeaux, un jeu de Noël en un
+   Bonus du lancement : guide, jeu (La Boule de Neige, un jeu de Noël en un
    fichier HTML), fetes (les 10 jeux de fêtes), facebook (l'e-book des
    commentaires), depannage (Mon jeu ne marche pas), visuels.
    Le code jouable (table reglages, clé « code-jouable ») et le fichier ebook
@@ -64,7 +64,7 @@ const FICHIERS = {
   ebook: "Attirer-des-joueurs-sur-ton-jeu.pdf",
   facebook: "Attirer-des-joueurs-avec-Facebook.pdf",
   depannage: "Mon-jeu-ne-marche-pas.pdf",
-  jeu: "tour-de-cadeaux.html"
+  jeu: "boule-de-neige.html"
 };
 const DETOUREES = new Set(["personnage", "objet", "obstacle"]);
 const NOMS_FICHIERS = { icone: "icone", fond: "fond", personnage: "personnage", objet: "objet", obstacle: "obstacle" };
