@@ -105,11 +105,13 @@ export const LANCEMENT = {
 };
 export const LANCEMENT_DEPART = null;
 /* a : la dernière place du palier. Les bonus, dans l'ordre de la page après achat.
-   L'e-book « Attirer des joueurs » n'en fait plus partie : tous les membres l'ont déjà. */
+   Plus d'e-book « Attirer des joueurs » (tous les membres l'ont déjà), ni de
+   Jouable à 2 000 F (une promotion de 24 h que Kalim lance quand il veut,
+   pour tous), ni de relecture en vocal (07/12/2026). */
 export const PALIERS = [
-  { a: 50,  bonus: ["guide", "fetes", "visuels", "jouable", "relecture"] },
-  { a: 100, bonus: ["guide", "fetes", "visuels"] },
-  { a: 150, bonus: ["guide", "fetes"] }
+  { a: 50,  bonus: ["guide", "fetes", "visuels"] },
+  { a: 100, bonus: ["guide", "fetes"] },
+  { a: 150, bonus: ["fetes"] }
 ];
 /* Les bonus restent ouverts 3 h après la fin : pour qui a payé à 23 h 58
    et ouvre la page après achat un peu plus tard. */

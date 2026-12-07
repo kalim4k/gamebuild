@@ -228,8 +228,6 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .bonus-carte.parti .bonus-pour{ background: rgba(255,255,255,.1); color: #a1a1a6; }
 .bonus-image-fetes{ background: radial-gradient(circle at 70% 20%, #e8463a 0, #8a1630 55%, #3a0716 100%); }
 .bonus-image-fetes img{ filter: drop-shadow(0 16px 28px rgba(0,0,0,.6)); }
-.bonus-image-jouable{ background: linear-gradient(160deg, #6a5cff 0%, #3b2bd1 60%, #1d1470 100%); }
-.bonus-image-relecture{ background: linear-gradient(160deg, #1aa37a 0%, #0f6e55 60%, #073a2d 100%); }
 .bonus-gros{ position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; color: #fff; text-align: center; padding: 16px; }
 .bonus-gros s{ font-size: 20px; color: rgba(255,255,255,.62); }
 .bonus-gros b{ font-size: clamp(44px, 9vw, 58px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
@@ -237,9 +235,6 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .bonus-gros svg{ width: 70px; height: 70px; }
 @media (min-width: 900px){
   .bonus-grille.six{ grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; }
-}
-@media (max-width: 640px){
-  .bonus-image.bonus-image-jouable, .bonus-image.bonus-image-relecture{ aspect-ratio: 2 / 1; }
 }
 
 /* ---------- Le lancement de décembre : les bonus en cadeaux de Noël ----------
@@ -286,7 +281,7 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .bonus.noel .echelle li.sans{ background: transparent; box-shadow: inset 0 0 0 1px rgba(255,207,110,.22); }
 .bonus.noel .bonus-compte{ color: #ffcf6e; }
 .bonus.noel .t-body{ color: #d9c3c7; }
-/* 5 cadeaux : les rangées incomplètes restent centrées. */
+/* Les rangées incomplètes restent centrées. */
 .bonus-grille.six{ display: flex; flex-wrap: wrap; justify-content: center; }
 .bonus-grille.six > .bonus-carte{ flex: 0 1 calc(50% - 10px); }
 @media (min-width: 900px){ .bonus-grille.six > .bonus-carte{ flex-basis: calc(33.333% - 14px); } }
@@ -534,37 +529,10 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
   <div class="wrap stack">
     <div class="noel-image"><img src="media/noel-cadeaux.webp" width="1200" height="900" loading="lazy" alt="Le Papa Noël qui tend un cadeau, avec sa hotte pleine de cadeaux"></div>
     <p class="eyebrow" id="bonus-sur">Mes cadeaux de Noël</p>
-    <h2 class="t-head" id="bonus-titre">Jusqu'à 5 cadeaux, pour les premiers.</h2>
+    <h2 class="t-head" id="bonus-titre">Jusqu'à 3 cadeaux, pour les premiers.</h2>
     <p class="t-body measure" id="bonus-intro">C'est Noël&nbsp;: pour le dernier lancement de l'année, voici mes cadeaux. Plus tu rejoins tôt, plus tu en reçois&nbsp;: ils diminuent à mesure que les places partent. Tu les ouvres sur la page qui s'affiche juste après ton paiement.</p>
     <ol class="echelle" id="echelle" aria-label="Les bonus selon ta place"></ol>
     <div class="bonus-grille six">
-      <article class="bonus-carte" data-bonus="relecture">
-        <div class="bonus-image bonus-image-relecture">
-          <div class="bonus-gros" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-            <span>Mes conseils en vocal</span>
-          </div>
-        </div>
-        <div class="bonus-texte">
-          <p class="bonus-pour">Pour les 50 premiers</p>
-          <h3>Ton jeu relu par moi</h3>
-          <p>Quand ton jeu est en ligne, tu m'envoies son lien&nbsp;: je l'essaie et je te réponds en vocal, avec ce qu'il faut améliorer pour garder tes joueurs.</p>
-        </div>
-      </article>
-      <article class="bonus-carte" data-bonus="jouable">
-        <div class="bonus-image bonus-image-jouable">
-          <div class="bonus-gros" aria-hidden="true">
-            <s>3&nbsp;000&nbsp;F</s>
-            <b>2&nbsp;000&nbsp;F</b>
-            <span>pour mettre ton jeu en ligne</span>
-          </div>
-        </div>
-        <div class="bonus-texte">
-          <p class="bonus-pour">Pour les 50 premiers</p>
-          <h3>Jouable à 2&nbsp;000&nbsp;F</h3>
-          <p>Ton code de réduction pour Jouable, qui met ton jeu en ligne&nbsp;: 2&nbsp;000&nbsp;F au lieu de 3&nbsp;000&nbsp;F, une seule fois.</p>
-        </div>
-      </article>
       <article class="bonus-carte" data-bonus="visuels">
         <div class="bonus-image bonus-image-visuel">
           <img src="media/bonus-visuel.webp" width="480" height="480" loading="lazy" alt="Un personnage créé pour un jeu de vendeur de mangues">
@@ -575,16 +543,6 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           <p>Tu décris ton jeu, et tu reçois en 2&nbsp;minutes son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle. Ton jeu a son propre style dès le départ.</p>
         </div>
       </article>
-      <article class="bonus-carte" data-bonus="fetes">
-        <div class="bonus-image bonus-image-fetes">
-          <img src="media/bonus-fetes.webp" width="560" height="792" loading="lazy" alt="La couverture du guide 10 jeux de fêtes prêts à lancer">
-        </div>
-        <div class="bonus-texte">
-          <p class="bonus-pour">Pour les 150 premiers</p>
-          <h3>10 jeux de fêtes prêts à lancer</h3>
-          <p>10 idées de jeux pour Noël et le Nouvel An, chacune avec son message à donner à Claude et son visuel. Pendant les fêtes, les gens ont le temps de jouer.</p>
-        </div>
-      </article>
       <article class="bonus-carte" data-bonus="guide">
         <div class="bonus-image bonus-image-guide">
           <img src="media/bonus-guide.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Ton jeu en ligne, étape par étape">
@@ -593,6 +551,16 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           <p class="bonus-pour">Pour les 150 premiers</p>
           <h3>Le guide pas à pas</h3>
           <p>36 pages à suivre dans l'ordre&nbsp;: choisir ton jeu, le construire avec l'IA, le mettre en ligne, y mettre la publicité et faire venir tes joueurs.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="fetes">
+        <div class="bonus-image bonus-image-fetes">
+          <img src="media/bonus-fetes.webp" width="560" height="792" loading="lazy" alt="La couverture du guide 10 jeux de fêtes prêts à lancer">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 150 premiers</p>
+          <h3>10 jeux de fêtes prêts à lancer</h3>
+          <p>10 idées de jeux pour Noël et le Nouvel An, chacune avec son message à donner à Claude et son visuel. Pendant les fêtes, les gens ont le temps de jouer.</p>
         </div>
       </article>
     </div>
@@ -755,9 +723,9 @@ var LANCEMENT = {
   prix: 4500,
   apres: 6000,
   paliers: [
-    { de: 1,   a: 50,  bonus: ["guide", "fetes", "visuels", "jouable", "relecture"] },
-    { de: 51,  a: 100, bonus: ["guide", "fetes", "visuels"] },
-    { de: 101, a: 150, bonus: ["guide", "fetes"] }
+    { de: 1,   a: 50,  bonus: ["guide", "fetes", "visuels"] },
+    { de: 51,  a: 100, bonus: ["guide", "fetes"] },
+    { de: 101, a: 150, bonus: ["fetes"] }
   ]
 };
 
@@ -876,6 +844,9 @@ var LANCEMENT = {
   }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
+  /* « 1 cadeau », « 3 cadeaux ». */
+  function cadeaux(n) { return n + (n > 1 ? " cadeaux" : " cadeau"); }
+
   function echelle(paliers, prises) {
     var ol = $("echelle"), max = paliers[0].bonus.length;
     ol.textContent = "";
@@ -892,7 +863,7 @@ var LANCEMENT = {
       }
       li.appendChild(el("b", null, "Places " + x.de + " à " + x.a));
       li.appendChild(etat);
-      li.appendChild(el("span", null, n === max ? "Les " + n + " cadeaux" : n + " cadeaux sur " + max));
+      li.appendChild(el("span", null, n === max ? "Les " + n + " cadeaux" : cadeaux(n) + " sur " + max));
       ol.appendChild(li);
     });
     var der = paliers[paliers.length - 1];
@@ -948,13 +919,12 @@ var LANCEMENT = {
     var i = palierEnCours(paliers, prises);
     if (i != null && i >= 0) {
       var x = paliers[i], r = x.a - prises, n = x.bonus.length, suiv = paliers[i + 1];
-      var phrase = r > 1 ? "Plus que " + r + " places avec " + (n === max ? "les " : "") + n + " cadeaux"
-                         : "Plus qu'une place avec " + (n === max ? "les " : "") + n + " cadeaux";
+      var phrase = (r > 1 ? "Plus que " + r + " places avec " : "Plus qu'une place avec ") + (n === max ? "les " : "") + cadeaux(n);
       $("bonus-t").textContent = phrase;
       $("bonus-s").textContent = "Places " + x.de + " à " + x.a + ". Ensuite : " +
-        (suiv ? suiv.bonus.length + " cadeaux pour les places " + suiv.de + " à " + suiv.a : "plus de cadeaux") + ".";
+        (suiv ? cadeaux(suiv.bonus.length) + " pour les places " + suiv.de + " à " + suiv.a : "plus de cadeau") + ".";
       $("bonus-compte").textContent = phrase + ".";
-      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + n + " cadeaux. " + phraseFin;
+      $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + cadeaux(n) + ". " + phraseFin;
       $("bonus-places").hidden = false;
       setTimeout(function () { $("bonus-jauge").style.width = Math.min(100, (prises - x.de + 1) / (x.a - x.de + 1) * 100) + "%"; }, 60);
       $("bonus").hidden = false;
