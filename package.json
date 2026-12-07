@@ -12,6 +12,7 @@
     "@neondatabase/serverless": "^0.10.4",
     "@vercel/blob": "2.8.2",
     "livekit-server-sdk": "2.19.2",
-    "sharp": "0.35.4"
+    "sharp": "0.35.4",
+    "web-push": "4.0.0"
   }
 }

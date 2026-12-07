@@ -6,7 +6,8 @@
     "api/conseil.mjs": { "maxDuration": 60 },
     "api/bonus.mjs": { "maxDuration": 60 },
     "api/membres.mjs": { "maxDuration": 60 },
-    "api/assistant.mjs": { "maxDuration": 60 }
+    "api/assistant.mjs": { "maxDuration": 60 },
+    "api/notifications.mjs": { "maxDuration": 120 }
   },
   "redirects": [
     { "source": "/", "destination": "/chaine", "permanent": false },
@@ -70,6 +71,28 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/notifier",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
