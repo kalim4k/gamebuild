@@ -8,7 +8,8 @@
    Usage, depuis la racine du projet, avec DATABASE_URL dans .env.local :
      node scripts/init-bonus.mjs                        tables seulement
      node scripts/init-bonus.mjs chemin/du.pdf          tables + guide
-     node scripts/init-bonus.mjs chemin/du.pdf fetes    tables + un autre PDF (guide, fetes, ebook)
+     node scripts/init-bonus.mjs chemin/du.pdf fetes    tables + un autre fichier (guide, fetes, ebook,
+                                                        facebook, depannage, ou jeu pour le .html)
      node scripts/init-bonus.mjs --code-jouable CODE    le code de réduction Jouable du lancement */
 
 import { readFileSync, existsSync } from "node:fs";
@@ -70,10 +71,11 @@ if (process.argv[2] === "--code-jouable") {
 } else if (process.argv[2]) {
   const pdf = process.argv[2];
   const nom = process.argv[3] || "guide";
-  if (!["guide", "fetes", "ebook"].includes(nom)) { console.error("Nom inconnu :", nom); process.exit(1); }
+  if (!["guide", "fetes", "ebook", "facebook", "depannage", "jeu"].includes(nom)) { console.error("Nom inconnu :", nom); process.exit(1); }
   const octets = readFileSync(pdf);
-  await sql`INSERT INTO bonus_fichiers (nom, octets, type) VALUES (${nom}, ${octets}, 'application/pdf')
+  const type = /\.html?$/i.test(pdf) ? "text/html; charset=utf-8" : "application/pdf";
+  await sql`INSERT INTO bonus_fichiers (nom, octets, type) VALUES (${nom}, ${octets}, ${type})
             ON CONFLICT (nom) DO UPDATE SET octets = EXCLUDED.octets, type = EXCLUDED.type, maj_le = now()`;
   const [r] = await sql`SELECT octet_length(octets) AS n FROM bonus_fichiers WHERE nom = ${nom}`;
-  console.log("PDF rangé :", nom, r.n, "octets.");
+  console.log("Fichier rangé :", nom, type, r.n, "octets.");
 }

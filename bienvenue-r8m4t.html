@@ -272,6 +272,45 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       </a>
     </div>
 
+    <div class="carte" data-bonus="jeu" hidden>
+      <p class="num">Bonus</p>
+      <h3>Un jeu de Noël prêt à publier</h3>
+      <p class="gris">«&nbsp;Tour de Cadeaux&nbsp;»&nbsp;: le joueur empile des cadeaux le plus haut possible. Le jeu est complet&nbsp;: record, sons, neige, bouton pour défier un ami sur WhatsApp, et une place pour tes pubs à l'écran de fin.</p>
+      <a class="bleu" id="dl-jeu" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger le jeu (fichier HTML)
+      </a>
+      <div class="info" style="margin-top:12px">
+        <b>Pour le publier</b>
+        <ol>
+          <li>Pour le mettre à ton nom, envoie le fichier à Claude&nbsp;: «&nbsp;Change le nom du jeu en …, ne change rien d'autre et redonne-moi le fichier HTML complet.&nbsp;»</li>
+          <li>Sur Jouable, appuie sur «&nbsp;Publier un jeu&nbsp;» et importe le fichier.</li>
+          <li>Pour la pub, donne tes codes Adsterra à Claude avec le message des pubs du guide (étape 6.3)&nbsp;: il les place à l'écran de fin, jamais pendant la partie.</li>
+        </ol>
+      </div>
+      <p class="petit" style="margin-top:10px">Sur iPhone, le fichier arrive dans l'app Fichiers.</p>
+    </div>
+
+    <div class="carte" data-bonus="facebook" hidden>
+      <p class="num">Bonus</p>
+      <h3>Attirer des joueurs avec Facebook</h3>
+      <p class="gris">15 pages sur la technique des commentaires&nbsp;: repérer le sujet du moment, en faire un jeu vite, et poster son lien sous les publications qui en parlent, sans te faire bloquer.</p>
+      <a class="bleu" id="dl-facebook" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger l'e-book (PDF)
+      </a>
+    </div>
+
+    <div class="carte" data-bonus="depannage" hidden>
+      <p class="num">Bonus</p>
+      <h3>Mon jeu ne marche pas</h3>
+      <p class="gris">Les 24 blocages les plus courants, de Claude jusqu'au paiement de tes gains. Pour chacun&nbsp;: pourquoi ça arrive, quoi faire, et le message exact à envoyer à Claude.</p>
+      <a class="bleu" id="dl-depannage" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger le guide (PDF)
+      </a>
+    </div>
+
     <div class="carte" data-bonus="ebook" hidden>
       <p class="num">Bonus</p>
       <h3>Attirer des joueurs sur ton jeu</h3>
@@ -455,7 +494,7 @@ var LIEN_GROUPE = "https://chat.whatsapp.com/DpfCQO3QSEz7TXKsNl4jES";
     $("bonus-titre").textContent = n > 1 ? "Tes " + n + " bonus" : "Ton bonus";
     var place = d.lancement && d.place ? "place n° " + d.place + " du lancement, code " + d.code6 : "code " + d.code6;
     if (d.lancement && d.place) $("bonus-sur").textContent = "Place n° " + d.place + " : tu fais partie des " + d.palierA + " premiers";
-    ["guide", "fetes", "ebook"].forEach(function (f) {
+    ["guide", "jeu", "fetes", "facebook", "depannage", "ebook"].forEach(function (f) {
       $("dl-" + f).href = "/api/bonus?fichier=" + f + "&j=" + encodeURIComponent(jeton);
     });
     if (d.code) {

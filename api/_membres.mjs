@@ -107,11 +107,14 @@ export const LANCEMENT_DEPART = null;
 /* a : la dernière place du palier. Les bonus, dans l'ordre de la page après achat.
    Plus d'e-book « Attirer des joueurs » (tous les membres l'ont déjà), ni de
    Jouable à 2 000 F (une promotion de 24 h que Kalim lance quand il veut,
-   pour tous), ni de relecture en vocal (07/12/2026). */
+   pour tous), ni de relecture en vocal (07/12/2026). Trois cadeaux en plus
+   le même jour : le jeu de Noël prêt à publier (jeu), l'e-book « Attirer des
+   joueurs avec Facebook » (facebook) et le guide « Mon jeu ne marche pas »
+   (depannage). */
 export const PALIERS = [
-  { a: 50,  bonus: ["guide", "fetes", "visuels"] },
-  { a: 100, bonus: ["guide", "fetes"] },
-  { a: 150, bonus: ["fetes"] }
+  { a: 50,  bonus: ["guide", "jeu", "fetes", "facebook", "depannage", "visuels"] },
+  { a: 100, bonus: ["guide", "facebook", "fetes", "depannage"] },
+  { a: 150, bonus: ["fetes", "depannage"] }
 ];
 /* Les bonus restent ouverts 3 h après la fin : pour qui a payé à 23 h 58
    et ouvre la page après achat un peu plus tard. */

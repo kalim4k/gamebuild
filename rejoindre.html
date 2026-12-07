@@ -228,6 +228,10 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .bonus-carte.parti .bonus-pour{ background: rgba(255,255,255,.1); color: #a1a1a6; }
 .bonus-image-fetes{ background: radial-gradient(circle at 70% 20%, #e8463a 0, #8a1630 55%, #3a0716 100%); }
 .bonus-image-fetes img{ filter: drop-shadow(0 16px 28px rgba(0,0,0,.6)); }
+.bonus-image-jeu{ background: radial-gradient(circle at 50% 0%, #3f6fae 0, #14305a 55%, #08142b 100%); }
+.bonus-image-facebook{ background: radial-gradient(circle at 30% 20%, #5b8cff 0, #1b3f9e 55%, #08163d 100%); }
+.bonus-image-depannage{ background: radial-gradient(circle at 70% 20%, #ffa13d 0, #b2470c 55%, #3d1503 100%); }
+.bonus-image-jeu img, .bonus-image-facebook img, .bonus-image-depannage img{ filter: drop-shadow(0 16px 28px rgba(0,0,0,.6)); }
 .bonus-gros{ position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; color: #fff; text-align: center; padding: 16px; }
 .bonus-gros s{ font-size: 20px; color: rgba(255,255,255,.62); }
 .bonus-gros b{ font-size: clamp(44px, 9vw, 58px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
@@ -529,7 +533,7 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
   <div class="wrap stack">
     <div class="noel-image"><img src="media/noel-cadeaux.webp" width="1200" height="900" loading="lazy" alt="Le Papa Noël qui tend un cadeau, avec sa hotte pleine de cadeaux"></div>
     <p class="eyebrow" id="bonus-sur">Mes cadeaux de Noël</p>
-    <h2 class="t-head" id="bonus-titre">Jusqu'à 3 cadeaux, pour les premiers.</h2>
+    <h2 class="t-head" id="bonus-titre">Jusqu'à 6 cadeaux, pour les premiers.</h2>
     <p class="t-body measure" id="bonus-intro">C'est Noël&nbsp;: pour le dernier lancement de l'année, voici mes cadeaux. Plus tu rejoins tôt, plus tu en reçois&nbsp;: ils diminuent à mesure que les places partent. Tu les ouvres sur la page qui s'affiche juste après ton paiement.</p>
     <ol class="echelle" id="echelle" aria-label="Les bonus selon ta place"></ol>
     <div class="bonus-grille six">
@@ -538,9 +542,19 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           <img src="media/bonus-visuel.webp" width="480" height="480" loading="lazy" alt="Un personnage créé pour un jeu de vendeur de mangues">
         </div>
         <div class="bonus-texte">
-          <p class="bonus-pour">Pour les 100 premiers</p>
+          <p class="bonus-pour">Pour les 50 premiers</p>
           <h3>Les visuels de ton jeu</h3>
           <p>Tu décris ton jeu, et tu reçois en 2&nbsp;minutes son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle. Ton jeu a son propre style dès le départ.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="jeu">
+        <div class="bonus-image bonus-image-jeu">
+          <img src="media/bonus-jeu.webp" width="450" height="810" loading="lazy" alt="Le jeu Tour de Cadeaux sur un téléphone : une tour de cadeaux sous la neige">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 50 premiers</p>
+          <h3>Un jeu de Noël prêt à publier</h3>
+          <p>«&nbsp;Tour de Cadeaux&nbsp;»&nbsp;: un jeu complet, avec son record, ses sons et la place pour tes pubs. Tu le mets à ton nom et tu le publies sur Jouable dès aujourd'hui.</p>
         </div>
       </article>
       <article class="bonus-carte" data-bonus="guide">
@@ -548,9 +562,19 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           <img src="media/bonus-guide.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Ton jeu en ligne, étape par étape">
         </div>
         <div class="bonus-texte">
-          <p class="bonus-pour">Pour les 150 premiers</p>
+          <p class="bonus-pour">Pour les 100 premiers</p>
           <h3>Le guide pas à pas</h3>
           <p>36 pages à suivre dans l'ordre&nbsp;: choisir ton jeu, le construire avec l'IA, le mettre en ligne, y mettre la publicité et faire venir tes joueurs.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="facebook">
+        <div class="bonus-image bonus-image-facebook">
+          <img src="media/bonus-facebook.webp" width="560" height="792" loading="lazy" alt="La couverture de l'e-book Attirer des joueurs avec Facebook">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 100 premiers</p>
+          <h3>Attirer des joueurs avec Facebook</h3>
+          <p>La technique des commentaires&nbsp;: un jeu sur le sujet du moment, et son lien sous les publications qui en parlent. Avec les règles pour ne pas te faire bloquer.</p>
         </div>
       </article>
       <article class="bonus-carte" data-bonus="fetes">
@@ -561,6 +585,16 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           <p class="bonus-pour">Pour les 150 premiers</p>
           <h3>10 jeux de fêtes prêts à lancer</h3>
           <p>10 idées de jeux pour Noël et le Nouvel An, chacune avec son message à donner à Claude et son visuel. Pendant les fêtes, les gens ont le temps de jouer.</p>
+        </div>
+      </article>
+      <article class="bonus-carte" data-bonus="depannage">
+        <div class="bonus-image bonus-image-depannage">
+          <img src="media/bonus-depannage.webp" width="560" height="792" loading="lazy" alt="La couverture du guide Mon jeu ne marche pas">
+        </div>
+        <div class="bonus-texte">
+          <p class="bonus-pour">Pour les 150 premiers</p>
+          <h3>Mon jeu ne marche pas</h3>
+          <p>Les 24 blocages les plus courants, de Claude jusqu'au paiement de tes gains. Pour chacun&nbsp;: pourquoi ça arrive, quoi faire, et le message exact à envoyer à Claude.</p>
         </div>
       </article>
     </div>
@@ -723,9 +757,9 @@ var LANCEMENT = {
   prix: 4500,
   apres: 6000,
   paliers: [
-    { de: 1,   a: 50,  bonus: ["guide", "fetes", "visuels"] },
-    { de: 51,  a: 100, bonus: ["guide", "fetes"] },
-    { de: 101, a: 150, bonus: ["fetes"] }
+    { de: 1,   a: 50,  bonus: ["guide", "jeu", "fetes", "facebook", "depannage", "visuels"] },
+    { de: 51,  a: 100, bonus: ["guide", "facebook", "fetes", "depannage"] },
+    { de: 101, a: 150, bonus: ["fetes", "depannage"] }
   ]
 };
 

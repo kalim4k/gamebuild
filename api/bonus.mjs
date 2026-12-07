@@ -5,7 +5,9 @@
    son jeton (colonne palier de bonus_acces) : les 50 premiers ont les 3
    bonus, les suivants moins. Les jetons des vagues de novembre (palier
    vide) gardent leurs 2 bonus : le guide et les visuels.
-   Bonus du lancement : guide, fetes (les 10 jeux de fêtes), visuels.
+   Bonus du lancement : guide, jeu (Tour de Cadeaux, un jeu de Noël en un
+   fichier HTML), fetes (les 10 jeux de fêtes), facebook (l'e-book des
+   commentaires), depannage (Mon jeu ne marche pas), visuels.
    Le code jouable (table reglages, clé « code-jouable ») et le fichier ebook
    restent servis si un palier les contient, mais aucun ne les contient
    plus : Jouable à 2 000 F est une promotion à part, et tous les membres
@@ -35,7 +37,8 @@
    POST {action: "generer", j, jeu}      -> lance les 5 images
    POST {action: "refaire", j, sorte}    -> refait une image
    GET  ?image=<id>[&dl=nom]             -> l'image (WebP)
-   GET  ?fichier=guide|fetes|ebook&j=    -> un PDF du palier (?guide=1 : le guide) */
+   GET  ?fichier=guide|fetes|facebook|depannage|jeu|ebook&j=
+                                         -> un fichier du palier, PDF ou HTML (?guide=1 : le guide) */
 
 import { neon } from "@neondatabase/serverless";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
@@ -58,7 +61,10 @@ const BONUS_NOVEMBRE = ["guide", "visuels"];  /* les jetons d'avant le lancement
 const FICHIERS = {
   guide: "Ton-jeu-en-ligne-etape-par-etape.pdf",
   fetes: "10-jeux-de-fetes-prets-a-lancer.pdf",
-  ebook: "Attirer-des-joueurs-sur-ton-jeu.pdf"
+  ebook: "Attirer-des-joueurs-sur-ton-jeu.pdf",
+  facebook: "Attirer-des-joueurs-avec-Facebook.pdf",
+  depannage: "Mon-jeu-ne-marche-pas.pdf",
+  jeu: "tour-de-cadeaux.html"
 };
 const DETOUREES = new Set(["personnage", "objet", "obstacle"]);
 const NOMS_FICHIERS = { icone: "icone", fond: "fond", personnage: "personnage", objet: "objet", obstacle: "obstacle" };
@@ -301,6 +307,7 @@ export default async function handler(req, res) {
         if (!f) { res.status(404).json({ erreur: "Ce bonus n'est pas encore en ligne." }); return; }
         res.setHeader("Content-Type", f.type);
         res.setHeader("Content-Disposition", `attachment; filename="${FICHIERS[nomFichier]}"`);
+        res.setHeader("X-Content-Type-Options", "nosniff");
         res.setHeader("Cache-Control", "private, max-age=3600");
         res.status(200).send(Buffer.from(f.octets));
         return;
