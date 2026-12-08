@@ -228,7 +228,8 @@ a{ color: var(--blue-ink); text-decoration: none; }
    Au format 9:16 des vidéos, un bouton de lecture par-dessus l'affiche.
    Sur mobile, elles se balayent sur une ligne, assez larges pour être
    regardées sans plein écran. */
-.reel-videos{ grid-template-columns: repeat(5, 1fr); }
+.reel-videos{ grid-template-columns: repeat(3, 1fr); }
+.reel-videos .reel-item{ max-width: 240px; justify-self: center; width: 100%; }
 .media-916{ aspect-ratio: 9 / 16; }
 .vid-play{
   position: absolute; inset: 0; z-index: 2;
@@ -423,44 +424,28 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
 
     <div class="reel reel-videos">
       <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv01.mp4" poster="media/videos/nv01.jpg" playsinline preload="none"></video>
+        <video src="media/videos/nv02.mp4" poster="media/videos/nv02.jpg" playsinline preload="none"></video>
         <button class="vid-play" type="button" aria-label="Lire la vidéo 1"></button>
       </figure>
       <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv02.mp4" poster="media/videos/nv02.jpg" playsinline preload="none"></video>
+        <video src="media/videos/nv05.mp4" poster="media/videos/nv05.jpg" playsinline preload="none"></video>
         <button class="vid-play" type="button" aria-label="Lire la vidéo 2"></button>
       </figure>
       <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv03.mp4" poster="media/videos/nv03.jpg" playsinline preload="none"></video>
+        <video src="media/videos/nv06.mp4" poster="media/videos/nv06.jpg" playsinline preload="none"></video>
         <button class="vid-play" type="button" aria-label="Lire la vidéo 3"></button>
       </figure>
       <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv04.mp4" poster="media/videos/nv04.jpg" playsinline preload="none"></video>
+        <video src="media/videos/nv07.mp4" poster="media/videos/nv07.jpg" playsinline preload="none"></video>
         <button class="vid-play" type="button" aria-label="Lire la vidéo 4"></button>
       </figure>
       <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv05.mp4" poster="media/videos/nv05.jpg" playsinline preload="none"></video>
+        <video src="media/videos/nv08.mp4" poster="media/videos/nv08.jpg" playsinline preload="none"></video>
         <button class="vid-play" type="button" aria-label="Lire la vidéo 5"></button>
       </figure>
       <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv06.mp4" poster="media/videos/nv06.jpg" playsinline preload="none"></video>
-        <button class="vid-play" type="button" aria-label="Lire la vidéo 6"></button>
-      </figure>
-      <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv07.mp4" poster="media/videos/nv07.jpg" playsinline preload="none"></video>
-        <button class="vid-play" type="button" aria-label="Lire la vidéo 7"></button>
-      </figure>
-      <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv08.mp4" poster="media/videos/nv08.jpg" playsinline preload="none"></video>
-        <button class="vid-play" type="button" aria-label="Lire la vidéo 8"></button>
-      </figure>
-      <figure class="media media-916 reel-item vid">
-        <video src="media/videos/nv09.mp4" poster="media/videos/nv09.jpg" playsinline preload="none"></video>
-        <button class="vid-play" type="button" aria-label="Lire la vidéo 9"></button>
-      </figure>
-      <figure class="media media-916 reel-item vid">
         <video src="media/videos/nv10.mp4" poster="media/videos/nv10.jpg" playsinline preload="none"></video>
-        <button class="vid-play" type="button" aria-label="Lire la vidéo 10"></button>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 6"></button>
       </figure>
     </div>
   </div>
