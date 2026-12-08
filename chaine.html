@@ -224,6 +224,37 @@ a{ color: var(--blue-ink); text-decoration: none; }
   .reel-4 .reel-item{ flex: none; width: 38vw; max-width: 170px; scroll-snap-align: start; }
 }
 
+/* ---------- Vidéos à regarder ----------
+   Au format 9:16 des vidéos, un bouton de lecture par-dessus l'affiche.
+   Sur mobile, elles se balayent sur une ligne, assez larges pour être
+   regardées sans plein écran. */
+.reel-videos{ grid-template-columns: repeat(5, 1fr); }
+.media-916{ aspect-ratio: 9 / 16; }
+.vid-play{
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+  border: 0; padding: 0; margin: 0; cursor: pointer;
+  background: rgba(0,0,0,.14);
+  -webkit-tap-highlight-color: transparent;
+}
+.vid-play::before{
+  content: ""; width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%231d1d1f'/%3E%3C/svg%3E") no-repeat 56% 50% / 24px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.vid.is-on .vid-play{ display: none; }
+@media (max-width: 733px){
+  .reel-videos{
+    display: flex; gap: 14px; overflow-x: auto;
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut); scroll-padding-inline: var(--gut);
+    width: auto; align-self: stretch;
+  }
+  .reel-videos::-webkit-scrollbar{ display: none; }
+  .reel-videos .reel-item{ flex: none; width: clamp(180px, 58vw, 240px); scroll-snap-align: start; }
+}
+
 /* ---------- Pied de page ---------- */
 
 footer{
@@ -381,6 +412,60 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ═══════════════ LES VIDÉOS ═══════════════
+     Elles ne démarrent qu'au toucher, avec le son, et ne bouclent pas.
+     preload="none" : rien n'est téléchargé avant qu'on appuie. -->
+<section>
+  <div class="wrap stack">
+    <p class="eyebrow">En vidéo</p>
+    <h2 class="t-head">Tout s'explique<br>en moins d'une minute.</h2>
+    <p class="t-body measure">Appuie sur une vidéo pour la regarder, avec le son.</p>
+
+    <div class="reel reel-videos">
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv01.mp4" poster="media/videos/nv01.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 1"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv02.mp4" poster="media/videos/nv02.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 2"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv03.mp4" poster="media/videos/nv03.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 3"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv04.mp4" poster="media/videos/nv04.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 4"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv05.mp4" poster="media/videos/nv05.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 5"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv06.mp4" poster="media/videos/nv06.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 6"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv07.mp4" poster="media/videos/nv07.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 7"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv08.mp4" poster="media/videos/nv08.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 8"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv09.mp4" poster="media/videos/nv09.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 9"></button>
+      </figure>
+      <figure class="media media-916 reel-item vid">
+        <video src="media/videos/nv10.mp4" poster="media/videos/nv10.jpg" playsinline preload="none"></video>
+        <button class="vid-play" type="button" aria-label="Lire la vidéo 10"></button>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════ CE QUE ÇA RAPPORTE ═══════════════ -->
 <section class="band-alt">
   <div class="wrap stack">
@@ -517,6 +602,42 @@ var LIEN_CHAINE = "https://www.whatsapp.com/channel/0029Vb8XIsmFnSzD0G0r5a2G";
     Array.prototype.forEach.call(loops, function (v) { vio.observe(v); });
   } else {
     Array.prototype.forEach.call(loops, joue);
+  }
+
+  /* ---------- Vidéos à regarder : au toucher, une seule à la fois ----------
+     Le bouton lance la vidéo avec le son et fait apparaître les commandes.
+     Une autre qui démarre arrête la précédente ; une vidéo qui sort de
+     l'écran se met en pause ; à la fin, elle revient à son affiche. */
+  var vids = document.querySelectorAll(".vid");
+  function seule(f) {
+    Array.prototype.forEach.call(vids, function (g) {
+      var w = g.querySelector("video");
+      if (g !== f && !w.paused) w.pause();
+    });
+  }
+  Array.prototype.forEach.call(vids, function (f) {
+    var v = f.querySelector("video");
+    f.querySelector(".vid-play").addEventListener("click", function () {
+      seule(f);
+      f.classList.add("is-on");
+      v.controls = true;
+      v.muted = false;
+      joue(v);
+    });
+    v.addEventListener("play", function () { seule(f); });
+    v.addEventListener("ended", function () {
+      f.classList.remove("is-on");
+      v.controls = false;
+      v.load();
+    });
+  });
+  if ("IntersectionObserver" in window) {
+    var vvo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting && !en.target.paused) en.target.pause();
+      });
+    }, { threshold: 0.25 });
+    Array.prototype.forEach.call(vids, function (f) { vvo.observe(f.querySelector("video")); });
   }
 
   /* ---------- Barre mobile ---------- */
