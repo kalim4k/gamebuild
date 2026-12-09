@@ -13,8 +13,8 @@ self.addEventListener("push", function (e) {
   catch (err) { d = { texte: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification(d.titre || "Game Build", {
     body: d.texte || "",
-    icon: "/media/notif-icone.png",
-    badge: "/media/notif-badge.png",
+    icon: "/media/notif-logo.png",
+    badge: "/media/notif-logo-badge.png",
     tag: "gb-annonce",
     renotify: true,
     data: { lien: d.lien || "/rejoindre", id: d.id || 0 }
