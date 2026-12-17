@@ -190,18 +190,29 @@ a{ color: var(--blue-ink); text-decoration: none; }
 /* Plus de 24 heures, avec des cadeaux encore disponibles : les places
    passent avant, le compte à rebours reste discret. */
 .chrono.calme{ gap: 8px; }
-.chrono.calme .chrono-t{ font-size: 13px; color: var(--ink-2); }
+.chrono.calme .chrono-t{ font-size: 13px; }
 .chrono.calme .chrono-cases{ max-width: 280px; gap: 6px; }
 .chrono.calme .chrono-cases div{ padding: 8px 4px 7px; border-radius: 11px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
 .chrono.calme .chrono-cases b{ font-size: 21px; }
 .chrono.calme .chrono-cases span{ color: var(--ink-2); }
 .chrono.calme .chrono-d{ font-size: 14px; }
-/* ---------- Les places du palier en cours, en tête de la carte ---------- */
-.palier{ padding-bottom: 18px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
+/* ---------- Les places du palier en cours, sous les deux prix ---------- */
+.palier{ padding-block: 16px 18px; margin-block: 2px 4px; border-block: 1px solid var(--hair); }
 .palier-t{ margin: 0 0 6px; display: grid; justify-items: center; gap: 2px; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
 .palier-t b{ font-size: clamp(46px, 14vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; color: var(--orange); }
 .palier .jauge{ height: 12px; }
 .palier-n{ margin: 0; font-size: 15px; font-weight: 600; }
+/* ---------- Le prix d'aujourd'hui et celui d'après, côte à côte ----------
+   Seulement pendant le lancement : ce qu'on perd en attendant se voit. */
+.duel{ width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.duel div{ display: grid; justify-items: center; align-content: start; gap: 3px; padding: 12px 6px 13px; border-radius: 16px; }
+.duel span{ font-size: 14px; font-weight: 600; }
+.duel b{ font-size: clamp(27px, 8.2vw, 33px); line-height: 1.1; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.duel em{ font-style: normal; font-size: 14px; line-height: 1.25; }
+.duel-a{ background: #fff; box-shadow: inset 0 0 0 2px var(--blue); }
+.duel-a span{ color: var(--blue-ink); }
+.duel-b{ background: #c8102e; color: #fff; }
+.duel p{ grid-column: 1 / -1; margin: 4px 0 0; font-size: 16px; line-height: 1.35; font-weight: 600; color: #b00d27; text-wrap: balance; }
 .dock-l span.dock-chrono{ color: var(--orange); font-weight: 600; font-variant-numeric: tabular-nums; }
 .jauge{ height: 8px; border-radius: 8px; background: rgba(0,0,0,.08); overflow: hidden; }
 .jauge i{ display: block; height: 100%; width: 0; border-radius: 8px; background: var(--orange); transition: width .7s var(--ease); }
@@ -463,6 +474,8 @@ footer p{ margin: 0 0 14px; }
 .dock.is-up{ transform: translateY(0); }
 .dock-l{ display: flex; flex-direction: column; line-height: 1.25; }
 .dock-l b{ font-size: 16px; font-weight: 600; }
+.dock-p{ margin: 0; }
+.dock-p em{ margin-left: 6px; font-style: normal; font-size: 13px; font-weight: 600; color: #c8102e; }
 .dock-l span{ font-size: 12px; color: var(--ink-3); }
 @media (min-width: 900px){ .dock{ display: none; } }
 
@@ -522,6 +535,11 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           </div>
         </div>
       </div>
+      <div class="duel ouvert js-lancement" hidden>
+        <div class="duel-a"><span>Aujourd'hui</span><b class="js-prix">4&nbsp;500&nbsp;F</b><em id="duel-avec"></em></div>
+        <div class="duel-b"><span id="duel-quand">Dès lundi</span><b id="duel-apres">6&nbsp;000&nbsp;F</b><em id="duel-sans">sans cadeau</em></div>
+        <p id="duel-perte"></p>
+      </div>
       <div class="places palier ouvert" id="bonus-places" hidden>
         <p class="palier-t" id="bonus-t"></p>
         <div class="jauge" aria-hidden="true"><i id="bonus-jauge"></i></div>
@@ -538,7 +556,7 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
         </div>
         <p class="chrono-d"></p>
       </div>
-      <div class="prix ouvert">
+      <div class="prix ouvert" id="prix-seul">
         <b class="js-prix">4&nbsp;500&nbsp;F</b>
         <span>une seule fois, tout compris</span>
       </div>
@@ -554,7 +572,7 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       </div>
       <p class="places-s ouvert" id="places-repli" hidden></p>
       <a class="btn btn-lg js-payer ouvert" id="cta-haut" data-mesure="héros" href="https://kgpqinxc.mychariow.shop/prd_iiq2laak/checkout">Rejoindre le groupe</a>
-      <p class="t-caption ouvert">Paiement par Mobile Money. Après le paiement, tu reçois le lien du groupe.</p>
+      <p class="t-caption ouvert">Paiement par Mobile Money, une seule fois. Après le paiement, tu reçois le lien du groupe.</p>
       <div class="notif js-notif" hidden>
         <button class="btn btn-notif" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-t">Recevoir les annonces</span></button>
         <p class="notif-s"></p>
@@ -771,7 +789,7 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
 <!-- ═══════════════ BARRE MOBILE ═══════════════ -->
 <div class="dock" id="dock">
   <div class="dock-l">
-    <b class="js-prix">4&nbsp;500&nbsp;F</b>
+    <p class="dock-p"><b class="js-prix">4&nbsp;500&nbsp;F</b><em id="dock-apres" hidden></em></p>
     <span id="dock-s">pour rejoindre le groupe</span>
   </div>
   <a class="btn js-payer" data-mesure="barre mobile" href="https://kgpqinxc.mychariow.shop/prd_iiq2laak/checkout">Rejoindre</a>
@@ -889,6 +907,8 @@ var LANCEMENT = {
       /* o.places (lancement) : jusqu'au dernier jour, les places passent avant le temps. */
       var calme = !!o.places && s >= 86400;
       chronos.forEach(function (c) { c.classList.toggle("urgent", s < 86400); c.classList.toggle("calme", calme); });
+      /* Le prix d'après : « Dès lundi », « Demain » le dernier jour, « Ensuite » la dernière heure. */
+      if (o.places != null) ecris([$("duel-quand")], s >= 86400 ? "Dès " + new Date(t + 36e5).toLocaleDateString("fr-FR", { weekday: "long", timeZone: "UTC" }) : s >= 3600 ? "Demain" : "Ensuite");
       if (calme) ecris([dock], o.places);
       else dock.textContent = avantDock + (j ? j + " j " : "") + deux(h) + ":" + deux(m) + ":" + deux(sec);
       setTimeout(tic, 1000 - Date.now() % 1000 + 20);
@@ -994,6 +1014,10 @@ var LANCEMENT = {
     VALEUR_PIXEL = prix;
     tous(".js-prix").forEach(function (b) { b.textContent = montant(prix); });
     tous(".js-lancement").forEach(function (e) { e.hidden = false; });
+    $("prix-seul").hidden = true;
+    $("duel-apres").textContent = montant(LANCEMENT.apres);
+    $("dock-apres").textContent = "puis " + montant(LANCEMENT.apres);
+    $("dock-apres").hidden = false;
 
     var max = paliers[0].bonus.length;
     $("bonus-titre").textContent = "Jusqu'à " + max + " cadeaux, pour les premiers.";
@@ -1001,6 +1025,10 @@ var LANCEMENT = {
 
     var phraseFin = "Le prix passe à " + montant(LANCEMENT.apres) + " le " + dateFin(LANCEMENT.fin) + ".";
     var i = palierEnCours(paliers, prises), dockPlaces = "";
+    /* Les cadeaux s'arrêtent avec le lancement : après, 6 000 F et aucun cadeau. */
+    $("duel-avec").textContent = i == null ? "avec cadeaux" : i < 0 ? "" : "avec " + (i === 0 ? "les " : "") + cadeaux(paliers[i].bonus.length);
+    $("duel-sans").textContent = i === -1 ? "" : "sans cadeau";
+    $("duel-perte").textContent = "Attendre, c'est payer " + montant(LANCEMENT.apres - prix) + " de plus" + (i === -1 ? "." : ", sans aucun cadeau.");
     if (i != null && i >= 0) {
       var x = paliers[i], r = x.a - prises, n = x.bonus.length, suiv = paliers[i + 1];
       var phrase = (r > 1 ? "Plus que " + r + " places avec " : "Plus qu'une place avec ") + (n === max ? "les " : "") + cadeaux(n);
@@ -1012,8 +1040,7 @@ var LANCEMENT = {
       $("bonus-n").textContent = deja > 0 ? deja + " sur " + total + (deja > 1 ? " déjà prises" : " déjà prise") : "";
       $("bonus-n").hidden = !(deja > 0);
       dockPlaces = r + (r > 1 ? " places avec " : " place avec ") + cadeaux(n);
-      $("bonus-s").textContent = "Places " + x.de + " à " + x.a + ". Ensuite : " +
-        (suiv ? cadeaux(suiv.bonus.length) + " pour les places " + suiv.de + " à " + suiv.a : "plus de cadeau") + ".";
+      $("bonus-s").textContent = suiv ? "Places " + suiv.de + " à " + suiv.a + " : " + cadeaux(suiv.bonus.length) + " seulement." : "Ensuite : plus de cadeau.";
       $("bonus-compte").textContent = phrase + ".";
       $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + cadeaux(n) + ". " + phraseFin;
       $("bonus-places").hidden = false;
