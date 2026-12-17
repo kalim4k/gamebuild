@@ -187,6 +187,21 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .chrono.urgent .chrono-cases div{ background: var(--orange); }
 .chrono.urgent .chrono-cases span{ color: rgba(255,255,255,.82); }
 .chrono-d{ margin: 0; font-size: 15px; color: var(--ink-2); }
+/* Plus de 24 heures, avec des cadeaux encore disponibles : les places
+   passent avant, le compte à rebours reste discret. */
+.chrono.calme{ gap: 8px; }
+.chrono.calme .chrono-t{ font-size: 13px; color: var(--ink-2); }
+.chrono.calme .chrono-cases{ max-width: 280px; gap: 6px; }
+.chrono.calme .chrono-cases div{ padding: 8px 4px 7px; border-radius: 11px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
+.chrono.calme .chrono-cases b{ font-size: 21px; }
+.chrono.calme .chrono-cases span{ color: var(--ink-2); }
+.chrono.calme .chrono-d{ font-size: 14px; }
+/* ---------- Les places du palier en cours, en tête de la carte ---------- */
+.palier{ padding-bottom: 18px; margin-bottom: 4px; border-bottom: 1px solid var(--hair); }
+.palier-t{ margin: 0 0 6px; display: grid; justify-items: center; gap: 2px; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.01em; }
+.palier-t b{ font-size: clamp(46px, 14vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -.03em; color: var(--orange); }
+.palier .jauge{ height: 12px; }
+.palier-n{ margin: 0; font-size: 15px; font-weight: 600; }
 .dock-l span.dock-chrono{ color: var(--orange); font-weight: 600; font-variant-numeric: tabular-nums; }
 .jauge{ height: 8px; border-radius: 8px; background: rgba(0,0,0,.08); overflow: hidden; }
 .jauge i{ display: block; height: 100%; width: 0; border-radius: 8px; background: var(--orange); transition: width .7s var(--ease); }
@@ -507,6 +522,12 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
           </div>
         </div>
       </div>
+      <div class="places palier ouvert" id="bonus-places" hidden>
+        <p class="palier-t" id="bonus-t"></p>
+        <div class="jauge" aria-hidden="true"><i id="bonus-jauge"></i></div>
+        <p class="palier-n" id="bonus-n"></p>
+        <p class="places-s" id="bonus-s"></p>
+      </div>
       <div class="chrono ouvert" hidden>
         <p class="chrono-t">Les portes ferment dans</p>
         <div class="chrono-cases" role="timer" aria-label="Temps avant la fermeture">
@@ -532,11 +553,6 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
         <p class="places-s" id="places-s"></p>
       </div>
       <p class="places-s ouvert" id="places-repli" hidden></p>
-      <div class="places ouvert" id="bonus-places" hidden>
-        <p class="places-t" id="bonus-t"></p>
-        <div class="jauge" aria-hidden="true"><i id="bonus-jauge"></i></div>
-        <p class="places-s" id="bonus-s"></p>
-      </div>
       <a class="btn btn-lg js-payer ouvert" id="cta-haut" data-mesure="héros" href="https://kgpqinxc.mychariow.shop/prd_iiq2laak/checkout">Rejoindre le groupe</a>
       <p class="t-caption ouvert">Paiement par Mobile Money. Après le paiement, tu reçois le lien du groupe.</p>
       <div class="notif js-notif" hidden>
@@ -845,6 +861,8 @@ var LANCEMENT = {
 
   /* Le compte à rebours du prix, à la seconde : les cases en haut et en bas,
      et la barre mobile. Moins de 24 heures : les cases passent à l'orange.
+     o.places (lancement) : le texte des places restantes, qui passe avant le
+     temps jusqu'au dernier jour (cases discrètes, places dans la barre mobile).
      À zéro : o.auBout(), ou la page se ferme. */
   function compteARebours(o, prix) {
     var fin = o.fin, t = Date.parse(fin);
@@ -868,8 +886,11 @@ var LANCEMENT = {
       var s = Math.floor(reste / 1000), j = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600),
           m = Math.floor(s % 3600 / 60), sec = s % 60;
       ecris(cases.j, deux(j)); ecris(cases.h, deux(h)); ecris(cases.m, deux(m)); ecris(cases.s, deux(sec));
-      chronos.forEach(function (c) { c.classList.toggle("urgent", s < 86400); });
-      dock.textContent = avantDock + (j ? j + " j " : "") + deux(h) + ":" + deux(m) + ":" + deux(sec);
+      /* o.places (lancement) : jusqu'au dernier jour, les places passent avant le temps. */
+      var calme = !!o.places && s >= 86400;
+      chronos.forEach(function (c) { c.classList.toggle("urgent", s < 86400); c.classList.toggle("calme", calme); });
+      if (calme) ecris([dock], o.places);
+      else dock.textContent = avantDock + (j ? j + " j " : "") + deux(h) + ":" + deux(m) + ":" + deux(sec);
       setTimeout(tic, 1000 - Date.now() % 1000 + 20);
     })();
   }
@@ -979,17 +1000,24 @@ var LANCEMENT = {
     echelle(paliers, prises);
 
     var phraseFin = "Le prix passe à " + montant(LANCEMENT.apres) + " le " + dateFin(LANCEMENT.fin) + ".";
-    var i = palierEnCours(paliers, prises);
+    var i = palierEnCours(paliers, prises), dockPlaces = "";
     if (i != null && i >= 0) {
       var x = paliers[i], r = x.a - prises, n = x.bonus.length, suiv = paliers[i + 1];
       var phrase = (r > 1 ? "Plus que " + r + " places avec " : "Plus qu'une place avec ") + (n === max ? "les " : "") + cadeaux(n);
-      $("bonus-t").textContent = phrase;
+      var total = x.a - x.de + 1, deja = prises - x.de + 1, titre = $("bonus-t");
+      titre.textContent = "";
+      titre.appendChild(el("span", null, r > 1 ? "Plus que" : "Il reste"));
+      titre.appendChild(el("b", null, r + (r > 1 ? " places" : " place")));
+      titre.appendChild(el("span", null, "avec " + (n === max ? "les " : "") + cadeaux(n)));
+      $("bonus-n").textContent = deja > 0 ? deja + " sur " + total + (deja > 1 ? " déjà prises" : " déjà prise") : "";
+      $("bonus-n").hidden = !(deja > 0);
+      dockPlaces = r + (r > 1 ? " places avec " : " place avec ") + cadeaux(n);
       $("bonus-s").textContent = "Places " + x.de + " à " + x.a + ". Ensuite : " +
         (suiv ? cadeaux(suiv.bonus.length) + " pour les places " + suiv.de + " à " + suiv.a : "plus de cadeau") + ".";
       $("bonus-compte").textContent = phrase + ".";
       $("cloture").textContent = "Il reste " + r + (r > 1 ? " places" : " place") + " avec " + cadeaux(n) + ". " + phraseFin;
       $("bonus-places").hidden = false;
-      setTimeout(function () { $("bonus-jauge").style.width = Math.min(100, (prises - x.de + 1) / (x.a - x.de + 1) * 100) + "%"; }, 60);
+      setTimeout(function () { $("bonus-jauge").style.width = Math.min(100, deja / total * 100) + "%"; }, 60);
       $("bonus").hidden = false;
     } else if (i === -1) {
       /* Tous les bonus sont partis : le prix tient jusqu'à la fin du lancement. */
@@ -1001,7 +1029,7 @@ var LANCEMENT = {
       $("cloture").textContent = "Les cadeaux diminuent à mesure que les places partent. " + phraseFin;
       $("bonus").hidden = false;
     }
-    compteARebours({ fin: LANCEMENT.fin, apres: LANCEMENT.apres, auBout: finLancement }, prix);
+    compteARebours({ fin: LANCEMENT.fin, apres: LANCEMENT.apres, auBout: finLancement, places: dockPlaces }, prix);
   }
 
   /* ---------- Hors lancement : les places et le prix de Chariow ---------- */
