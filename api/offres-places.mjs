@@ -1,9 +1,10 @@
 /* Les places des 3 formules de /offres, lues sur Chariow.
 
-   Le nombre de places de chaque formule, c'est la quantité du produit sur
-   Chariow (boutique IA TOOL, produits dans OFFRES de _membres.mjs) : la
-   quantité compte les ventes déjà faites, donc places restantes =
-   quantité − ventes. Quand il n'en reste plus, Chariow bloque l'achat ;
+   Le nombre de places de chaque formule, c'est la « Limite de ventes » du
+   produit sur Chariow (boutique IA TOOL, produits dans OFFRES de
+   _membres.mjs). Chariow donne quantity.total (les places), quantity.sold
+   et quantity.remaining (les places restantes, prises telles quelles ; à
+   défaut, total − ventes). Quand il n'en reste plus, Chariow bloque l'achat ;
    la page affiche « Complet ». Le prix vient aussi de Chariow : quand le
    prix y change (l'accompagnement passe à 6 000 F après ses 10 places),
    la page suit toute seule.
@@ -23,12 +24,13 @@ async function lis(id, cle) {
   const { data } = await rep.json();
   const prix = data && data.pricing && data.pricing.current_price && data.pricing.current_price.value;
   const q = data && data.quantity ? data.quantity : null;
-  const quantite = q && Number.isFinite(q.value) ? q.value : null;
+  const quantite = q && Number.isFinite(q.total) ? q.total : q && Number.isFinite(q.value) ? q.value : null;
   /* Avec une quantité, Chariow donne les ventes exactes dans quantity.sold. */
   const vendus = q && q.sold && Number.isFinite(q.sold.value) ? q.sold.value
     : data && data.sales_count && Number.isFinite(data.sales_count.value) ? data.sales_count.value : null;
   if (!Number.isFinite(prix)) throw new Error("prix illisible pour " + id);
-  const restantes = quantite != null && vendus != null ? Math.max(0, quantite - vendus) : null;
+  const reste = q && q.remaining && Number.isFinite(q.remaining.value) ? q.remaining.value : null;
+  const restantes = reste != null ? Math.max(0, reste) : quantite != null && vendus != null ? Math.max(0, quantite - vendus) : null;
   return { prix, places: quantite, restantes };
 }
 
