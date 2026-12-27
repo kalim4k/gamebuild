@@ -171,6 +171,7 @@ section{padding:44px 0;border-top:1px solid var(--trait)}
 .photos figure{margin:0;flex:0 0 22%;scroll-snap-align:start}
 .photos img,.photos video{width:100%;aspect-ratio:9/19.5;object-fit:cover;border-radius:14px;background:#e6eaf0}
 .photos figcaption{font-size:13px;color:var(--gris);margin-top:6px;line-height:1.35}
+#whatsapp .photos video{aspect-ratio:400/902}
 .note-photos{font-size:13px;color:var(--gris);margin-top:10px;max-width:720px}
 .glisser{display:none;font-size:13px;color:var(--nuit);font-weight:600;margin-top:8px}
 .bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
@@ -365,6 +366,19 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     </div>
     <div class="glisser">Glisse pour voir les jeux</div>
     <p class="note-photos">Mes jeux et ceux de mes élèves. Chacun a été créé avec Claude, sans écrire de code.</p>
+  </div>
+</section>
+
+<section id="whatsapp">
+  <div class="wrap">
+    <div class="sur">Sur WhatsApp</div>
+    <h2>Les groupes d'accompagnement et la chaîne</h2>
+    <div class="photos">
+      <figure><video data-src="media/offres/groupe-1.mp4" poster="media/offres/groupe-1.jpg" muted loop playsinline preload="none" aria-label="Le premier groupe d'accompagnement en vidéo"></video><figcaption>Groupe d'accompagnement 1</figcaption></figure>
+      <figure><video data-src="media/offres/groupe-2.mp4" poster="media/offres/groupe-2.jpg" muted loop playsinline preload="none" aria-label="Le deuxième groupe d'accompagnement en vidéo"></video><figcaption>Groupe d'accompagnement 2</figcaption></figure>
+      <figure><video data-src="media/offres/chaine.mp4" poster="media/offres/chaine.jpg" muted loop playsinline preload="none" aria-label="Ma chaîne WhatsApp en vidéo"></video><figcaption>Ma chaîne WhatsApp, gratuite</figcaption></figure>
+    </div>
+    <div class="glisser">Glisse pour voir les vidéos</div>
   </div>
 </section>
 
@@ -565,7 +579,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
         else v.pause();
       });
     }, { threshold: .5 });
-    tous('#jeux video', function (v) { io.observe(v); });
+    tous('#jeux video, #whatsapp video', function (v) { io.observe(v); });
   }
 
   /* les formules : l'accompagnement est cochée d'avance */
