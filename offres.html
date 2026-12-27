@@ -172,6 +172,9 @@ section{padding:44px 0;border-top:1px solid var(--trait)}
 .photos img,.photos video{width:100%;aspect-ratio:9/19.5;object-fit:cover;border-radius:14px;background:#e6eaf0}
 .photos figcaption{font-size:13px;color:var(--gris);margin-top:6px;line-height:1.35}
 .note-photos{font-size:13px;color:var(--gris);margin-top:10px;max-width:720px}
+/* Photos d'illustration, comme la section « dans vos mains » de la page Bible */
+.ugc .photos figure{flex-basis:31%}
+.ugc .photos img{aspect-ratio:4/5;border-radius:12px}
 .glisser{display:none;font-size:13px;color:var(--nuit);font-weight:600;margin-top:8px}
 .bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
 .bonus article{border:1px solid var(--trait);border-radius:14px;padding:14px;text-align:center}
@@ -233,6 +236,7 @@ footer{font-size:12.5px;color:var(--gris);padding:24px 16px 100px;text-align:cen
   .trois{grid-template-columns:1fr}
   .pages figure{flex-basis:78%}
   .photos figure{flex-basis:44%}
+  .ugc .photos figure{flex-basis:72%}
   .glisser{display:block}
   .bonus{grid-template-columns:repeat(3,1fr);gap:8px}
   .bonus article{padding:10px 6px}
@@ -350,6 +354,22 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     <p class="gratuit">Pas encore prêt&nbsp;? Commence par la formation gratuite&nbsp;: elle t'attend sur <a href="/chaine">ma chaîne WhatsApp</a>.</p>
   </div>
 </main>
+
+<section class="ugc">
+  <div class="wrap">
+    <div class="sur">Chez toi, dehors, le soir</div>
+    <h2>Ton jeu, dans ta poche</h2>
+    <div class="photos">
+      <figure><img src="media/offres/photo-salon.webp" alt="Une jeune femme montre La Boule de Neige sur son téléphone, dans son salon" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="media/offres/photo-table.webp" alt="Un jeune homme montre Rémialde Coin sur son téléphone, à table" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="media/offres/photo-rue.webp" alt="Un jeune homme montre SolRush sur son téléphone, dans la rue" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="media/offres/photo-soir.webp" alt="Un téléphone allumé sur un jeu, le soir sur un lit" width="720" height="900" loading="lazy"></figure>
+      <figure><img src="media/offres/photo-amis.webp" alt="Deux amis regardent un jeu sur un téléphone" width="720" height="900" loading="lazy"></figure>
+    </div>
+    <div class="glisser">Glisse pour voir les photos</div>
+    <p class="note-photos">Photos d'illustration. Tout se fait depuis ton téléphone&nbsp;: tu regardes les vidéos, tu crées ton jeu avec Claude et tu le partages.</p>
+  </div>
+</section>
 
 <section>
   <div class="wrap">
