@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a4fb4">
+<meta name="robots" content="noindex">
+<title>Game Build : crée ton jeu avec l'IA et mets-y de la publicité</title>
+<meta name="description" content="Crée ton jeu avec l'IA depuis ton téléphone, sans coder, et mets-y la publicité. 3 formules, dès 2 000 F.">
+<link rel="canonical" href="https://gamebuild-delta.vercel.app/offres">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Game Build : crée ton jeu avec l'IA">
+<meta property="og:description" content="Crée ton jeu avec l'IA depuis ton téléphone et mets-y la publicité. Dès 2 000 F.">
+<meta property="og:url" content="https://gamebuild-delta.vercel.app/offres">
+<meta property="og:image" content="https://gamebuild-delta.vercel.app/media/apercu.jpg">
+<!-- Page /offres : la vente directe des publicités Meta (27/12/2026), sur le modèle de la fiche produit
+     de la Bible éthiopienne (bible-ethiopienne-page.vercel.app/produit).
+     3 formules au choix : les formations (2 000 F), formations et bonus (3 500 F), l'accompagnement (4 500 F).
+     Règle : tout chiffre affiché est vrai. Aucun montant de gains promis.
+     Paiement : le formulaire appelle /api/paiement (Chariow, page de paiement déjà remplie) ;
+     si l'API ne répond pas, on envoie au lien de paiement direct du produit.
+     Après le paiement : acces-offres.html (/acces-3f7hwc, /acces-7mj3xx, /acces-2ovyvt).
+     Images : media/offres/ (faites à partir des images du site). -->
+<script>
+var WHATSAPP = '22897222373';
+var BOUTIQUE = 'https://kgpqinxc.mychariow.shop/';
+/* Ce que contient chaque formule. */
+var ELEMENTS = [
+  { k: 'videos', nom: 'Toutes les vidéos de formation, et les nouvelles' },
+  { k: 'assistant', nom: 'L\u2019assistant IA qui répond à partir des vidéos' },
+  { k: 'visuels', nom: 'Les visuels de ton jeu, créés en 2 minutes' },
+  { k: 'boule', nom: 'Un jeu prêt à publier : La Boule de Neige' },
+  { k: 'guides', nom: '5 guides et e-books (guide pas à pas, Facebook, joueurs, dépannage, jeux de fêtes)' },
+  { k: 'pack', nom: 'Le pack Game Build : 2 guides et une vidéo' },
+  { k: 'groupe', nom: 'Le groupe WhatsApp d\u2019accompagnement, avec mes réponses' }
+];
+/* produit : l'identifiant Chariow (prd_...), le même que dans api/_membres.mjs (OFFRES). */
+var OFFRES = [
+  { f: 'formations', produit: 'prd_xcq5xr87', prix: 2000, img: 'offre-formations', nom: 'Les formations', d: 'Toutes les vidéos et l\u2019assistant IA', a: ['videos', 'assistant'] },
+  { f: 'bonus', produit: 'prd_18h3fxgq', prix: 3500, img: 'offre-bonus', nom: 'Formations et bonus', d: 'Les vidéos et 8 bonus', plus: 'les 8 bonus', a: ['videos', 'assistant', 'visuels', 'boule', 'guides', 'pack'] },
+  { f: 'groupe', produit: 'prd_ad8neby1', prix: 4500, img: 'offre-groupe', nom: 'L\u2019accompagnement', d: 'Tout, avec le groupe WhatsApp', plus: 'le groupe d\u2019accompagnement', badge: 'Le plus complet', a: ['videos', 'assistant', 'visuels', 'boule', 'guides', 'pack', 'groupe'] }
+];
+</script>
+<link rel="preload" as="image" href="media/offres/moi-telephones.webp" fetchpriority="high">
+<style>
+:root{--nuit:#0a4fb4;--nuit-f:#083d8c;--fond:#f5f7fa;--trait:#e3e8ef;--texte:#16202c;--gris:#5d6b7c;--vert:#1f8a4c;--vert-f:#e8f5ee;--rouge:#c2410c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--texte);background:#fff;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+svg.i{width:1em;height:1em;flex:none;vertical-align:-.125em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(23px,3.6vw,32px);font-weight:800}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 .8em}
+section{padding:44px 0;border-top:1px solid var(--trait)}
+.sur{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--nuit);margin-bottom:6px}
+
+/* barre du haut */
+.annonce{background:var(--nuit);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:8px 10px;line-height:1.35;min-height:36px}
+.tete{border-bottom:1px solid var(--trait)}
+.tete .wrap{display:flex;align-items:center;justify-content:space-between;height:50px}
+.marque{font-weight:800;font-size:16px;letter-spacing:-.02em;text-decoration:none}
+.marque span{color:var(--gris);font-weight:400}
+.tete a.lien{font-size:14px;color:var(--gris);text-decoration:none;padding:10px 0}
+
+/* fiche produit */
+.fiche{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;padding-top:24px;padding-bottom:40px;align-items:start}
+.galerie{min-width:0}.cadre{position:relative}
+.piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:var(--fond);aspect-ratio:4/3}
+.piste::-webkit-scrollbar{display:none}
+.vue{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;position:relative;overflow:hidden}
+.vue img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.vue img.ecran{inset:5% 0;height:90%}
+.vue video{width:100%;height:100%;object-fit:contain;background:#000}
+.vue .lire{position:absolute;inset:0;margin:auto;width:66px;height:66px;border-radius:50%;border:0;background:rgba(10,30,70,.78);color:#fff;cursor:pointer;display:grid;place-items:center}
+.vue .lire svg{width:26px;height:26px;margin-left:4px}
+.etiq{position:absolute;left:10px;top:10px;z-index:2;background:#fff;border:1px solid var(--trait);border-radius:99px;font-size:12px;font-weight:600;padding:3px 10px}
+.compte{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(10,30,70,.75);color:#fff;border-radius:99px;font-size:12px;font-weight:600;padding:3px 9px}
+.points{display:none;justify-content:center;gap:6px;margin-top:8px}
+.points i{width:6px;height:6px;border-radius:50%;background:#cbd3de}
+.points i.on{background:var(--nuit);width:16px;border-radius:3px}
+.vignettes{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin-top:10px}
+.vignettes button{padding:0;border:1.5px solid var(--trait);border-radius:10px;overflow:hidden;background:var(--fond);cursor:pointer;aspect-ratio:1/1;position:relative}
+.vignettes button img{width:100%;height:100%;object-fit:cover}
+.vignettes button.actif{border-color:var(--nuit);box-shadow:0 0 0 1.5px var(--nuit)}
+.vignettes .joue:after{content:"";position:absolute;inset:0;background:rgba(10,30,70,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/18px no-repeat}
+
+.infos h1{font-size:clamp(25px,3.4vw,34px);font-weight:800}
+.preuve{display:flex;align-items:center;gap:10px;margin:10px 0 12px;font-size:13.5px;color:var(--gris);line-height:1.35}
+.preuve b{color:var(--texte)}
+.bulles{display:flex;flex:none}
+.bulles img{width:28px;height:28px;border-radius:50%;border:2px solid #fff;margin-left:-8px;object-fit:cover;background:var(--fond)}
+.bulles img:first-child{margin-left:0}
+.benef{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:5px;font-size:15px}
+.benef li{display:flex;gap:8px;align-items:flex-start}
+.benef li:before{content:"\2713";color:var(--vert);font-weight:800;flex:none}
+
+/* offres */
+.choix-t{font-size:14px;font-weight:800;margin:0 0 8px}
+.offre{display:flex;gap:12px;align-items:center;border:1.5px solid var(--trait);border-radius:12px;padding:14px;margin-bottom:10px;cursor:pointer;position:relative;background:#fff;min-height:60px;transition:border-color .15s,background .15s}
+.offre.choisi{border-color:var(--nuit);box-shadow:0 0 0 1.5px var(--nuit) inset;background:#f5f8fe}
+.offre input{accent-color:var(--nuit);width:20px;height:20px;flex:none;margin:0}
+.offre .c{flex:1;min-width:0}
+.offre .n{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:800;font-size:15.5px}
+.offre .p{white-space:nowrap;text-align:right}
+.offre .d{font-size:13px;color:var(--gris);line-height:1.35;margin-top:2px}
+.offre .b{position:absolute;top:-10px;right:12px;background:var(--nuit);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 9px;border-radius:99px}
+
+.ill{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;background:var(--fond);aspect-ratio:8/5;border:1px solid var(--trait)}
+.ill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.ill img.vu{opacity:1}
+.pm .ill{aspect-ratio:16/7;margin:8px 0 4px}
+/* ce qui est compris : ce qui ne l'est pas reste visible, avec un cadenas */
+.inclus{border:1px solid var(--trait);border-radius:12px;padding:12px 14px;margin:2px 0 14px;background:#fff}
+.inclus .t{font-size:13px;font-weight:800;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.inclus .t span{color:var(--vert)}
+.inclus ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.inclus li{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.3;transition:opacity .25s}
+.inclus li .ic{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;background:var(--vert-f);color:var(--vert);font-weight:800}
+.inclus li .ic svg{width:12px;height:12px}
+.inclus li .v{margin-left:auto;font-size:12.5px;color:var(--gris);white-space:nowrap;padding-left:6px}
+.inclus li.ferme{opacity:.55}
+.inclus li.ferme .ic{background:#eef1f5;color:var(--gris)}
+.inclus li.ouvre .ic{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.inclus .debl{display:none;margin-top:9px;width:100%;border:1px dashed var(--nuit);background:#f5f8fe;border-radius:10px;padding:10px;font-size:13.5px;font-weight:600;color:var(--nuit);cursor:pointer;min-height:44px;align-items:center;justify-content:center;gap:6px}
+.inclus.partiel .debl{display:flex}
+
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--nuit);color:#fff;font-weight:800;font-size:17px;padding:15px 18px;border-radius:12px;text-align:center;text-decoration:none;min-height:56px;transition:background .15s}
+.btn:hover{background:var(--nuit-f)}
+.btn:active{transform:scale(.99)}
+.btn small{display:block;font-weight:400;font-size:12.5px;opacity:.85;margin-top:2px}
+.sous-btn{display:grid;gap:5px;margin-top:10px;font-size:13px;color:var(--gris);line-height:1.35}
+.sous-btn div{display:flex;gap:8px;align-items:flex-start}
+.sous-btn i{font-style:normal;color:var(--vert);font-weight:800}
+.sous-btn a{color:var(--nuit);font-weight:600}
+
+.badges{display:flex;gap:8px;margin-top:12px;align-items:center}
+.badges img{flex:0 1 auto;min-width:0;height:auto;max-height:44px;object-fit:contain}
+.gratuit{margin-top:12px;font-size:13.5px;color:var(--gris);text-align:center;border:1px solid var(--trait);border-radius:12px;padding:10px 12px}
+.gratuit a{color:var(--nuit);font-weight:700}
+/* carte à gratter : le cadeau est le même pour tout le monde, on « découvre », on ne « tente pas sa chance » */
+.gratte{margin-top:16px;border:1px solid var(--trait);border-radius:12px;padding:12px;background:var(--fond)}
+.gratte .t{font-size:13.5px;font-weight:800;margin-bottom:8px}
+.zone-g{position:relative;height:96px;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--trait)}
+.zone-g .dessous{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:10px 12px}
+.zone-g .dessous img{width:50px;height:74px;object-fit:cover;border-radius:6px;flex:none}
+.zone-g .dessous b{display:block;font-size:15px}
+.zone-g .dessous span{font-size:12.5px;color:var(--gris);line-height:1.3;display:block}
+.zone-g canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .4s}
+.gratte .apres{display:none;margin-top:8px;font-size:13px;color:var(--gris)}
+.gratte.revele .apres{display:block}
+.gratte .apres button{border:0;background:none;color:var(--nuit);font-weight:800;text-decoration:underline;cursor:pointer;padding:6px 0;font-size:13.5px}
+
+/* blocs */
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.bloc{border:1px solid var(--trait);border-radius:14px;padding:18px}
+.bloc .ic{width:34px;height:34px;border-radius:9px;background:var(--nuit);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.bloc h3{margin-bottom:5px}
+.bloc p{margin:0;color:var(--gris);font-size:15px}
+.bloc .ch{font-size:12.5px;font-weight:800;color:var(--nuit);margin-bottom:3px}
+.gains{background:var(--fond)}
+.intro{color:var(--gris);margin-top:10px;max-width:720px}
+.photos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:18px;padding-bottom:4px;scrollbar-width:none}
+.photos::-webkit-scrollbar{display:none}
+.photos figure{margin:0;flex:0 0 22%;scroll-snap-align:start}
+.photos img,.photos video{width:100%;aspect-ratio:9/19.5;object-fit:cover;border-radius:14px;background:#e6eaf0}
+.photos figcaption{font-size:13px;color:var(--gris);margin-top:6px;line-height:1.35}
+.note-photos{font-size:13px;color:var(--gris);margin-top:10px;max-width:720px}
+.glisser{display:none;font-size:13px;color:var(--nuit);font-weight:600;margin-top:8px}
+.bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.bonus article{border:1px solid var(--trait);border-radius:14px;padding:14px;text-align:center}
+.bonus img{width:62%;aspect-ratio:3/4;object-fit:cover;object-position:top;margin:0 auto 10px;border-radius:6px;box-shadow:0 10px 22px rgba(10,30,70,.22)}
+.bonus span{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--nuit);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.bonus h3{margin-bottom:4px}
+.bonus p{margin:0;color:var(--gris);font-size:14px}
+.duree{margin-top:16px;background:var(--fond);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.duree b{color:var(--nuit)}
+.comp{width:100%;border-collapse:collapse;margin-top:20px;font-size:15px}
+.comp th,.comp td{padding:12px 8px;border-bottom:1px solid var(--trait);text-align:center}
+.comp th:first-child,.comp td:first-child{text-align:left}
+.comp thead th{font-size:13px;color:var(--gris);font-weight:600;vertical-align:bottom;line-height:1.25}
+.comp thead th b{display:block;color:var(--texte);font-size:14px}
+.comp thead th.nous{color:#fff;background:var(--nuit);border-radius:10px 10px 0 0}
+.comp thead th.nous b{color:#fff}
+.comp td.nous{background:#f5f8fe;font-weight:800;color:var(--vert)}
+.comp tr:last-child td.nous{border-radius:0 0 10px 10px}
+.comp .oui{color:var(--vert);font-weight:800}
+.comp .non{color:#b4bcc8}
+.pages{display:flex;gap:12px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.pages figure{margin:0;flex:0 0 calc(33.333% - 8px);scroll-snap-align:start}
+.pages img{border-radius:10px;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--fond)}
+.pages figcaption{font-size:13.5px;margin-top:7px;line-height:1.35}
+.pages figcaption span{display:block;color:var(--gris);font-size:12.5px;margin-top:1px}
+.chiffre{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--gris)}
+.chiffre b{display:block;font-size:23px;color:var(--texte)}
+details{border-bottom:1px solid var(--trait)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 0;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--nuit);font-size:22px;line-height:1;flex:none}
+details[open] summary:after{content:"\2013"}
+details p{margin:0 0 16px;color:var(--gris)}
+details a{color:var(--nuit);font-weight:600}
+.note{background:var(--fond);border-radius:14px;padding:18px 20px;font-size:14.5px;color:var(--gris)}
+.note ul{margin:8px 0 0;padding-left:18px}.note li{margin-bottom:6px}
+.fin{background:var(--nuit);color:#fff;text-align:center;border:0}
+.fin h2{color:#fff}
+.fin .btn{background:#fff;color:var(--nuit);max-width:420px;margin:20px auto 0}
+.fin p{color:#d2def5}
+.fin .lien-gratuit{margin-top:16px;font-size:14px}
+.fin .lien-gratuit a{color:#fff;font-weight:700}
+footer{font-size:12.5px;color:var(--gris);padding:24px 16px 100px;text-align:center;max-width:780px;margin:0 auto}
+
+/* barre d'achat du bas : n'apparaît qu'une fois le bouton principal sorti de l'écran */
+.barre{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--trait);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;z-index:20;box-shadow:0 -6px 18px rgba(10,30,70,.08);transform:translateY(110%);transition:transform .25s}
+.barre.vue-b{transform:none}
+.barre .t{flex:1;font-size:13px;line-height:1.25;color:var(--gris);min-width:0}
+.barre .t b{display:block;color:var(--texte);font-size:16px}
+.barre .btn{width:auto;padding:12px 20px;font-size:15px;min-height:48px}
+
+@media (max-width:860px){
+  .fiche{grid-template-columns:1fr;gap:16px;padding-top:12px}
+  .piste{aspect-ratio:4/3;border-radius:12px}
+  .vignettes{display:none}
+  .points{display:flex}
+  .marque span{display:none}
+  .trois{grid-template-columns:1fr}
+  .pages figure{flex-basis:78%}
+  .photos figure{flex-basis:44%}
+  .glisser{display:block}
+  .bonus{grid-template-columns:repeat(3,1fr);gap:8px}
+  .bonus article{padding:10px 6px}
+  .bonus img{width:86%}
+  .bonus h3{font-size:13.5px}
+  .bonus p{display:none}
+  .comp{font-size:13.5px}
+  .comp th,.comp td{padding:10px 4px}
+  section{padding:38px 0}
+}
+@media (min-width:861px){.barre{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* formulaire de paiement (volet par le bas sur téléphone) */
+.pm-fond{position:fixed;inset:0;background:rgba(10,24,48,.6);display:none;align-items:flex-end;justify-content:center;z-index:1000}
+.pm-fond.ouvert{display:flex}
+.pm{background:#fff;width:100%;max-width:460px;border-radius:18px 18px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto;overscroll-behavior:contain}
+@media(min-width:560px){.pm-fond{align-items:center}.pm{border-radius:18px}}
+.pm h3{font-size:19px;margin:0 0 2px;font-weight:800}
+.pm .pm-prix{font-size:14px;color:var(--gris);margin-bottom:6px}
+.pm label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 5px}
+.pm input,.pm select{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid #cfd7e2;border-radius:10px;background:#fff;color:#111;min-height:48px}
+.pm .ligne{display:flex;gap:10px}.pm .ligne>div{flex:1;min-width:0}
+.pm .tel{display:flex}.pm .tel span{display:flex;align-items:center;padding:0 10px;border:1.5px solid #cfd7e2;border-right:0;border-radius:10px 0 0 10px;background:var(--fond)}
+.pm .tel input{border-radius:0 10px 10px 0}
+.pm .ajout{display:none;margin:10px 0 2px;border:1.5px dashed var(--vert);background:var(--vert-f);border-radius:10px;padding:10px 12px;gap:10px;align-items:flex-start;cursor:pointer;font-size:14px;line-height:1.35}
+.pm .ajout.dispo{display:flex}
+.pm .ajout input{width:20px;height:20px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--vert)}
+.pm .ajout b{color:var(--vert)}
+.pm .btn{margin-top:16px}
+.pm .pm-err{color:var(--rouge);font-size:14px;margin-top:10px;min-height:1em}
+.pm .pm-x{float:right;background:none;border:0;font-size:30px;line-height:1;color:#777;cursor:pointer;width:44px;height:44px;margin:-10px -8px 0 0}
+.pm .pm-note{font-size:12.5px;color:var(--gris);text-align:center;margin-top:10px}
+</style>
+<!-- Meta Pixel : Game Build. Pas d'événement Purchase ici : Chariow l'envoie lui-même. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4451955808377862');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'product' });
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+
+<div class="annonce">Accès tout de suite · Paiement Mobile Money</div>
+<header class="tete"><div class="wrap"><a class="marque" href="#">Game Build <span>· crée ton jeu avec l'IA</span></a><a class="lien" href="#questions">Questions</a></div></header>
+
+<main class="wrap fiche">
+  <div class="galerie">
+    <div class="cadre">
+    <span class="etiq">Vidéos · assistant IA · bonus</span>
+    <div class="piste" id="piste" aria-label="Photos de Game Build">
+      <div class="vue"><img src="media/offres/moi-telephones.webp" alt="Moi, avec deux de mes jeux créés avec Claude : Rémialde Coin et La Boule de Neige" width="1200" height="896" fetchpriority="high" style="object-fit:cover"></div>
+      <div class="vue" data-video="media/presentation.mp4"><img src="media/presentation.jpg" alt="Ma vidéo de présentation : comment ton jeu te rapporte de l'argent" width="1280" height="720" loading="lazy" style="object-fit:cover"><button class="lire" type="button" aria-label="Voir la vidéo de présentation"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="vue"><img src="media/offres/moi-jeux.webp" alt="Moi, au milieu de jeux mobiles, avec un jeu sur mon téléphone" width="1200" height="896" loading="lazy" style="object-fit:cover"></div>
+      <div class="vue"><img src="media/offres/offre-groupe.webp" alt="Tout ce que contient l'accompagnement : la plateforme, les bonus et le groupe" width="720" height="450" loading="lazy"></div>
+      <div class="vue" data-video="media/plateforme-membres.mp4" data-muet="1"><img class="ecran" src="media/plateforme-membres.jpg" alt="La plateforme des membres : les formations et l'assistant IA" width="720" height="1558" loading="lazy"><button class="lire" type="button" aria-label="Voir la plateforme des membres en vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="vue"><img src="media/offres/moi-pieces.webp" alt="Moi, avec mon jeu Rémialde Coin sur le téléphone" width="1200" height="896" loading="lazy" style="object-fit:cover"></div>
+      <div class="vue"><img class="ecran" src="media/eleve-2.jpg" alt="Le jeu d'un élève, créé avec Claude" width="318" height="720" loading="lazy"></div>
+      <div class="vue"><img class="ecran" src="media/bonus-jeu.webp" alt="La Boule de Neige, le jeu prêt à publier des bonus" width="450" height="810" loading="lazy"></div>
+    </div>
+    <span class="compte" id="compte">1 / 8</span>
+    </div>
+    <div class="points" id="points" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="vignettes" id="vignettes">
+      <button class="actif" type="button" aria-label="Mes jeux sur deux téléphones"><img src="media/offres/moi-telephones-mini.webp" alt="" width="160" height="120"></button>
+      <button type="button" class="joue" aria-label="Vidéo de présentation"><img src="media/offres/presentation-mini.webp" alt="" width="160" height="160"></button>
+      <button type="button" aria-label="Au milieu des jeux"><img src="media/offres/moi-jeux-mini.webp" alt="" width="160" height="120"></button>
+      <button type="button" aria-label="Tout compris"><img src="media/offres/offre-groupe-mini.webp" alt="" width="160" height="100"></button>
+      <button type="button" class="joue" aria-label="La plateforme en vidéo"><img src="media/offres/plateforme-mini.webp" alt="" width="160" height="160"></button>
+      <button type="button" aria-label="Rémialde Coin"><img src="media/offres/moi-pieces-mini.webp" alt="" width="160" height="120"></button>
+      <button type="button" aria-label="Le jeu d'un élève"><img src="media/offres/eleve-2-mini.webp" alt="" width="160" height="160"></button>
+      <button type="button" aria-label="La Boule de Neige"><img src="media/offres/boule-mini.webp" alt="" width="160" height="160"></button>
+    </div>
+  </div>
+
+  <div class="infos">
+    <h1>Crée ton jeu avec l'IA et <span style="white-space:nowrap">mets-y</span> de la publicité, sans savoir coder</h1>
+    <div class="preuve">
+      <span class="bulles" aria-hidden="true"><img src="media/offres/jeu-1-mini.webp" alt=""><img src="media/offres/remialde-mini.webp" alt=""><img src="media/offres/eleve-2-mini.webp" alt=""></span>
+      <span><b>Plus de 500 personnes</b> ont déjà rejoint Game Build</span>
+    </div>
+    <ul class="benef">
+      <li>Ton jeu créé avec Claude, depuis ton téléphone</li>
+      <li>La publicité de Google AdSense et d'Adsterra dedans</li>
+      <li>Un seul paiement, et tu commences tout de suite</li>
+    </ul>
+
+    <div class="choix-t" id="choix">Choisis ta formule</div>
+    <div class="ill" id="ill" aria-live="polite"></div>
+    <div id="offres"></div>
+    <div class="inclus" id="inclus"></div>
+
+    <button class="btn js-acheter" id="btn-principal" type="button"><span class="js-btn-texte">Commencer maintenant</span><small>Tes accès s'affichent juste après le paiement</small></button>
+    <div class="sous-btn">
+      <div><i>&#10003;</i><span>Paiement Mobile Money (Orange, MTN, Moov, Wave, Airtel) ou carte</span></div>
+      <div><i>&#10003;</i><span>Une seule fois, sans abonnement : tes accès sur la page et par e-mail</span></div>
+      <div><i>&#10003;</i><span>Un souci ? <a href="#" class="js-wa">Écris-moi sur WhatsApp</a></span></div>
+    </div>
+
+    <div class="badges"><img src="media/offres/secure-payment-green.svg" alt="Paiement 100 % sécurisé" width="583" height="183"><img src="media/offres/lifetime-access.svg" alt="Accès à vie" width="527" height="183"></div>
+
+    <div class="gratte" id="gratte">
+      <div class="t">Gratte pour découvrir ton cadeau</div>
+      <div class="zone-g">
+        <div class="dessous"><img src="media/offres/boule-mini.webp" alt="Le jeu La Boule de Neige" width="50" height="74" loading="lazy"><div><b>La Boule de Neige, offerte</b><span>Un jeu complet, prêt à publier à ton nom, avec les formules à 3&nbsp;500&nbsp;F et 4&nbsp;500&nbsp;F</span></div></div>
+        <canvas id="toile" aria-label="Zone à gratter : glisse le doigt dessus"></canvas>
+      </div>
+      <div class="apres" id="apres"></div>
+    </div>
+
+    <p class="gratuit">Pas encore prêt&nbsp;? Commence par la formation gratuite&nbsp;: elle t'attend sur <a href="/chaine">ma chaîne WhatsApp</a>.</p>
+  </div>
+</main>
+
+<section>
+  <div class="wrap">
+    <div class="sur">Faits avec Claude</div>
+    <h2>Des jeux créés depuis un téléphone</h2>
+    <div class="photos" id="jeux">
+      <figure><video data-src="media/jeu-1.mp4" poster="media/jeu-1.jpg" muted loop playsinline preload="none" aria-label="SolRush en vidéo"></video></figure>
+      <figure><video data-src="media/remialde-coin.mp4" poster="media/remialde-coin.jpg" muted loop playsinline preload="none" aria-label="Rémialde Coin en vidéo"></video></figure>
+      <figure><video data-src="media/eleve-2.mp4" poster="media/eleve-2.jpg" muted loop playsinline preload="none" aria-label="Le jeu d'un élève en vidéo"></video></figure>
+      <figure><video data-src="media/eleve-3.mp4" poster="media/eleve-3.jpg" muted loop playsinline preload="none" aria-label="Le jeu d'un autre élève en vidéo"></video></figure>
+      <figure><video data-src="media/jeu-2.mp4" poster="media/jeu-2.jpg" muted loop playsinline preload="none" aria-label="Un autre de mes jeux en vidéo"></video></figure>
+      <figure><video data-src="media/jeu-3.mp4" poster="media/jeu-3.jpg" muted loop playsinline preload="none" aria-label="Un autre de mes jeux en vidéo"></video></figure>
+    </div>
+    <div class="glisser">Glisse pour voir les jeux</div>
+    <p class="note-photos">Mes jeux et ceux de mes élèves. Chacun a été créé avec Claude, sans écrire de code.</p>
+  </div>
+</section>
+
+<section class="gains">
+  <div class="wrap">
+    <div class="sur">Ce que ça rapporte</div>
+    <h2>Et ce que ça rapporte à mes élèves</h2>
+    <div class="photos">
+      <figure><a href="media/revenu-1.jpg" target="_blank" rel="noopener"><img src="media/revenu-1.jpg" alt="Capture du tableau de bord Google AdSense d'un élève" width="821" height="1916" loading="lazy"></a></figure>
+      <figure><a href="media/revenu-2.jpg" target="_blank" rel="noopener"><img src="media/revenu-2.jpg" alt="Capture du tableau de bord Google AdSense d'un élève" width="821" height="1916" loading="lazy"></a></figure>
+      <figure><a href="media/revenu-3.jpg" target="_blank" rel="noopener"><img src="media/revenu-3.jpg" alt="Capture du tableau de bord Google AdSense d'un élève" width="821" height="1916" loading="lazy"></a></figure>
+    </div>
+    <p class="note-photos">Captures transmises par des élèves. Les montants sont les leurs, pas une moyenne&nbsp;: les gains dépendent du nombre de joueurs, et un jeu que peu de gens voient rapporte peu.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sur">Ce que tu vas apprendre</div>
+    <h2>De l'idée jusqu'à la publicité dans ton jeu</h2>
+    <div class="trois">
+      <div class="bloc"><div class="ic">1</div><div class="ch">Sans coder</div><h3>Créer ton jeu avec Claude</h3><p>Tu décris ton jeu à l'IA, elle l'écrit. Je te montre quoi lui demander, puis comment mettre ton jeu en ligne en quelques minutes.</p></div>
+      <div class="bloc"><div class="ic">2</div><div class="ch">AdSense et Adsterra</div><h3>Y mettre la publicité</h3><p>Tu connectes ton jeu à Adsterra et à Google AdSense&nbsp;: les pubs s'affichent pendant que les gens jouent.</p></div>
+      <div class="bloc"><div class="ic">3</div><div class="ch">PayPal, WebMoney, promotion</div><h3>Retirer tes gains, attirer des joueurs</h3><p>Tu crées tes comptes PayPal et WebMoney pour retirer tes gains, et tu fais venir des joueurs sur ton jeu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sur">Dans les formules à 3&nbsp;500&nbsp;F et 4&nbsp;500&nbsp;F</div>
+    <h2>Tes 8 bonus</h2>
+    <div class="bonus">
+      <article><img src="media/bonus-visuel.webp" alt="Un personnage créé pour un jeu de vendeur de mangues" width="258" height="480" loading="lazy"><span>Bonus 1</span><h3>Les visuels de ton jeu</h3><p>Tu décris ton jeu : en 2 minutes, son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle.</p></article>
+      <article><img src="media/bonus-jeu.webp" alt="Le jeu La Boule de Neige sur un téléphone" width="450" height="810" loading="lazy"><span>Bonus 2</span><h3>La Boule de Neige</h3><p>Un jeu complet, avec son record, ses sons et la place pour tes pubs. Tu le mets à ton nom et tu le publies.</p></article>
+      <article><img src="media/bonus-guide.webp" alt="La couverture du guide Ton jeu en ligne, étape par étape" width="560" height="792" loading="lazy"><span>Bonus 3</span><h3>Le guide pas à pas</h3><p>36 pages à suivre dans l'ordre : choisir ton jeu, le construire, le mettre en ligne, y mettre la pub.</p></article>
+      <article><img src="media/bonus-facebook.webp" alt="La couverture de l'e-book Attirer des joueurs avec Facebook" width="560" height="792" loading="lazy"><span>Bonus 4</span><h3>Attirer des joueurs avec Facebook</h3><p>La technique des commentaires, avec les règles pour ne pas te faire bloquer.</p></article>
+      <article><img src="media/bonus-depannage.webp" alt="La couverture du guide Mon jeu ne marche pas" width="560" height="792" loading="lazy"><span>Bonus 5</span><h3>Mon jeu ne marche pas</h3><p>Les 24 blocages les plus courants, avec le message exact à envoyer à Claude.</p></article>
+      <article><img src="media/bonus-fetes.webp" alt="La couverture du guide 10 jeux de fêtes prêts à lancer" width="560" height="792" loading="lazy"><span>Bonus 6</span><h3>10 jeux de fêtes</h3><p>10 idées de jeux pour les fêtes, chacune avec son message pour Claude et son visuel.</p></article>
+    </div>
+    <div class="duree"><b>Et aussi</b> : l'e-book Attirer des joueurs sur ton jeu (22 pages, bonus 7) et le pack Game Build, 2 guides et une vidéo pas à pas (bonus 8).</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px">
+    <div class="sur">La différence</div>
+    <h2>Quelle formule choisir ?</h2>
+    <table class="comp">
+      <thead><tr><th></th><th><b>2&nbsp;000&nbsp;F</b>Vidéos</th><th><b>3&nbsp;500&nbsp;F</b>Bonus</th><th class="nous"><b>4&nbsp;500&nbsp;F</b>Groupe</th></tr></thead>
+      <tbody>
+        <tr><td>Toutes les vidéos de formation</td><td class="oui">&#10003;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
+        <tr><td>L'assistant IA, 24&nbsp;h sur 24</td><td class="oui">&#10003;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
+        <tr><td>Les visuels de ton jeu</td><td class="non">&#10007;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
+        <tr><td>Le jeu La Boule de Neige</td><td class="non">&#10007;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
+        <tr><td>Les 5 guides et e-books</td><td class="non">&#10007;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
+        <tr><td>Le pack Game Build</td><td class="non">&#10007;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
+        <tr><td>Le groupe WhatsApp, avec mes réponses</td><td class="non">&#10007;</td><td class="non">&#10007;</td><td class="nous">&#10003;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sur">Comment ça se passe</div>
+    <h2>Ton jeu en 3 étapes</h2>
+    <div class="trois">
+      <div class="bloc"><div class="ic">1</div><h3>Aujourd'hui</h3><p>Tu paies par Mobile Money. La page de tes accès s'affiche&nbsp;: tu ouvres la plateforme et tu regardes la première vidéo.</p></div>
+      <div class="bloc"><div class="ic">2</div><h3>La première semaine</h3><p>Tu crées ton premier jeu avec Claude en suivant les vidéos, et tu le mets en ligne.</p></div>
+      <div class="bloc"><div class="ic">3</div><h3>Ensuite</h3><p>Tu y mets la publicité, puis tu fais venir des joueurs avec la vidéo sur la promotion.</p></div>
+    </div>
+    <div class="duree"><b>Aucune ligne de code</b> : tout se fait depuis ton téléphone, avec l'application Claude.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sur">À l'intérieur</div>
+    <h2>Les vidéos de la plateforme</h2>
+    <div class="pages">
+      <figure><img src="membres/miniatures/creer-ton-jeu.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Crée ton jeu avec Claude et mets-le en ligne sur Jouable<span>11 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/adsense-adsterra.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Comment Adsterra et Google AdSense te paient<span>11 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/adsense.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Comment connecter son jeu à AdSense<span>16 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/promotion.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Comment faire la promotion de son jeu et attirer des joueurs<span>22 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/jeu-telegram.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Mets ton jeu sur Telegram<span>6 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/jeu-tap-to-earn.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Crée un jeu Tap to Earn avec Claude<span>4 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/paypal.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Crée un compte PayPal vérifié en Afrique<span>3 min</span></figcaption></figure>
+      <figure><img src="membres/miniatures/webmoney.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Crée ton compte WebMoney pour retirer tes gains Adsterra<span>2 min</span></figcaption></figure>
+    </div>
+    <div class="glisser">Glisse pour voir les vidéos</div>
+    <div class="chiffre"><div><b>500 +</b>membres depuis septembre</div><div><b>8</b>bonus dans les formules à 3&nbsp;500&nbsp;F et 4&nbsp;500&nbsp;F</div><div><b>1</b>seul paiement, sans abonnement</div></div>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap" style="max-width:780px">
+    <div class="sur">Questions fréquentes</div>
+    <h2>Tes questions</h2>
+    <details><summary>Je ne sais pas coder, c'est un problème ?</summary><p>Non. Tu décris ton jeu à l'IA, elle le fabrique. Les débutants sont les bienvenus.</p></details>
+    <details><summary>De quoi ai-je besoin ?</summary><p>Un téléphone, l'application Claude et un compte Google. Pas besoin d'ordinateur. Pour mettre ton jeu en ligne, j'utilise Jouable&nbsp;: 3&nbsp;000&nbsp;F à part, une seule fois, sans abonnement. Avec Adsterra, tu affiches la publicité sans rien payer de plus. Pour Google AdSense, il faut en plus ta propre adresse web&nbsp;: environ 6&nbsp;000&nbsp;F par an, plus 2&nbsp;000&nbsp;F par an pour la relier à Jouable. Je préfère te le dire avant ton achat.</p></details>
+    <details><summary>Ça rapporte combien ?</summary><p>Je ne te promets aucun montant. Ce que rapporte un jeu dépend du nombre de joueurs qu'il attire. Je te montre comment en faire venir, mais personne ne peut te garantir une somme.</p></details>
+    <details><summary>Et si je ne reçois rien ?</summary><p>Dès que le paiement est validé, la page de tes accès s'affiche, et tu reçois aussi un e-mail de Chariow. Si quelque chose bloque, écris-moi sur <a href="#" class="js-wa">WhatsApp</a> avec la capture de ton paiement.</p></details>
+    <details><summary>Je n'ai pas de carte bancaire.</summary><p>Ce n'est pas nécessaire&nbsp;: tu paies par Mobile Money (Orange, MTN, Moov, Wave, Airtel selon ton pays).</p></details>
+    <details><summary>Quelle formule choisir ?</summary><p>Tu veux apprendre seul, à ton rythme&nbsp;: les formations à 2&nbsp;000&nbsp;F. Tu veux aller plus vite avec les visuels, un jeu prêt et les guides&nbsp;: la formule à 3&nbsp;500&nbsp;F. Tu veux que je réponde quand tu bloques&nbsp;: l'accompagnement à 4&nbsp;500&nbsp;F.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px">
+    <div class="note"><b style="color:var(--texte)">À savoir avant d'acheter</b>
+      <ul>
+        <li>Jouable, l'outil avec lequel je mets mes jeux en ligne, n'est dans aucune formule&nbsp;: 3&nbsp;000&nbsp;F à part, une seule fois.</li>
+        <li>Pour Google AdSense, il faut ta propre adresse web (environ 6&nbsp;000&nbsp;F par an). Adsterra n'en demande pas.</li>
+        <li>Personne ne peut te garantir un montant&nbsp;: ce que rapporte ton jeu dépend du nombre de joueurs qu'il attire.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="fin">
+  <div class="wrap" style="max-width:640px">
+    <h2>Ton jeu commence aujourd'hui</h2>
+    <p style="margin-top:10px">Les vidéos, l'assistant IA et, selon ta formule, les bonus et le groupe.</p>
+    <button class="btn js-acheter" type="button"><span class="js-btn-texte">Commencer maintenant</span><small>Tes accès tout de suite</small></button>
+    <p class="lien-gratuit">Pas encore prêt&nbsp;? <a href="/chaine">La formation gratuite sur ma chaîne WhatsApp</a></p>
+  </div>
+</section>
+
+<footer>Game Build t'apprend une méthode et te donne des outils. Rien ne garantit un revenu&nbsp;: ce que ton jeu rapportera dépend de ton audience et de ce que tu en fais. Game Build n'est affilié ni à Google ni à aucune régie publicitaire.<br>© 2026 IA TOOL · Lomé, Togo</footer>
+
+<div class="barre" id="barre"><div class="t"><b class="js-prix-choisi"></b><span class="js-nom-choisi">Game Build</span></div><button class="btn js-acheter" type="button">Commencer</button></div>
+
+<div class="pm-fond" id="pm-fond" role="dialog" aria-modal="true" aria-labelledby="pm-titre">
+  <form class="pm" id="pm" novalidate>
+    <button type="button" class="pm-x" id="pm-x" aria-label="Fermer">&times;</button>
+    <h3 id="pm-titre" class="js-nom-choisi">Game Build</h3>
+    <div class="pm-prix"><b class="js-prix-choisi"></b> · accès tout de suite</div>
+    <div class="ill" id="ill-pm"></div>
+    <label class="ajout" id="ajout"><input type="checkbox" id="ajout-c"><span id="ajout-t"></span></label>
+    <div class="ligne"><div><label for="pm-prenom">Prénom</label><input id="pm-prenom" autocomplete="given-name" enterkeyhint="next" required></div>
+      <div><label for="pm-nom">Nom</label><input id="pm-nom" autocomplete="family-name" enterkeyhint="next" required></div></div>
+    <label for="pm-email">E-mail (pour recevoir tes accès)</label><input id="pm-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" enterkeyhint="next" required>
+    <label for="pm-pays">Pays</label>
+    <select id="pm-pays"><option value="CI" data-i="+225">Côte d'Ivoire</option><option value="CM" data-i="+237">Cameroun</option><option value="BJ" data-i="+229">Bénin</option><option value="TG" data-i="+228">Togo</option><option value="CD" data-i="+243">RD Congo</option>
+      <option value="BF" data-i="+226">Burkina Faso</option><option value="SN" data-i="+221">Sénégal</option><option value="ML" data-i="+223">Mali</option><option value="NE" data-i="+227">Niger</option>
+      <option value="GA" data-i="+241">Gabon</option><option value="CG" data-i="+242">Congo</option><option value="CF" data-i="+236">Centrafrique</option><option value="TD" data-i="+235">Tchad</option><option value="MG" data-i="+261">Madagascar</option>
+      <option value="GN" data-i="+224">Guinée</option><option value="FR" data-i="+33">France</option><option value="BE" data-i="+32">Belgique</option><option value="CA" data-i="+1">Canada</option></select>
+    <label for="pm-tel">Numéro Mobile Money</label>
+    <div class="tel"><span id="pm-ind">+225</span><input id="pm-tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="07 00 00 00 00" enterkeyhint="go" required></div>
+    <div class="pm-err" id="pm-err" role="alert"></div>
+    <button type="submit" class="btn" id="pm-ok"><span>Continuer vers le paiement</span><small>Mobile Money ou carte, paiement sécurisé</small></button>
+    <div class="pm-note">Tu choisis ton moyen de paiement à l'étape suivante.</div>
+  </form>
+</div>
+
+<script>
+(function () {
+  function fcfa(n) { return Math.round(n).toLocaleString('fr-FR').replace(/[\u202f\u00a0\s]/g, '\u00a0') + '\u00a0F'; }
+  function tous(sel, f) { document.querySelectorAll(sel).forEach(f); }
+  function $(id) { return document.getElementById(id); }
+  var COCHE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var CADENAS = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
+  var OUVERT = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+  /* lien WhatsApp d'aide */
+  tous('.js-wa', function (a) { a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Bonjour, j\u2019ai une question sur les formules de Game Build : '); a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* galerie : glisser au doigt, compteur, points, miniatures (ordinateur) */
+  var piste = $('piste'), vues = piste.children, vign = $('vignettes').children, pts = $('points').children;
+  function aller(i) { piste.scrollTo({ left: i * piste.clientWidth, behavior: 'smooth' }); }
+  [].forEach.call(vign, function (b, i) { b.addEventListener('click', function () { aller(i); }); });
+  var tic;
+  piste.addEventListener('scroll', function () {
+    clearTimeout(tic); tic = setTimeout(function () {
+      var i = Math.round(piste.scrollLeft / piste.clientWidth);
+      $('compte').textContent = (i + 1) + ' / ' + vues.length;
+      [].forEach.call(vign, function (b, j) { b.classList.toggle('actif', i === j); });
+      [].forEach.call(pts, function (p, j) { p.classList.toggle('on', i === j); });
+      tous('.piste video', function (v) { if (!v.closest('.vue') || v.closest('.vue') !== vues[i]) v.pause(); });
+    }, 60);
+  }, { passive: true });
+  /* les vidéos ne se chargent que si on les touche (3G) */
+  [].forEach.call(vues, function (v) {
+    var src = v.getAttribute('data-video'); if (!src) return;
+    v.querySelector('.lire').addEventListener('click', function () {
+      var img = v.querySelector('img'), muet = v.getAttribute('data-muet') ? ' muted loop' : '';
+      v.innerHTML = '<video src="' + src + '" poster="' + img.getAttribute('src') + '" autoplay playsinline controls' + muet + '></video>';
+    });
+  });
+
+  /* les jeux en vidéo : ils tournent quand ils sont à l'écran */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.getAttribute('data-src'); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: .5 });
+    tous('#jeux video', function (v) { io.observe(v); });
+  }
+
+  /* les formules : l'accompagnement est cochée d'avance */
+  var zone = $('offres'), inclus = $('inclus'), choisie = null, top = OFFRES[OFFRES.length - 1];
+  function choisir(o, anim) {
+    var avant = choisie ? choisie.a : [];
+    choisie = o; window.__prix = o.prix;
+    tous('.offre', function (l) { var ok = l.getAttribute('data-f') === o.f; l.classList.toggle('choisi', ok); l.querySelector('input').checked = ok; });
+    tous('.js-prix-choisi', function (e) { e.textContent = fcfa(o.prix); });
+    tous('.js-nom-choisi', function (e) { e.textContent = o.nom; });
+    tous('.ill img', function (im) { im.classList.toggle('vu', im.getAttribute('data-f') === o.f); });
+    tous('.js-btn-texte', function (e) { e.textContent = 'Commencer maintenant \u00b7 ' + fcfa(o.prix); });
+    var nbBonus = o.a.filter(function (k) { return ['visuels', 'boule', 'guides', 'pack'].indexOf(k) >= 0; }).length ? 8 : 0;
+    var h = '<div class="t">Ce que tu reçois' + (nbBonus ? '<span>' + (o.a.indexOf('groupe') >= 0 ? 'tout compris' : '8 bonus compris') + '</span>' : '') + '</div><ul>';
+    ELEMENTS.forEach(function (e) {
+      var a = o.a.indexOf(e.k) >= 0, neuf = a && anim && avant.indexOf(e.k) < 0;
+      h += '<li class="' + (a ? (neuf ? 'ouvre' : '') : 'ferme') + '"><span class="ic">' + (a ? COCHE : CADENAS) + '</span><span>' + e.nom + '</span><span class="v">' + (a ? 'compris' : 'verrouillé') + '</span></li>';
+    });
+    h += '</ul>';
+    if (o !== top) h += '<button type="button" class="debl" id="debl">' + OUVERT + 'Tout débloquer avec l\u2019accompagnement <span style="white-space:nowrap">(+\u00a0' + fcfa(top.prix - o.prix) + ')</span></button>';
+    inclus.innerHTML = h;
+    inclus.classList.toggle('partiel', o !== top);
+    var d = $('debl'); if (d) d.addEventListener('click', function () { choisir(top, true); });
+    majAjout();
+  }
+  OFFRES.forEach(function (o) {
+    var l = document.createElement('label'); l.className = 'offre'; l.setAttribute('data-f', o.f);
+    l.innerHTML = (o.badge ? '<span class="b">' + o.badge + '</span>' : '') + '<input type="radio" name="offre" value="' + o.f + '">' +
+      '<span class="c"><span class="n"><span>' + o.nom + '</span><span class="p">' + fcfa(o.prix) + '</span></span>' +
+      '<span class="d">' + o.d + '</span></span>';
+    l.querySelector('input').addEventListener('change', function () { choisir(o, true); });
+    zone.appendChild(l);
+  });
+  /* l'image de ce que le client reçoit change quand il coche une autre formule */
+  ['ill', 'ill-pm'].forEach(function (z) {
+    var h = '';
+    OFFRES.forEach(function (o) { h += '<img src="media/offres/' + o.img + '.webp" alt="Ce que tu reçois : ' + o.nom + '" width="720" height="450" data-f="' + o.f + '"' + (z === 'ill-pm' ? ' loading="lazy"' : '') + '>'; });
+    $(z).innerHTML = h;
+  });
+  choisir(top, false);
+
+  /* carte à gratter */
+  (function () {
+    var c = $('toile'), g = $('gratte'), x = c.getContext('2d'), fini = false, appui = false, n = 0, dernier = null;
+    var cible = OFFRES.filter(function (o) { return o.a.indexOf('boule') >= 0; })[0];
+    function peindre() {
+      var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      c.width = r.width * d; c.height = r.height * d; x.scale(d, d);
+      var gr = x.createLinearGradient(0, 0, r.width, r.height); gr.addColorStop(0, '#9aa6b6'); gr.addColorStop(.5, '#d5dbe3'); gr.addColorStop(1, '#9aa6b6');
+      x.fillStyle = gr; x.fillRect(0, 0, r.width, r.height);
+      x.fillStyle = '#0a4fb4'; x.font = '800 15px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillText('Gratte ici avec le doigt', r.width / 2, r.height / 2);
+      x.globalCompositeOperation = 'destination-out';
+    }
+    function pos(e) { var r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e; return { x: t.clientX - r.left, y: t.clientY - r.top }; }
+    function trait(e) {
+      if (!appui || fini) return; e.preventDefault();
+      var p = pos(e), a = dernier || p;
+      x.lineWidth = 44; x.lineCap = 'round'; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(p.x, p.y); x.stroke();
+      dernier = p;
+      if (++n % 8 === 0) verifier();
+    }
+    function verifier() {
+      var d = x.getImageData(0, 0, c.width, c.height).data, vide = 0;
+      for (var i = 3; i < d.length; i += 64) if (d[i] === 0) vide++;
+      if (vide / (d.length / 64) > .35) reveler();
+    }
+    function reveler() {
+      if (fini) return; fini = true; c.style.opacity = 0; setTimeout(function () { c.style.display = 'none'; }, 400);
+      g.classList.add('revele');
+      $('apres').innerHTML = choisie.a.indexOf('boule') >= 0 ? '&#10003; Déjà compris dans ta formule.' : '<button type="button" id="prendre">Prendre la formule à ' + fcfa(cible.prix) + ' pour le recevoir</button>';
+      var p = $('prendre'); if (p) p.addEventListener('click', function () { choisir(cible, true); $('choix').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    }
+    c.addEventListener('pointerdown', function (e) { appui = true; trait(e); });
+    c.addEventListener('pointermove', trait);
+    window.addEventListener('pointerup', function () { appui = false; dernier = null; if (!fini && n > 4) verifier(); });
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') reveler(); });
+    c.tabIndex = 0;
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { peindre(); o.disconnect(); } }).observe(c); else peindre();
+  })();
+
+  /* barre du bas : seulement quand le bouton principal et le bouton de fin sont hors de l'écran */
+  if ('IntersectionObserver' in window) {
+    var barre = $('barre'), visibles = {};
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { visibles[e.target.id] = e.isIntersecting; });
+      var principalPasse = !visibles['btn-principal'] && $('btn-principal').getBoundingClientRect().top < 0;
+      barre.classList.toggle('vue-b', principalPasse && !visibles['fin']);
+    });
+    obs.observe($('btn-principal')); obs.observe($('fin'));
+  }
+
+  /* boutons d'achat */
+  tous('.js-acheter', function (b) {
+    b.addEventListener('click', function () {
+      if (window.fbq) fbq('track', 'InitiateCheckout', { content_name: choisie.nom, content_type: 'product', currency: 'XOF', value: choisie.prix });
+      ouvrir();
+    });
+  });
+
+  /* dans le formulaire : la formule juste au-dessus, à cocher */
+  var cible = null;
+  function majAjout() {
+    var ajout = $('ajout'), i = OFFRES.indexOf(choisie);
+    cible = i >= 0 && i < OFFRES.length - 1 ? OFFRES[i + 1] : null;
+    $('ajout-c').checked = false;
+    if (!cible) { ajout.classList.remove('dispo'); return; }
+    $('ajout-t').innerHTML = 'Ajouter <b>' + cible.plus + '</b> pour <b>+ ' + fcfa(cible.prix - choisie.prix) + '</b> seulement';
+    ajout.classList.add('dispo');
+  }
+  $('ajout-c').addEventListener('change', function () {
+    if (!this.checked) return;
+    choisir(cible, true);   // passe à la formule au-dessus ; propose ensuite la suivante s'il y en a une
+  });
+
+  /* formulaire de paiement (comme sur la page de la Bible éthiopienne) */
+  var fond = $('pm-fond'), f = $('pm'), err = $('pm-err'), pays = $('pm-pays'), ind = $('pm-ind'), ok = $('pm-ok');
+  var ids = ['prenom', 'nom', 'email', 'pays', 'tel'];
+  function el(k) { return $('pm-' + k); }
+  function majInd() { ind.textContent = pays.options[pays.selectedIndex].getAttribute('data-i'); }
+  try { var s = JSON.parse(localStorage.getItem('gb_infos') || '{}'); ids.forEach(function (k) { if (s[k]) el(k).value = s[k]; }); } catch (e) {}
+  majInd(); pays.addEventListener('change', majInd);
+  function ouvrir() {
+    fond.classList.add('ouvert'); document.body.style.overflow = 'hidden'; err.textContent = '';
+    var vide = ids.filter(function (k) { return k !== 'pays' && !el(k).value; })[0];
+    if (vide && window.matchMedia('(min-width:861px)').matches) setTimeout(function () { el(vide).focus(); }, 50);
+  }
+  function fermer() { fond.classList.remove('ouvert'); document.body.style.overflow = ''; }
+  $('pm-x').addEventListener('click', fermer);
+  fond.addEventListener('click', function (e) { if (e.target === fond) fermer(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermer(); });
+  function remettre() { ok.disabled = false; ok.firstChild.textContent = 'Continuer vers le paiement'; }
+  /* l'API ne répond pas : le lien de paiement direct du produit */
+  function secours() {
+    if (/^prd_\w+$/.test(choisie.produit)) { window.location.href = BOUTIQUE + choisie.produit + '/checkout'; return; }
+    remettre(); err.textContent = 'Le paiement n\u2019est pas encore ouvert. Réessaie dans quelques minutes.';
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); err.textContent = '';
+    var d = { formule: choisie.f }; ids.forEach(function (k) { d[k] = el(k).value.trim(); });
+    if (!d.prenom || !d.nom) return err.textContent = 'Écris ton prénom et ton nom.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return err.textContent = 'Vérifie ton adresse e-mail : c\u2019est là que tu recevras tes accès.';
+    if (d.tel.replace(/\D/g, '').length < 8) return err.textContent = 'Vérifie ton numéro Mobile Money.';
+    try { localStorage.setItem('gb_infos', JSON.stringify(d)); } catch (x) {}
+    var q = new URLSearchParams(location.search);
+    ['utm_source', 'utm_campaign', 'fbclid'].forEach(function (k) { if (q.get(k)) d[k] = q.get(k); });
+    if (!d.utm_campaign) d.utm_campaign = 'page_offres';
+    ok.disabled = true; ok.firstChild.textContent = 'Un instant\u2026';
+    fetch('/api/paiement', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        if ((x.j.etape === 'paiement' || x.j.etape === 'termine') && x.j.url) { window.location.href = x.j.url; return; }
+        remettre();
+        if (x.j.etape === 'deja') { err.textContent = x.j.message; return; }
+        if (x.s === 422) { err.textContent = x.j.erreur || 'Vérifie tes informations.'; return; }
+        secours();
+      })
+      .catch(secours);
+  });
+})();
+</script>
+</body>
+</html>

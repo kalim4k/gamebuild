@@ -179,3 +179,50 @@ export function bonusDe(p) {
   const places = o ? o.places : BONUS_PLACES;
   return { places, prises, restantes: Math.max(0, places - prises) };
 }
+
+/* ══════════════ Les 3 formules de la page /offres ══════════════
+   La pub de vente directe (fin décembre 2026) : le visiteur choisit sa
+   formule, sans passer par la chaîne.
+   - formations (2 000 F) : la plateforme des membres (vidéos et assistant IA) ;
+   - bonus (3 500 F)      : en plus, tous les bonus (BONUS_OFFRES) ;
+   - groupe (4 500 F)     : en plus, le groupe d'accompagnement.
+   produit : l'identifiant Chariow (prd_...) du produit de la boutique
+   IA TOOL (créés le 27/12), le même que dans offres.html. Après le paiement,
+   Chariow redirige vers la page de la formule (acces-offres.html, ses
+   3 adresses sont dans vercel.json).
+   Les accès aux bonus des formules ont le palier PALIER_OFFRES dans
+   bonus_acces. Leurs séries de visuels ne dépassent pas les ventes des
+   formules bonus et groupe (+ la marge de api/bonus.mjs) : il faut donc
+   une quantité sur Chariow, ou le compteur de ventes visible (c'est le
+   cas : « Nombre de ventes public » est sur Arrondi). */
+export const OFFRES = {
+  formations: { produit: "prd_xcq5xr87", prix: 2000 },
+  bonus:      { produit: "prd_18h3fxgq", prix: 3500 },
+  groupe:     { produit: "prd_ad8neby1", prix: 4500 }
+};
+export const PALIER_OFFRES = 90;
+export const BONUS_OFFRES = ["visuels", "guide", "jeu", "facebook", "ebook", "depannage", "fetes"];
+
+let cacheOffres = { t: 0, n: null };
+/* Les ventes des formules qui ont les bonus (bonus et groupe), gardées 30 s.
+   null si Chariow ne répond pas ou si les produits ne sont pas encore remplis. */
+export async function ventesOffresBonus() {
+  if (cacheOffres.n != null && Date.now() - cacheOffres.t < 30e3) return cacheOffres.n;
+  const cle = process.env.CHARIOW_API_KEY;
+  const ids = [OFFRES.bonus.produit, OFFRES.groupe.produit].filter(Boolean);
+  if (!cle || !ids.length) return null;
+  let n = 0;
+  for (const id of ids) {
+    const rep = await fetch("https://api.chariow.com/v1/products/" + id, {
+      headers: { Authorization: "Bearer " + cle, Accept: "application/json" },
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!rep.ok) { console.error("offres: Chariow a répondu", rep.status, id); return null; }
+    const { data } = await rep.json();
+    const v = data && data.sales_count ? data.sales_count.value : data && data.quantity ? data.quantity.sold.value : null;
+    if (!Number.isFinite(v)) return null;
+    n += v;
+  }
+  cacheOffres = { t: Date.now(), n };
+  return n;
+}

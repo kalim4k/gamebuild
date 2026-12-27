@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bienvenue dans Game Build</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle cx=%2750%27 cy=%2750%27 r=%2750%27 fill=%27%230071e3%27/%3E%3Cpath d=%27M40 30v40l32-20z%27 fill=%27white%27/%3E%3C/svg%3E">
+
+<style>
+/* ══════════════════════════════════════════════════════════
+   GAME BUILD — la page après le paiement des 3 formules de /offres
+   Copie de bienvenue-r8m4t.html. Chaque produit Chariow redirige
+   vers son adresse (vercel.json, rewrites), qui sert ce fichier :
+   la formule se lit dans l'adresse (FORMULES, en bas du fichier).
+   - formations : le lien de la plateforme des membres ;
+   - bonus      : en plus, tous les bonus (/api/bonus, offre « bonus ») ;
+   - groupe     : en plus, le lien du groupe d'accompagnement.
+   Le jeton des bonus est gardé sous une autre clé que celle de
+   bienvenue-r8m4t.html, pour ne pas reprendre un jeton du lancement.
+   Adresses peu devinables et non indexées, mais lisibles dans le
+   dépôt public, comme le lien du groupe : l'utilisateur l'accepte.
+   ══════════════════════════════════════════════════════════ */
+
+:root{
+  color-scheme: light;
+  --ink:      #1d1d1f;
+  --ink-2:    #6e6e73;
+  --ink-3:    #86868b;
+  --bg:       #ffffff;
+  --bg-alt:   #f5f5f7;
+  --blue:     #0071e3;
+  --blue-ink: #0066cc;
+  --orange:   #bf4800;
+  --green:    #1d7d38;
+  --whatsapp: #1a7f45;
+  --col: 600px;
+  --gut: max(22px, env(safe-area-inset-left));
+  --ease: cubic-bezier(.28,.11,.32,1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+          "Helvetica Neue", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+*, *::before, *::after{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--font); font-size: 17px; line-height: 1.47059; letter-spacing: -.022em;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+h1, h2{ margin: 0; font-weight: 600; }
+p{ margin: 0; }
+a{ color: var(--blue-ink); text-decoration: none; }
+[hidden]{ display: none !important; }
+
+.colonne{ width: 100%; max-width: var(--col); margin-inline: auto; padding-inline: var(--gut); }
+
+.top{
+  position: sticky; top: 0; z-index: 10; height: 48px;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.top .colonne{ height: 100%; display: flex; align-items: center; }
+.top b{ font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+
+main{ padding-block: clamp(36px, 7vw, 64px) 56px; }
+
+.tete{ text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.coche{
+  width: 64px; height: 64px; border-radius: 50%; background: var(--green);
+  display: grid; place-items: center; margin-bottom: 6px;
+}
+.coche svg{ width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.eyebrow{ font-size: 17px; font-weight: 600; color: var(--green); letter-spacing: -.01em; }
+h1{ font-size: clamp(32px, 7.4vw, 48px); line-height: 1.08; letter-spacing: -.015em; max-width: 16ch; text-wrap: balance; }
+.chapo{ font-size: clamp(19px, 2.4vw, 21px); line-height: 1.38; color: var(--ink-2); max-width: 32ch; }
+
+.alerte{
+  margin-top: 28px; padding: 18px 20px; border-radius: 16px;
+  background: #fff4ec; color: #7a2e00; font-size: 16px; line-height: 1.45;
+}
+.alerte b{ display: block; margin-bottom: 4px; color: var(--orange); }
+
+.etapes{ list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 14px; counter-reset: etape; }
+.etape{
+  counter-increment: etape; padding: 22px 20px 22px 66px; border-radius: 20px;
+  background: var(--bg-alt); position: relative;
+}
+.etape::before{
+  content: counter(etape); position: absolute; left: 20px; top: 20px;
+  width: 32px; height: 32px; border-radius: 50%; background: var(--ink); color: #fff;
+  display: grid; place-items: center; font-size: 16px; font-weight: 600;
+}
+.etape h2{ font-size: 19px; line-height: 1.25; letter-spacing: -.015em; }
+.etape p{ margin-top: 6px; color: var(--ink-2); font-size: 16px; line-height: 1.45; }
+.etape p b{ color: var(--ink); font-weight: 600; }
+
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 14px 26px; border: 0; border-radius: 980px;
+  background: var(--whatsapp); color: #fff;
+  font-family: var(--font); font-size: 19px; line-height: 1.2; letter-spacing: -.022em;
+  cursor: pointer; width: 100%; margin-top: 16px;
+  transition: background-color .2s var(--ease), transform .12s var(--ease);
+}
+.btn:hover{ background: #156b3a; }
+.btn:active{ transform: scale(.97); }
+.btn svg{ width: 24px; height: 24px; flex: none; fill: currentColor; }
+.btn-bleu{ background: var(--blue); }
+.btn-bleu:hover{ background: #0077ed; }
+.btn-second{ background: #fff; color: var(--whatsapp); box-shadow: inset 0 0 0 2px var(--whatsapp); font-size: 17px; min-height: 50px; }
+.btn-second:hover{ background: #f0f8f3; }
+:where(a, button):focus-visible{ outline: 4px solid rgba(0,125,250,.6); outline-offset: 2px; border-radius: 12px; }
+
+.aide{ margin-top: 36px; text-align: center; display: grid; gap: 10px; justify-items: center; }
+.aide h2{ font-size: 21px; letter-spacing: -.015em; }
+.aide p{ color: var(--ink-2); font-size: 16px; max-width: 36ch; }
+.aide .btn{ max-width: 360px; }
+
+.note{ margin-top: 28px; font-size: 14px; line-height: 1.45; color: var(--ink-3); text-align: center; }
+
+/* ---------- Les 2 bonus ---------- */
+.bonus{ margin-top: 44px; display: grid; gap: 14px; }
+.bonus-tete{ text-align: center; display: grid; gap: 8px; justify-items: center; margin-bottom: 4px; }
+.bonus-sur{ font-size: 15px; font-weight: 600; color: var(--orange); }
+.bonus-tete h2{ font-size: clamp(28px, 6vw, 36px); line-height: 1.1; letter-spacing: -.015em; }
+.bonus-tete p{ color: var(--ink-2); font-size: 16px; max-width: 34ch; }
+.carte{ background: var(--bg-alt); border-radius: 20px; padding: 22px 20px; display: grid; gap: 12px; }
+.carte .num{ font-size: 13px; font-weight: 600; color: var(--orange); text-transform: uppercase; letter-spacing: .04em; }
+.carte h3{ margin: 0; font-size: 21px; line-height: 1.2; font-weight: 600; letter-spacing: -.01em; }
+.gris{ color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.petit{ color: var(--ink-3); font-size: 13px; line-height: 1.4; }
+.bleu{
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 13px 24px; border: 0; border-radius: 980px; width: 100%;
+  background: var(--blue); color: #fff; font-family: var(--font); font-size: 17px; letter-spacing: -.022em; cursor: pointer;
+  transition: background-color .2s var(--ease), transform .12s var(--ease);
+}
+.bleu:hover{ background: #0077ed; }
+.bleu:active{ transform: scale(.98); }
+.bleu[disabled]{ background: #9cc4f0; cursor: default; transform: none; }
+.bleu svg{ width: 18px; height: 18px; flex: none; }
+.code{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #fff; border: 2px dashed #c7c7cc; border-radius: 14px; padding: 12px 14px;
+}
+.code b{ font-size: 22px; letter-spacing: .06em; font-variant-numeric: tabular-nums; word-break: break-all; }
+.code button{ flex: none; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 980px; background: var(--bg-alt); font-family: var(--font); font-size: 15px; cursor: pointer; }
+.vert{ background: var(--whatsapp); }
+.vert:hover{ background: #156b3a; }
+.bonus form{ display: grid; gap: 14px; }
+.bonus label{ display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+.bonus input, .bonus textarea{
+  width: 100%; font-family: var(--font); font-size: 17px; font-weight: 400; letter-spacing: -.01em; color: var(--ink);
+  background: #fff; border: 1px solid #d2d2d7; border-radius: 12px; padding: 13px 14px;
+}
+.bonus textarea{ min-height: 74px; resize: vertical; line-height: 1.4; }
+.bonus input:focus, .bonus textarea:focus{ outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,113,227,.18); }
+.erreur{ color: #c9302c; font-size: 15px; line-height: 1.4; }
+.avertis{ background: #fff4ec; color: #7a2e00; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+.info{ background: #eef5ff; color: #0a3d7a; border-radius: 12px; padding: 12px 14px; font-size: 14px; line-height: 1.45; display: grid; gap: 8px; }
+.info ol{ margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.grille{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tuile{ min-width: 0; background: #fff; border-radius: 16px; padding: 10px; display: grid; gap: 8px; align-content: start; }
+.tuile.large{ grid-column: 1 / -1; }
+.tuile .nom{ font-size: 14px; font-weight: 600; }
+.cadre{
+  position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; display: grid; place-items: center;
+  background-color: #fff;
+  background-image: linear-gradient(45deg,#ececf0 25%,transparent 25%),linear-gradient(-45deg,#ececf0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ececf0 75%),linear-gradient(-45deg,transparent 75%,#ececf0 75%);
+  background-size: 18px 18px; background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+}
+.tuile.large .cadre{ aspect-ratio: 9 / 16; max-height: 70vh; margin-inline: auto; width: 100%; max-width: 340px; }
+.cadre img{ width: 100%; height: 100%; object-fit: contain; display: block; }
+.tuile.large .cadre img, .tuile[data-sorte="icone"] .cadre img{ object-fit: cover; }
+.attente{ position: absolute; inset: 0; display: grid; justify-items: center; align-content: center; gap: 10px; padding: 10px; text-align: center; color: var(--ink-2); font-size: 13px; background: rgba(245,245,247,.9); }
+.roue{ width: 28px; height: 28px; border-radius: 50%; border: 3px solid #d8d8de; border-top-color: var(--blue); animation: tourne 1s linear infinite; }
+@keyframes tourne{ to{ transform: rotate(360deg); } }
+.actions{ display: grid; gap: 6px; }
+.actions a, .actions button{ min-height: 40px; border-radius: 980px; border: 0; font-family: var(--font); font-size: 14px; display: inline-flex; align-items: center; justify-content: center; padding: 8px 12px; cursor: pointer; }
+.actions a{ background: var(--blue); color: #fff; }
+.actions button{ background: var(--bg-alt); color: var(--ink); }
+.actions button[disabled]{ color: var(--ink-3); cursor: default; }
+@media (min-width: 560px){ .grille{ grid-template-columns: repeat(4, minmax(0, 1fr)); } .carte{ padding: 26px; } }
+@media (prefers-reduced-motion: reduce){ .roue{ animation-duration: 3s; } }
+
+footer{ background: var(--bg-alt); padding-block: 26px calc(26px + env(safe-area-inset-bottom)); font-size: 12px; color: var(--ink-3); }
+
+@media (prefers-reduced-motion: reduce){ *{ transition: none !important; } }
+@media (prefers-reduced-transparency: reduce){ .top{ background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+</style>
+
+<!-- Meta Pixel Code : la visite sert à reconnaître les acheteurs (audiences
+     à exclure). L'achat lui-même est compté par Chariow, pas ici. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4451955808377862');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<header class="top"><div class="colonne"><b>Game&nbsp;Build</b></div></header>
+
+<main class="colonne">
+  <div class="tete">
+    <div class="coche" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <p class="eyebrow">Paiement reçu</p>
+    <h1 id="titre">Bienvenue dans les formations.</h1>
+    <p class="chapo" id="chapo">Toutes les vidéos t'attendent sur la plateforme des membres. Commence par la première.</p>
+  </div>
+
+  <div class="alerte js-groupe-alerte" id="indisponible" hidden role="alert">
+    <b>Le lien du groupe n'est pas disponible pour le moment.</b>
+    Écris-moi sur WhatsApp avec la capture de ton paiement, avec le bouton en bas de la page&nbsp;: je t'ajoute moi-même.
+  </div>
+
+  <ol class="etapes">
+    <li class="etape js-groupe" hidden>
+      <h2>Ouvre le groupe</h2>
+      <p>Appuie sur le bouton&nbsp;: WhatsApp s'ouvre sur le groupe d'accompagnement.</p>
+      <a class="btn" id="rejoindre" href="#">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+        Rejoindre le groupe
+      </a>
+    </li>
+    <li class="etape js-groupe" hidden>
+      <h2>Appuie sur «&nbsp;Demander à rejoindre&nbsp;»</h2>
+      <p>Fais-le <b>avec le même numéro que celui donné au paiement</b>&nbsp;: c'est comme ça que je vérifie ton achat. J'accepte les demandes à la main, en général dans la journée.</p>
+    </li>
+    <li class="etape">
+      <h2>Ouvre la plateforme des formations</h2>
+      <p>Toutes les vidéos, rangées par thème, et l'assistant IA qui répond à tes questions. <b>Ajoute la page à tes favoris</b>&nbsp;: c'est ton accès, sans mot de passe.</p>
+      <a class="btn btn-bleu" href="/membres">Ouvrir la plateforme</a>
+      <p class="petit" style="margin-top:10px">Son adresse&nbsp;: gamebuild-delta.vercel.app/membres</p>
+    </li>
+  </ol>
+
+  <!-- Les 2 bonus de la vague en cours : cachés tant que /api/bonus ne les ouvre pas -->
+  <section class="bonus" id="bonus" hidden aria-labelledby="bonus-titre">
+    <div class="bonus-tete">
+      <p class="bonus-sur" id="bonus-sur">Compris dans ta formule</p>
+      <h2 id="bonus-titre">Tes 2 bonus</h2>
+      <p>Récupère-les depuis cette page, dès maintenant.</p>
+    </div>
+
+    <div class="carte">
+      <p class="num">Dans ton e-mail</p>
+      <h3>Le pack Game Build</h3>
+      <p class="gris">Les 2 guides et la vidéo pas à pas&nbsp;: tu les télécharges depuis l'e-mail de confirmation de Chariow.</p>
+    </div>
+
+    <div class="carte" data-bonus="guide" hidden>
+      <p class="num">Bonus</p>
+      <h3>Le guide pas à pas</h3>
+      <p class="gris">36 pages à suivre dans l'ordre&nbsp;: choisir ton jeu, le construire avec Claude, le mettre en ligne, y mettre la publicité et faire venir tes joueurs.</p>
+      <a class="bleu" id="dl-guide" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger le guide (PDF)
+      </a>
+    </div>
+
+    <div class="carte" data-bonus="fetes" hidden>
+      <p class="num">Bonus</p>
+      <h3>10 jeux de fêtes prêts à lancer</h3>
+      <p class="gris">10 idées de jeux pour Noël et le Nouvel An, chacune avec le message à donner à Claude et son visuel. Lance le tien avant les fêtes&nbsp;: c'est le moment où les gens ont le temps de jouer.</p>
+      <a class="bleu" id="dl-fetes" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger les 10 jeux (PDF)
+      </a>
+    </div>
+
+    <div class="carte" data-bonus="jeu" hidden>
+      <p class="num">Bonus</p>
+      <h3>Un jeu prêt à publier</h3>
+      <p class="gris">«&nbsp;La Boule de Neige&nbsp;»&nbsp;: le joueur dirige du doigt une boule de neige qui dévale la colline, avale tout ce qui est plus petit qu'elle et grossit, du sucre d'orge jusqu'à la montagne. Le jeu est complet&nbsp;: record, sons, bouton pour défier un ami sur WhatsApp, et une place pour tes pubs à l'écran de fin.</p>
+      <a class="bleu" id="dl-jeu" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger le jeu (fichier HTML)
+      </a>
+      <div class="info" style="margin-top:12px">
+        <b>Pour le publier</b>
+        <ol>
+          <li>Pour le mettre à ton nom, envoie le fichier à Claude&nbsp;: «&nbsp;Change le nom du jeu en …, ne change rien d'autre et redonne-moi le fichier HTML complet.&nbsp;»</li>
+          <li>Sur Jouable, appuie sur «&nbsp;Publier un jeu&nbsp;» et importe le fichier.</li>
+          <li>Pour la pub, donne tes codes Adsterra à Claude avec le message des pubs du guide (étape 6.3)&nbsp;: il les place à l'écran de fin, jamais pendant la partie.</li>
+        </ol>
+      </div>
+      <p class="petit" style="margin-top:10px">Sur iPhone, le fichier arrive dans l'app Fichiers.</p>
+    </div>
+
+    <div class="carte" data-bonus="facebook" hidden>
+      <p class="num">Bonus</p>
+      <h3>Attirer des joueurs avec Facebook</h3>
+      <p class="gris">15 pages sur la technique des commentaires&nbsp;: repérer le sujet du moment, en faire un jeu vite, et poster son lien sous les publications qui en parlent, sans te faire bloquer.</p>
+      <a class="bleu" id="dl-facebook" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger l'e-book (PDF)
+      </a>
+    </div>
+
+    <div class="carte" data-bonus="depannage" hidden>
+      <p class="num">Bonus</p>
+      <h3>Mon jeu ne marche pas</h3>
+      <p class="gris">Les 24 blocages les plus courants, de Claude jusqu'au paiement de tes gains. Pour chacun&nbsp;: pourquoi ça arrive, quoi faire, et le message exact à envoyer à Claude.</p>
+      <a class="bleu" id="dl-depannage" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger le guide (PDF)
+      </a>
+    </div>
+
+    <div class="carte" data-bonus="ebook" hidden>
+      <p class="num">Bonus</p>
+      <h3>Attirer des joueurs sur ton jeu</h3>
+      <p class="gris">22 pages pour faire venir tes premiers joueurs sans payer&nbsp;: les vidéos qui les attirent, la régularité, et comment les garder avec ta chaîne WhatsApp.</p>
+      <a class="bleu" id="dl-ebook" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Télécharger le guide (PDF)
+      </a>
+    </div>
+
+    <div class="carte" data-bonus="jouable" hidden>
+      <p class="num">Bonus</p>
+      <h3>Jouable à 2&nbsp;000&nbsp;F au lieu de 3&nbsp;000&nbsp;F</h3>
+      <p class="gris">Quand ton jeu est prêt, tu le mets en ligne avec Jouable. Au moment de payer Jouable, entre ce code&nbsp;: il retire 1&nbsp;000&nbsp;F.</p>
+      <div class="code" id="code-jouable" hidden>
+        <b id="code-texte"></b>
+        <button type="button" id="code-copie">Copier</button>
+      </div>
+      <div id="code-absent" hidden>
+        <p class="gris">Ton code t'attend&nbsp;: demande-le-moi sur WhatsApp, avec ton numéro de place.</p>
+        <a class="bleu vert" id="code-demande" href="#">Recevoir mon code</a>
+      </div>
+    </div>
+
+    <div class="carte" data-bonus="relecture" hidden>
+      <p class="num">Bonus</p>
+      <h3>Ton jeu relu par moi</h3>
+      <p class="gris">Quand ton jeu est en ligne, envoie-moi son lien&nbsp;: je l'essaie et je te réponds en vocal, avec ce qu'il faut améliorer pour garder tes joueurs. Jusqu'au 31&nbsp;janvier.</p>
+      <a class="bleu vert" id="relecture" href="#">Envoyer mon jeu sur WhatsApp</a>
+    </div>
+
+    <div class="carte" id="bonus2" data-bonus="visuels" hidden>
+      <p class="num">Bonus</p>
+      <h3>Les visuels de ton jeu</h3>
+
+      <p class="avertis" id="vue-bientot" hidden>Le créateur de visuels ouvre dans quelques heures. Reviens sur cette page depuis ce téléphone&nbsp;: il t'attendra ici.</p>
+
+      <div id="vue-form" hidden>
+        <p class="gris" style="margin-bottom:14px">Décris ton jeu&nbsp;: tu reçois son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle. L'étape 1 du guide t'aide à choisir ton jeu.</p>
+        <form id="form-jeu" novalidate>
+          <label>Le nom du jeu
+            <input name="nom" maxlength="40" placeholder="Mangue Rush" autocomplete="off" required>
+          </label>
+          <label>L'univers et les couleurs
+            <textarea name="univers" maxlength="300" placeholder="Une ville d'Afrique de l'Ouest au coucher du soleil, des toits colorés, des couleurs chaudes" required></textarea>
+          </label>
+          <label>Le personnage principal
+            <textarea name="personnage" maxlength="220" placeholder="Un petit vendeur de mangues joyeux, casquette orange, tablier vert, panier de mangues" required></textarea>
+          </label>
+          <label>L'objet à ramasser
+            <input name="objet" maxlength="160" placeholder="Une mangue dorée qui brille" autocomplete="off" required>
+          </label>
+          <label>L'obstacle ou l'ennemi
+            <input name="obstacle" maxlength="160" placeholder="Un chat de gouttière qui bondit" autocomplete="off" required>
+          </label>
+          <div class="avertis">Tu ne crées ta série qu'une fois&nbsp;: prends le temps de bien décrire. Ensuite, tu pourras refaire <b id="nb-refaits">2</b> images qui ne te plaisent pas.</div>
+          <p class="erreur" id="err-jeu" role="alert" hidden></p>
+          <button class="bleu" type="submit" id="btn-jeu">Créer mes visuels</button>
+        </form>
+      </div>
+
+      <div id="vue-images" hidden>
+        <p class="gris" id="etat-images" aria-live="polite"></p>
+        <div class="grille" id="grille" style="margin-top:12px"></div>
+        <p class="erreur" id="err-images" role="alert" hidden></p>
+        <p class="petit" id="refaits-info" style="margin-top:10px"></p>
+        <div class="info" id="suite" hidden style="margin-top:12px">
+          <b>Et maintenant</b>
+          <ol>
+            <li>Télécharge les 5 images sur ton téléphone.</li>
+            <li>Ouvre Claude et joins-les à ton message, avec les captures du jeu qui t'inspire.</li>
+            <li>Envoie le premier message du guide (étape 3), en citant chaque image.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <p class="petit" id="bonus-pied" style="text-align:center">Un téléchargement ne démarre pas&nbsp;? Ouvre cette page dans Chrome ou Safari&nbsp;: tes bonus te suivent.</p>
+  </section>
+
+  <p class="note">Commence par la première vidéo de la plateforme. Quand ton jeu sera prêt, tu le mettras en ligne avec Jouable (3&nbsp;000&nbsp;F, une seule fois)&nbsp;: je te montre tout dans les vidéos.</p>
+
+  <div class="aide">
+    <h2>Un souci&nbsp;?</h2>
+    <p id="aide-texte">Un lien qui ne s'ouvre pas&nbsp;: écris-moi avec la capture de ton paiement.</p>
+    <a class="btn btn-second" id="ecrire" href="https://wa.me/22897222373?text=Bonjour%2C%20j%27ai%20pay%C3%A9%20l%27accompagnement%20et%20j%27ai%20besoin%20d%27aide%20pour%20rejoindre%20le%20groupe.">M'écrire sur WhatsApp</a>
+  </div>
+</main>
+
+<footer><div class="colonne">© <span id="annee">2026</span> IA TOOL · Lomé, Togo</div></footer>
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   LIEN DU GROUPE — le lien d'invitation du groupe WhatsApp
+   d'accompagnement : WhatsApp → le groupe → Inviter via un lien
+   → Copier le lien. Tant que c'est vide, la page affiche le
+   message d'aide au lieu d'un bouton qui ne mène nulle part.
+   Depuis la réouverture du 22/11/2026, les nouveaux arrivent dans un
+   nouveau groupe (l'ancien est complet).
+   ══════════════════════════════════════════════════════════ */
+var LIEN_GROUPE = "https://chat.whatsapp.com/DpfCQO3QSEz7TXKsNl4jES";
+
+/* ══════════════════════════════════════════════════════════
+   LA FORMULE — lue dans l'adresse (les rewrites de vercel.json).
+   Adresse inconnue : la formule la plus simple (les formations).
+   En local seulement, ?formule=bonus permet de tester.
+   ══════════════════════════════════════════════════════════ */
+var FORMULES = {
+  "/acces-3f7hwc": "formations",
+  "/acces-7mj3xx": "bonus",
+  "/acces-2ovyvt": "groupe"
+};
+var FORMULE = FORMULES[location.pathname.replace(/\/$/, "")] || null;
+if (!FORMULE && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  var essai = location.search.match(/[?&]formule=(formations|bonus|groupe)\b/);
+  if (essai) FORMULE = essai[1];
+}
+if (!FORMULE) FORMULE = "formations";
+
+(function () {
+  var TEXTES = {
+    formations: { titre: "Bienvenue dans les formations.", chapo: "Toutes les vidéos t'attendent sur la plateforme des membres. Commence par la première.", nom: "les formations" },
+    bonus: { titre: "Bienvenue : tes formations et tes bonus.", chapo: "Ouvre la plateforme des formations, puis récupère tes bonus plus bas sur cette page.", nom: "les formations et les bonus" },
+    groupe: { titre: "Bienvenue dans l'accompagnement.", chapo: "Il te reste une étape pour entrer dans le groupe WhatsApp. Elle prend 30\u00a0secondes.", nom: "l'accompagnement" }
+  };
+  var t = TEXTES[FORMULE];
+  document.getElementById("titre").textContent = t.titre;
+  document.getElementById("chapo").textContent = t.chapo;
+  if (FORMULE === "groupe") {
+    Array.prototype.forEach.call(document.querySelectorAll(".js-groupe"), function (e) { e.hidden = false; });
+    document.getElementById("aide-texte").textContent = "Demande refusée ou lien qui ne s'ouvre pas : écris-moi avec la capture de ton paiement.";
+  }
+  document.getElementById("ecrire").href = "https://wa.me/22897222373?text=" +
+    encodeURIComponent("Bonjour, j'ai payé " + t.nom + " de Game Build et j'ai besoin d'aide.");
+})();
+
+(function () {
+  "use strict";
+  document.getElementById("annee").textContent = new Date().getFullYear();
+
+  var bouton = document.getElementById("rejoindre"), parti = false;
+  if (/^https:\/\/chat\.whatsapp\.com\//.test(LIEN_GROUPE)) {
+    bouton.href = LIEN_GROUPE;
+  } else if (FORMULE === "groupe") {
+    document.getElementById("indisponible").hidden = false;
+    bouton.hidden = true;
+  }
+
+  /* Le clic est envoyé au pixel avant de partir vers WhatsApp (1 s au
+     plus), dans le même onglet : c'est ce lien qui ouvre l'application. */
+  bouton.addEventListener("click", function (e) {
+    e.preventDefault();
+    if (parti) return;
+    parti = true;
+    try { if (window.fbq) fbq("trackCustom", "RejoindreGroupe"); } catch (err) {}
+    var debut = Date.now();
+    (function attends() {
+      var pret = window.fbq && window.fbq.callMethod;
+      if (pret || Date.now() - debut > 1000) setTimeout(function () { location.href = bouton.href; }, pret ? 250 : 0);
+      else setTimeout(attends, 100);
+    })();
+    setTimeout(function () { parti = false; }, 3000);
+  });
+})();
+
+/* ══════════════════════════════════════════════════════════
+   LES BONUS — seulement pour les formules bonus et groupe :
+   /api/bonus ouvre un accès de formule (tous les bonus de
+   BONUS_OFFRES, api/_membres.mjs). Un téléphone qui a déjà son
+   jeton le garde.
+   ══════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  if (FORMULE !== "bonus" && FORMULE !== "groupe") return;
+  var CLE = "gb-bonus-offre";
+  var NOMS = { icone: "Icône", fond: "Fond d'écran", personnage: "Personnage", objet: "Objet à ramasser", obstacle: "Obstacle" };
+  var ORDRE = ["icone", "personnage", "objet", "obstacle", "fond"];
+  var jeton = null, nomJeu = "", suivi = null, dernier = null;
+
+  function lis() {
+    var m = location.hash.match(/[#&]b=([\w.-]+)/);
+    if (m) return m[1];
+    try { return localStorage.getItem(CLE); } catch (e) { return null; }
+  }
+  function garde(v) {
+    try { if (v) localStorage.setItem(CLE, v); else localStorage.removeItem(CLE); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search + (v ? "#b=" + v : "")); } catch (e) {}
+  }
+  function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function montre(id, oui) { $(id).hidden = !oui; }
+  function erreur(id, t) { $(id).textContent = t || ""; $(id).hidden = !t; }
+
+  function api(methode, corps, params) {
+    var o = { method: methode, headers: {} };
+    if (corps) { o.headers["Content-Type"] = "application/json"; o.body = JSON.stringify(corps); }
+    return fetch("/api/bonus" + (params || ""), o).then(function (r) {
+      return r.json()["catch"](function () { return {}; }).then(function (d) { d._statut = r.status; return d; });
+    });
+  }
+
+  var NUMERO = "22897222373";
+  function whatsapp(texte) { return "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(texte); }
+
+  /* Les bonus de la place, dans l'ordre reçu ; les autres restent cachés. */
+  function ouvre(d) {
+    var liste = d.bonus || ["guide", "visuels"], n = 0, sec = $("bonus"), pied = $("bonus-pied");
+    Array.prototype.forEach.call(sec.querySelectorAll("[data-bonus]"), function (c) { c.hidden = true; });
+    liste.forEach(function (b) {
+      var c = sec.querySelector('[data-bonus="' + b + '"]');
+      if (!c) return;
+      sec.insertBefore(c, pied);
+      c.hidden = false;
+      c.querySelector(".num").textContent = "Bonus " + (++n);
+    });
+    $("bonus-titre").textContent = "Tes " + (n + 1) + " bonus";  /* avec le pack Game Build, dans l'e-mail */
+    var place = d.lancement && d.place ? "place n° " + d.place + " du lancement, code " + d.code6 : "code " + d.code6;
+    if (d.lancement && d.place) $("bonus-sur").textContent = "Place n° " + d.place + " : tu fais partie des " + d.palierA + " premiers";
+    ["guide", "jeu", "fetes", "facebook", "depannage", "ebook"].forEach(function (f) {
+      $("dl-" + f).href = "/api/bonus?fichier=" + f + "&j=" + encodeURIComponent(jeton);
+    });
+    if (d.code) {
+      $("code-texte").textContent = d.code;
+      montre("code-jouable", true); montre("code-absent", false);
+    } else {
+      $("code-demande").href = whatsapp("Bonjour Kalim, j'ai rejoint le groupe (" + place + "). Je voudrais mon code pour Jouable à 2 000 F.");
+      montre("code-jouable", false); montre("code-absent", true);
+    }
+    $("relecture").href = whatsapp("Bonjour Kalim, voici mon jeu pour ta relecture (" + place + ") : ");
+    montre("bonus", true);
+    if (liste.indexOf("visuels") >= 0) affiche(d);
+  }
+  $("code-copie").addEventListener("click", function () {
+    var t = $("code-texte").textContent, b = this;
+    function fait() { b.textContent = "Copié"; setTimeout(function () { b.textContent = "Copier"; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fait, function () {});
+    else { var r = document.createRange(); r.selectNodeContents($("code-texte")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  });
+
+  function affiche(d) {
+    dernier = d;
+    $("nb-refaits").textContent = d.refaitsRestants;
+    var bientot = !d.jeu && d.visuels === false;
+    montre("vue-bientot", bientot);
+    if (bientot) { montre("vue-form", false); montre("vue-images", false); return; }
+    if (!d.jeu) { montre("vue-form", true); montre("vue-images", false); return; }
+    nomJeu = d.jeu.nom || "jeu";
+    montre("vue-form", false); montre("vue-images", true);
+    var enCours = 0, faits = 0, g = $("grille");
+    g.textContent = "";
+    d.images.slice().sort(function (a, b) { return ORDRE.indexOf(a.sorte) - ORDRE.indexOf(b.sorte); }).forEach(function (im) {
+      var t = el("div", "tuile" + (im.sorte === "fond" ? " large" : "")); t.setAttribute("data-sorte", im.sorte);
+      t.appendChild(el("div", "nom", NOMS[im.sorte]));
+      var c = el("div", "cadre"); t.appendChild(c);
+      if (im.etat === "fait") {
+        faits++;
+        var img = el("img"); img.alt = NOMS[im.sorte] + " de " + nomJeu; img.loading = "lazy";
+        img.src = "/api/bonus?image=" + im.id; c.appendChild(img);
+        var a = el("div", "actions");
+        var dl = el("a", null, "Télécharger"); dl.href = "/api/bonus?image=" + im.id + "&dl=" + encodeURIComponent(nomJeu); dl.setAttribute("download", "");
+        var re = el("button", null, "Refaire"); re.type = "button"; re.disabled = !d.refaitsRestants;
+        re.addEventListener("click", function () { refaire(im.sorte, false); });
+        a.appendChild(dl); a.appendChild(re); t.appendChild(a);
+      } else if (im.etat === "attente") {
+        enCours++;
+        var w = el("div", "attente"); w.appendChild(el("div", "roue")); w.appendChild(el("span", null, "Création en cours…")); c.appendChild(w);
+      } else if (im.etat === "echec") {
+        var f = el("div", "attente"); f.appendChild(el("span", null, "Cette image n'a pas pu être créée.")); c.appendChild(f);
+        var b = el("div", "actions");
+        var r = el("button", null, im.reessai ? "Réessayer" : "Plus d'essai"); r.type = "button"; r.disabled = !im.reessai;
+        r.addEventListener("click", function () { refaire(im.sorte, true); });
+        b.appendChild(r); t.appendChild(b);
+      }
+      g.appendChild(t);
+    });
+    $("etat-images").textContent = enCours
+      ? "Création de tes visuels : compte 1 à 2 minutes. Garde cette page ouverte."
+      : faits + " visuels prêts pour « " + nomJeu + " ». Télécharge-les un par un.";
+    $("refaits-info").textContent = d.refaitsRestants
+      ? "Une image ne te plaît pas ? Tu peux encore en refaire " + d.refaitsRestants + "."
+      : "Tu as utilisé tes images à refaire.";
+    montre("suite", !enCours && faits > 0);
+    clearTimeout(suivi);
+    if (enCours) suivi = setTimeout(rafraichit, 5000);
+  }
+
+  function rafraichit() {
+    api("GET", null, "?j=" + encodeURIComponent(jeton)).then(function (d) {
+      if (d.images) { erreur("err-images", ""); affiche(d); }
+      else suivi = setTimeout(rafraichit, 8000);
+    })["catch"](function () { suivi = setTimeout(rafraichit, 8000); });
+  }
+
+  function refaire(sorte, echec) {
+    if (!echec && !confirm("Refaire l'image « " + NOMS[sorte] + " » ? Il te restera " + Math.max(0, dernier.refaitsRestants - 1) + " image(s) à refaire.")) return;
+    erreur("err-images", "");
+    api("POST", { action: "refaire", j: jeton, sorte: sorte }).then(function (d) {
+      if (d.images) affiche(d);
+      else erreur("err-images", d.erreur === "refaits" ? "Tu as déjà refait tes images." : d.erreur === "essais" ? "Plus d'essai pour cette image. Écris-moi dans le groupe." : (d.erreur || "Ça n'a pas marché. Réessaie."));
+    })["catch"](function () { erreur("err-images", "Pas de connexion. Réessaie."); });
+  }
+
+  $("form-jeu").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = ev.target, jeu = {}, vide = [];
+    ["nom", "univers", "personnage", "objet", "obstacle"].forEach(function (k) {
+      jeu[k] = f.elements[k].value.trim();
+      if (jeu[k].length < (k === "nom" ? 2 : 3)) vide.push(k);
+    });
+    if (vide.length) {
+      erreur("err-jeu", "Remplis chaque case : il manque " + vide.map(function (k) { return f.elements[k].closest("label").firstChild.textContent.trim().toLowerCase(); }).join(", ") + ".");
+      f.elements[vide[0]].focus(); return;
+    }
+    if (!confirm("On crée tes visuels avec cette description ? Tu ne pourras pas la changer ensuite.")) return;
+    erreur("err-jeu", ""); $("btn-jeu").disabled = true; $("btn-jeu").textContent = "Lancement…";
+    api("POST", { action: "generer", j: jeton, jeu: jeu }).then(function (d) {
+      $("btn-jeu").disabled = false; $("btn-jeu").textContent = "Créer mes visuels";
+      if (d.images) { affiche(d); $("bonus2").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+      if (d.erreur === "deja") { rafraichit(); return; }
+      erreur("err-jeu",
+        d.erreur === "champs" ? "Une case est trop courte. Décris un peu plus." :
+        d.erreur === "complet" ? "Les visuels ne sont plus disponibles pour le moment. Écris-moi dans le groupe." :
+        (d.erreur || "Ça n'a pas marché. Réessaie."));
+    })["catch"](function () {
+      $("btn-jeu").disabled = false; $("btn-jeu").textContent = "Créer mes visuels";
+      erreur("err-jeu", "Pas de connexion. Réessaie.");
+    });
+  });
+
+  /* Pas encore de jeton : on demande l'accès. Les bonus partis, rien ne s'affiche. */
+  function demande(essai) {
+    api("POST", { action: "ouvrir", offre: FORMULE }).then(function (d) {
+      if (d.jeton) { jeton = d.jeton; garde(jeton); ouvre(d); return; }
+      if (d._statut === 503 && !essai) setTimeout(function () { demande(true); }, 4000);
+    })["catch"](function () { if (!essai) setTimeout(function () { demande(true); }, 4000); });
+  }
+
+  jeton = lis();
+  if (jeton) {
+    api("GET", null, "?j=" + encodeURIComponent(jeton)).then(function (d) {
+      if (d.images) { garde(jeton); ouvre(d); }
+      else if (d._statut === 401) { jeton = null; garde(null); demande(false); }
+    })["catch"](function () {});
+  } else demande(false);
+})();
+</script>
+</body>
+</html>

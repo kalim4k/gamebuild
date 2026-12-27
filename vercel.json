@@ -16,6 +16,11 @@
     { "source": "/formation/3", "destination": "/formation/dessins-animes-ia", "permanent": false },
     { "source": "/formation/4", "destination": "/formation/influenceuse-ia", "permanent": false }
   ],
+  "rewrites": [
+    { "source": "/acces-3f7hwc", "destination": "/acces-offres" },
+    { "source": "/acces-7mj3xx", "destination": "/acces-offres" },
+    { "source": "/acces-2ovyvt", "destination": "/acces-offres" }
+  ],
   "headers": [
     {
       "source": "/gamebuild",
