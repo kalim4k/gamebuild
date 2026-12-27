@@ -35,11 +35,13 @@ var ELEMENTS = [
   { k: 'pack', nom: 'Le pack Game Build : 2 guides et une vidéo' },
   { k: 'groupe', nom: 'Le groupe WhatsApp d\u2019accompagnement, avec mes réponses' }
 ];
-/* produit : l'identifiant Chariow (prd_...), le même que dans api/_membres.mjs (OFFRES). */
+/* produit : l'identifiant Chariow (prd_...), le même que dans api/_membres.mjs (OFFRES).
+   Les places et le prix viennent de Chariow (api/offres-places.mjs) ; prix ici : celui de départ.
+   suivant : le prix annoncé quand les places sont parties, affiché tant que Chariow a le prix de départ. */
 var OFFRES = [
   { f: 'formations', produit: 'prd_xcq5xr87', prix: 2000, img: 'offre-formations', nom: 'Les formations', d: 'Toutes les vidéos et l\u2019assistant IA', a: ['videos', 'assistant'] },
   { f: 'bonus', produit: 'prd_18h3fxgq', prix: 3500, img: 'offre-bonus', nom: 'Formations et bonus', d: 'Les vidéos et 8 bonus', plus: 'les 8 bonus', a: ['videos', 'assistant', 'visuels', 'boule', 'guides', 'pack'] },
-  { f: 'groupe', produit: 'prd_ad8neby1', prix: 4500, img: 'offre-groupe', nom: 'L\u2019accompagnement', d: 'Tout, avec le groupe WhatsApp', plus: 'le groupe d\u2019accompagnement', badge: 'Le plus complet', a: ['videos', 'assistant', 'visuels', 'boule', 'guides', 'pack', 'groupe'] }
+  { f: 'groupe', produit: 'prd_ad8neby1', prix: 4500, img: 'offre-groupe', nom: 'L\u2019accompagnement', d: 'Tout, avec le groupe WhatsApp', plus: 'le groupe d\u2019accompagnement', badge: 'Le plus complet', suivant: 6000, a: ['videos', 'assistant', 'visuels', 'boule', 'guides', 'pack', 'groupe'] }
 ];
 </script>
 <link rel="preload" as="image" href="media/offres/moi-telephones.webp" fetchpriority="high">
@@ -111,6 +113,11 @@ section{padding:44px 0;border-top:1px solid var(--trait)}
 .offre .p{white-space:nowrap;text-align:right}
 .offre .d{font-size:13px;color:var(--gris);line-height:1.35;margin-top:2px}
 .offre .b{position:absolute;top:-10px;right:12px;background:var(--nuit);color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:2px 9px;border-radius:99px}
+/* les places restantes (stock Chariow, api/offres-places.mjs) */
+.offre .r{display:block;font-size:12.5px;font-weight:700;color:var(--gris);margin-top:5px;line-height:1.35}
+.offre .r.rare,.offre.complet .r{color:var(--rouge)}
+.offre.complet{opacity:.6;cursor:not-allowed}
+.pm-prix .js-places-choisi{color:var(--rouge);font-weight:700}
 
 .ill{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;background:var(--fond);aspect-ratio:8/5;border:1px solid var(--trait)}
 .ill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
@@ -344,7 +351,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     <div class="gratte" id="gratte">
       <div class="t">Gratte pour découvrir ton cadeau</div>
       <div class="zone-g">
-        <div class="dessous"><img src="media/offres/boule-mini.webp" alt="Le jeu La Boule de Neige" width="50" height="74" loading="lazy"><div><b>La Boule de Neige, offerte</b><span>Un jeu complet, prêt à publier à ton nom, avec les formules à 3&nbsp;500&nbsp;F et 4&nbsp;500&nbsp;F</span></div></div>
+        <div class="dessous"><img src="media/offres/boule-mini.webp" alt="Le jeu La Boule de Neige" width="50" height="74" loading="lazy"><div><b>La Boule de Neige, offerte</b><span>Un jeu complet, prêt à publier à ton nom, avec les formules à <span data-prix="bonus">3&nbsp;500&nbsp;F</span> et <span data-prix="groupe">4&nbsp;500&nbsp;F</span></span></div></div>
         <canvas id="toile" aria-label="Zone à gratter : glisse le doigt dessus"></canvas>
       </div>
       <div class="apres" id="apres"></div>
@@ -411,7 +418,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
 
 <section>
   <div class="wrap">
-    <div class="sur">Dans les formules à 3&nbsp;500&nbsp;F et 4&nbsp;500&nbsp;F</div>
+    <div class="sur">Dans les formules à <span data-prix="bonus">3&nbsp;500&nbsp;F</span> et <span data-prix="groupe">4&nbsp;500&nbsp;F</span></div>
     <h2>Tes 8 bonus</h2>
     <div class="bonus">
       <article><img src="media/bonus-visuel.webp" alt="Un personnage créé pour un jeu de vendeur de mangues" width="258" height="480" loading="lazy"><span>Bonus 1</span><h3>Les visuels de ton jeu</h3><p>Tu décris ton jeu : en 2 minutes, son icône, son fond d'écran, son personnage, l'objet à ramasser et l'obstacle.</p></article>
@@ -430,7 +437,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     <div class="sur">La différence</div>
     <h2>Quelle formule choisir ?</h2>
     <table class="comp">
-      <thead><tr><th></th><th><b>2&nbsp;000&nbsp;F</b>Vidéos</th><th><b>3&nbsp;500&nbsp;F</b>Bonus</th><th class="nous"><b>4&nbsp;500&nbsp;F</b>Groupe</th></tr></thead>
+      <thead><tr><th></th><th><b data-prix="formations">2&nbsp;000&nbsp;F</b>Vidéos</th><th><b data-prix="bonus">3&nbsp;500&nbsp;F</b>Bonus</th><th class="nous"><b data-prix="groupe">4&nbsp;500&nbsp;F</b>Groupe</th></tr></thead>
       <tbody>
         <tr><td>Toutes les vidéos de formation</td><td class="oui">&#10003;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
         <tr><td>L'assistant IA, 24&nbsp;h sur 24</td><td class="oui">&#10003;</td><td class="oui">&#10003;</td><td class="nous">&#10003;</td></tr>
@@ -472,7 +479,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
       <figure><img src="membres/miniatures/webmoney.webp" alt="" width="1280" height="720" loading="lazy"><figcaption>Crée ton compte WebMoney pour retirer tes gains Adsterra<span>2 min</span></figcaption></figure>
     </div>
     <div class="glisser">Glisse pour voir les vidéos</div>
-    <div class="chiffre"><div><b>500 +</b>membres depuis septembre</div><div><b>8</b>bonus dans les formules à 3&nbsp;500&nbsp;F et 4&nbsp;500&nbsp;F</div><div><b>1</b>seul paiement, sans abonnement</div></div>
+    <div class="chiffre"><div><b>500 +</b>membres depuis septembre</div><div><b>8</b>bonus dans les formules à <span data-prix="bonus">3&nbsp;500&nbsp;F</span> et <span data-prix="groupe">4&nbsp;500&nbsp;F</span></div><div><b>1</b>seul paiement, sans abonnement</div></div>
   </div>
 </section>
 
@@ -485,7 +492,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     <details><summary>Ça rapporte combien ?</summary><p>Je ne te promets aucun montant. Ce que rapporte un jeu dépend du nombre de joueurs qu'il attire. Je te montre comment en faire venir, mais personne ne peut te garantir une somme.</p></details>
     <details><summary>Et si je ne reçois rien ?</summary><p>Dès que le paiement est validé, la page de tes accès s'affiche, et tu reçois aussi un e-mail de Chariow. Si quelque chose bloque, écris-moi sur <a href="#" class="js-wa">WhatsApp</a> avec la capture de ton paiement.</p></details>
     <details><summary>Je n'ai pas de carte bancaire.</summary><p>Ce n'est pas nécessaire&nbsp;: tu paies par Mobile Money (Orange, MTN, Moov, Wave, Airtel selon ton pays).</p></details>
-    <details><summary>Quelle formule choisir ?</summary><p>Tu veux apprendre seul, à ton rythme&nbsp;: les formations à 2&nbsp;000&nbsp;F. Tu veux aller plus vite avec les visuels, un jeu prêt et les guides&nbsp;: la formule à 3&nbsp;500&nbsp;F. Tu veux que je réponde quand tu bloques&nbsp;: l'accompagnement à 4&nbsp;500&nbsp;F.</p></details>
+    <details><summary>Quelle formule choisir ?</summary><p>Tu veux apprendre seul, à ton rythme&nbsp;: les formations à <span data-prix="formations">2&nbsp;000&nbsp;F</span>. Tu veux aller plus vite avec les visuels, un jeu prêt et les guides&nbsp;: la formule à <span data-prix="bonus">3&nbsp;500&nbsp;F</span>. Tu veux que je réponde quand tu bloques&nbsp;: l'accompagnement à <span data-prix="groupe">4&nbsp;500&nbsp;F</span>.</p></details>
   </div>
 </section>
 
@@ -518,7 +525,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
   <form class="pm" id="pm" novalidate>
     <button type="button" class="pm-x" id="pm-x" aria-label="Fermer">&times;</button>
     <h3 id="pm-titre" class="js-nom-choisi">Game Build</h3>
-    <div class="pm-prix"><b class="js-prix-choisi"></b> · accès tout de suite</div>
+    <div class="pm-prix"><b class="js-prix-choisi"></b> · accès tout de suite<span class="js-places-choisi"></span></div>
     <div class="ill" id="ill-pm"></div>
     <label class="ajout" id="ajout"><input type="checkbox" id="ajout-c"><span id="ajout-t"></span></label>
     <div class="ligne"><div><label for="pm-prenom">Prénom</label><input id="pm-prenom" autocomplete="given-name" enterkeyhint="next" required></div>
@@ -594,6 +601,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     tous('.js-nom-choisi', function (e) { e.textContent = o.nom; });
     tous('.ill img', function (im) { im.classList.toggle('vu', im.getAttribute('data-f') === o.f); });
     tous('.js-btn-texte', function (e) { e.textContent = 'Commencer maintenant \u00b7 ' + fcfa(o.prix); });
+    tous('.js-places-choisi', function (e) { e.textContent = o.restantes > 1 ? ' \u00b7 plus que ' + o.restantes + ' places' : o.restantes === 1 ? ' \u00b7 plus qu\u2019une place' : ''; });
     var nbBonus = o.a.filter(function (k) { return ['visuels', 'boule', 'guides', 'pack'].indexOf(k) >= 0; }).length ? 8 : 0;
     var h = '<div class="t">Ce que tu reçois' + (nbBonus ? '<span>' + (o.a.indexOf('groupe') >= 0 ? 'tout compris' : '8 bonus compris') + '</span>' : '') + '</div><ul>';
     ELEMENTS.forEach(function (e) {
@@ -601,7 +609,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
       h += '<li class="' + (a ? (neuf ? 'ouvre' : '') : 'ferme') + '"><span class="ic">' + (a ? COCHE : CADENAS) + '</span><span>' + e.nom + '</span><span class="v">' + (a ? 'compris' : 'verrouillé') + '</span></li>';
     });
     h += '</ul>';
-    if (o !== top) h += '<button type="button" class="debl" id="debl">' + OUVERT + 'Tout débloquer avec l\u2019accompagnement <span style="white-space:nowrap">(+\u00a0' + fcfa(top.prix - o.prix) + ')</span></button>';
+    if (o !== top && libre(top)) h += '<button type="button" class="debl" id="debl">' + OUVERT + 'Tout débloquer avec l\u2019accompagnement <span style="white-space:nowrap">(+\u00a0' + fcfa(top.prix - o.prix) + ')</span></button>';
     inclus.innerHTML = h;
     inclus.classList.toggle('partiel', o !== top);
     var d = $('debl'); if (d) d.addEventListener('click', function () { choisir(top, true); });
@@ -611,7 +619,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     var l = document.createElement('label'); l.className = 'offre'; l.setAttribute('data-f', o.f);
     l.innerHTML = (o.badge ? '<span class="b">' + o.badge + '</span>' : '') + '<input type="radio" name="offre" value="' + o.f + '">' +
       '<span class="c"><span class="n"><span>' + o.nom + '</span><span class="p">' + fcfa(o.prix) + '</span></span>' +
-      '<span class="d">' + o.d + '</span></span>';
+      '<span class="d">' + o.d + '</span><span class="r" hidden></span></span>';
     l.querySelector('input').addEventListener('change', function () { choisir(o, true); });
     zone.appendChild(l);
   });
@@ -622,6 +630,29 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     $(z).innerHTML = h;
   });
   choisir(top, false);
+
+  /* les places : la quantité de chaque produit sur Chariow (api/offres-places.mjs).
+     Sans réponse, aucun nombre : la page garde ses prix et n'affiche pas de places. */
+  function libre(o) { return o.restantes == null || o.restantes > 0; }
+  var DEPART = {}; OFFRES.forEach(function (o) { DEPART[o.f] = o.prix; });
+  function majPlaces(p) {
+    OFFRES.forEach(function (o) {
+      var x = p[o.f]; if (!x || !isFinite(x.prix)) return;
+      o.prix = x.prix; o.restantes = x.restantes;
+      var l = zone.querySelector('[data-f="' + o.f + '"]'), r = l.querySelector('.r'), t = '';
+      var hausse = o.suivant && o.prix === DEPART[o.f];   /* la hausse annoncée est encore à venir */
+      l.querySelector('.p').textContent = fcfa(o.prix);
+      if (o.restantes === 0) t = hausse ? 'Les ' + x.places + ' places à ' + fcfa(o.prix) + ' sont parties. Bientôt ' + fcfa(o.suivant) + '.' : 'Complet';
+      else if (o.restantes != null) t = (o.restantes > 1 ? 'Plus que ' + o.restantes + ' places' : 'Plus qu\u2019une place') + (hausse ? ' à ' + fcfa(o.prix) + ', ensuite ' + fcfa(o.suivant) : '');
+      r.textContent = t; r.hidden = !t; r.classList.toggle('rare', !!hausse);
+      l.classList.toggle('complet', o.restantes === 0);
+      l.querySelector('input').disabled = o.restantes === 0;
+    });
+    tous('[data-prix]', function (e) { var o = OFFRES.filter(function (x) { return x.f === e.getAttribute('data-prix'); })[0]; if (o) e.textContent = fcfa(o.prix); });
+    var c = libre(choisie) ? choisie : OFFRES.slice().reverse().filter(libre)[0];
+    if (c) choisir(c, false);
+  }
+  fetch('/api/offres-places').then(function (r) { return r.ok ? r.json() : null; }).then(function (p) { if (p) majPlaces(p); }).catch(function () {});
 
   /* carte à gratter */
   (function () {
@@ -652,6 +683,8 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
     function reveler() {
       if (fini) return; fini = true; c.style.opacity = 0; setTimeout(function () { c.style.display = 'none'; }, 400);
       g.classList.add('revele');
+      cible = OFFRES.filter(function (o) { return o.a.indexOf('boule') >= 0 && libre(o); })[0];
+      if (!cible && choisie.a.indexOf('boule') < 0) { $('apres').innerHTML = ''; return; }
       $('apres').innerHTML = choisie.a.indexOf('boule') >= 0 ? '&#10003; Déjà compris dans ta formule.' : '<button type="button" id="prendre">Prendre la formule à ' + fcfa(cible.prix) + ' pour le recevoir</button>';
       var p = $('prendre'); if (p) p.addEventListener('click', function () { choisir(cible, true); $('choix').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     }
@@ -687,6 +720,7 @@ fbq('track', 'ViewContent', { content_name: 'page offres', content_type: 'produc
   function majAjout() {
     var ajout = $('ajout'), i = OFFRES.indexOf(choisie);
     cible = i >= 0 && i < OFFRES.length - 1 ? OFFRES[i + 1] : null;
+    if (cible && !libre(cible)) cible = null;
     $('ajout-c').checked = false;
     if (!cible) { ajout.classList.remove('dispo'); return; }
     $('ajout-t').innerHTML = 'Ajouter <b>' + cible.plus + '</b> pour <b>+ ' + fcfa(cible.prix - choisie.prix) + '</b> seulement';
