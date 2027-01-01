@@ -155,6 +155,40 @@ a{ color: var(--blue-ink); text-decoration: none; }
 
 .rassure{ max-width: 36ch; }
 
+/* ---------- Note vocale, juste au-dessus du bouton du héros ----------
+   Sa voix explique quoi faire si le bouton ne s'ouvre pas dans le
+   navigateur de Facebook ou d'Instagram. Lecteur maison : celui du
+   navigateur change d'un téléphone à l'autre. Le son ne se charge
+   qu'au premier appui (preload none). */
+.note{
+  display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center;
+  width: 100%; max-width: 420px; margin-top: 6px;
+  padding: 14px 18px 14px 14px;
+  background: var(--bg-alt); border-radius: 18px; text-align: left;
+}
+.note-play{
+  width: 52px; height: 52px; border: 0; border-radius: 50%;
+  background: var(--blue); color: #fff; cursor: pointer;
+  display: grid; place-items: center;
+  transition: background-color .2s var(--ease), transform .12s var(--ease);
+}
+.note-play:hover{ background: #0077ed; }
+.note-play:active{ transform: scale(.94); }
+.note-play svg{ width: 22px; height: 22px; }
+.note-play .i-pause{ display: none; }
+.note.is-on .i-play{ display: none; }
+.note.is-on .i-pause{ display: block; }
+.note-txt b{ display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); line-height: 1.25; }
+.note-txt span{ display: block; margin-top: 2px; font-size: 14px; color: var(--ink-2); line-height: 1.3; }
+.note-bar{
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+}
+.note-piste{
+  position: relative; height: 4px; border-radius: 2px; background: var(--hair); cursor: pointer;
+}
+.note-piste i{ position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--blue); }
+.note-temps{ font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
+
 /* ---------- Idées de jeux ----------
    Des illustrations (media/idees/), pas des captures : la section le
    dit. Tuiles arrondies façon icône d'application, comme sur Jouable. */
@@ -358,6 +392,22 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
         <span>Je t'annonce mes lives, où je réponds à tes questions en direct.</span>
       </li>
     </ul>
+
+    <div class="note" id="note">
+      <button class="note-play" type="button" aria-label="Écouter le message de Kalim">
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      </button>
+      <div class="note-txt">
+        <b>Écoute mon message avant de rejoindre</b>
+        <span>Si le bouton ne marche pas chez toi, je t'explique quoi faire.</span>
+      </div>
+      <div class="note-bar">
+        <div class="note-piste" role="progressbar" aria-label="Avancement du message" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <span class="note-temps">1:18</span>
+      </div>
+      <audio preload="none" src="media/note-chaine.mp3"></audio>
+    </div>
 
     <a class="btn btn-lg js-chaine" id="cta-haut" data-mesure="héros" href="#">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
@@ -623,6 +673,52 @@ var LIEN_CHAINE = "https://www.whatsapp.com/channel/0029Vb8XIsmFnSzD0G0r5a2G";
       });
     }, { threshold: 0.25 });
     Array.prototype.forEach.call(vids, function (f) { vvo.observe(f.querySelector("video")); });
+  }
+
+  /* ---------- Note vocale ----------
+     Un appui lance ou met en pause. On peut toucher la barre pour
+     avancer. Une vidéo de la page qui démarre coupe la note, et
+     inversement, pour ne jamais entendre deux voix à la fois. */
+  var note = document.getElementById("note");
+  if (note) {
+    var son = note.querySelector("audio"),
+        piste = note.querySelector(".note-piste"),
+        plein = piste.querySelector("i"),
+        temps = note.querySelector(".note-temps"),
+        DUREE = 78;
+    function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+    function duree() { return isFinite(son.duration) && son.duration > 0 ? son.duration : DUREE; }
+    note.querySelector(".note-play").addEventListener("click", function () {
+      if (son.paused) {
+        Array.prototype.forEach.call(document.querySelectorAll("video"), function (w) {
+          if (!w.paused && !w.muted) w.pause();
+        });
+        var p = son.play(); if (p && p.catch) p.catch(function () {});
+      } else {
+        son.pause();
+      }
+    });
+    son.addEventListener("play", function () { note.classList.add("is-on"); });
+    son.addEventListener("pause", function () { note.classList.remove("is-on"); });
+    son.addEventListener("timeupdate", function () {
+      var pc = Math.min(100, son.currentTime / duree() * 100);
+      plein.style.width = pc + "%";
+      piste.setAttribute("aria-valuenow", Math.round(pc));
+      temps.textContent = mmss(son.currentTime) + " / " + mmss(duree());
+    });
+    son.addEventListener("ended", function () {
+      son.currentTime = 0; plein.style.width = "0";
+      temps.textContent = mmss(duree());
+    });
+    piste.addEventListener("click", function (e) {
+      var r = piste.getBoundingClientRect();
+      var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      son.currentTime = x * duree();
+      if (son.paused) { var p = son.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("video"), function (w) {
+      w.addEventListener("play", function () { if (!w.muted && !son.paused) son.pause(); });
+    });
   }
 
   /* ---------- Barre mobile ---------- */
