@@ -156,38 +156,89 @@ a{ color: var(--blue-ink); text-decoration: none; }
 .rassure{ max-width: 36ch; }
 
 /* ---------- Note vocale, juste au-dessus du bouton du héros ----------
-   Sa voix explique quoi faire si le bouton ne s'ouvre pas dans le
-   navigateur de Facebook ou d'Instagram. Lecteur maison : celui du
-   navigateur change d'un téléphone à l'autre. Le son ne se charge
-   qu'au premier appui (preload none). */
-.note{
-  display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center;
-  width: 100%; max-width: 420px; margin-top: 6px;
-  padding: 14px 18px 14px 14px;
-  background: var(--bg-alt); border-radius: 18px; text-align: left;
+   Présentée comme un vocal reçu sur WhatsApp, pour qu'on la remarque :
+   en-tête vert, fond beige de discussion, bulle blanche, sa photo avec
+   le micro (vert tant qu'on n'a pas écouté, bleu ensuite), l'onde tirée
+   de son vrai audio, la vitesse 1×/1,5×/2× pendant l'écoute. Le son ne
+   se charge qu'au premier appui (preload none). */
+.wa{
+  --wa-c: #00a884;
+  width: 100%; max-width: 400px; margin-top: 8px;
+  border-radius: 18px; overflow: hidden; text-align: left;
+  background: #efeae2; color: #111b21;
+  font-family: "Segoe UI", Helvetica, Arial, var(--font);
+  box-shadow: 0 14px 36px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.05);
 }
-.note-play{
-  width: 52px; height: 52px; border: 0; border-radius: 50%;
-  background: var(--blue); color: #fff; cursor: pointer;
-  display: grid; place-items: center;
-  transition: background-color .2s var(--ease), transform .12s var(--ease);
+.wa.is-lu{ --wa-c: #53bdeb; }
+.wa-tete{ display: flex; align-items: center; gap: 11px; padding: 10px 14px; background: #008069; color: #fff; }
+.wa-tete b{ display: block; font-size: 16.5px; font-weight: 600; line-height: 1.2; }
+.wa-tete small{ display: block; font-size: 13px; line-height: 1.25; opacity: .88; }
+.wa-av{ position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: #dfe5e7; }
+.wa-av img{ display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.wa-fil{ display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px 12px 14px 18px; }
+.wa-msg{
+  position: relative; max-width: 100%;
+  background: #fff; border-radius: 8px;
+  box-shadow: 0 1px .5px rgba(11,20,26,.13);
+  animation: wa-arrive .45s var(--ease) both;
 }
-.note-play:hover{ background: #0077ed; }
-.note-play:active{ transform: scale(.94); }
-.note-play svg{ width: 22px; height: 22px; }
-.note-play .i-pause{ display: none; }
-.note.is-on .i-play{ display: none; }
-.note.is-on .i-pause{ display: block; }
-.note-txt b{ display: block; font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); line-height: 1.25; }
-.note-txt span{ display: block; margin-top: 2px; font-size: 14px; color: var(--ink-2); line-height: 1.3; }
-.note-bar{
-  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center;
+.wa-msg + .wa-msg{ animation-delay: .35s; }
+/* La petite pointe de la première bulle, comme dans une discussion */
+.wa-msg:first-child{ border-top-left-radius: 0; }
+.wa-msg:first-child::before{
+  content: ""; position: absolute; left: -8px; top: 0; width: 8px; height: 13px;
+  background: #fff; clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.note-piste{
-  position: relative; height: 4px; border-radius: 2px; background: var(--hair); cursor: pointer;
+.wa-txt{ padding: 6px 9px 8px; font-size: 15px; line-height: 1.36; }
+.wa-heure{ font-size: 11px; color: #667781; font-variant-numeric: tabular-nums; }
+.wa-txt .wa-heure{ float: right; margin: 9px 0 -5px 12px; }
+
+.wa-vocal{ display: flex; align-items: center; gap: 4px; width: 310px; padding: 7px 10px 5px 8px; }
+.wa-gauche{ position: relative; flex: none; width: 50px; height: 50px; display: grid; place-items: center; }
+.wa-gauche .wa-av{ width: 50px; height: 50px; }
+.wa-micro{
+  position: absolute; right: -4px; bottom: -3px; width: 21px; height: 21px;
+  display: grid; place-items: center; border-radius: 50%; background: #fff; color: var(--wa-c);
 }
-.note-piste i{ position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--blue); }
-.note-temps{ font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 4.2em; text-align: right; }
+.wa-micro svg{ width: 15px; height: 15px; }
+.wa-vitesse{
+  display: none; appearance: none; border: 0; cursor: pointer;
+  padding: 4px 10px; border-radius: 14px; background: #8696a0; color: #fff;
+  font: inherit; font-size: 13.5px; font-weight: 600; line-height: 1.2;
+}
+.wa.is-lance .wa-gauche .wa-av{ display: none; }
+.wa.is-lance .wa-vitesse{ display: block; }
+
+.wa-lire{
+  position: relative; flex: none; appearance: none; border: 0; background: none; cursor: pointer;
+  width: 40px; height: 40px; display: grid; place-items: center; color: #54656f;
+}
+.wa-lire svg{ position: relative; width: 30px; height: 30px; }
+.wa-lire .i-pause{ display: none; }
+.wa.is-on .wa-lire .i-play{ display: none; }
+.wa.is-on .wa-lire .i-pause{ display: block; }
+/* Un halo qui bat tant qu'on n'a pas écouté : c'est là qu'il faut toucher */
+.wa-lire::before{
+  content: ""; position: absolute; inset: 1px; border-radius: 50%;
+  background: rgba(0,168,132,.22); animation: wa-pouls 1.7s infinite ease-in-out;
+}
+.wa.is-lu .wa-lire::before{ display: none; }
+
+.wa-piste{ flex: 1; min-width: 0; padding-top: 8px; }
+.wa-onde{ position: relative; display: flex; align-items: center; gap: 2px; height: 26px; cursor: pointer; }
+.wa-onde i{ flex: 1; min-width: 2px; border-radius: 2px; background: #c4cbcf; }
+.wa-onde i.joue{ background: var(--wa-c); }
+.wa-pt{
+  position: absolute; top: 50%; left: 0; width: 13px; height: 13px;
+  margin: -6.5px 0 0 -6.5px; border-radius: 50%; background: var(--wa-c);
+  pointer-events: none;
+}
+.wa-bas{ display: flex; justify-content: space-between; margin-top: 3px; }
+.wa-duree{ font-size: 11.5px; color: #667781; font-variant-numeric: tabular-nums; }
+
+@keyframes wa-arrive{ from{ opacity: 0; transform: translateY(8px); } }
+@keyframes wa-pouls{ 0%, 100%{ transform: scale(.85); opacity: .9; } 50%{ transform: scale(1.18); opacity: .25; } }
+@media (prefers-reduced-motion: reduce){ .wa-msg, .wa-lire::before{ animation: none; } }
 
 /* ---------- Idées de jeux ----------
    Des illustrations (media/idees/), pas des captures : la section le
@@ -393,18 +444,27 @@ src="https://www.facebook.com/tr?id=4451955808377862&ev=PageView&noscript=1"
       </li>
     </ul>
 
-    <div class="note" id="note">
-      <button class="note-play" type="button" aria-label="Écouter le message de Kalim">
-        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-      </button>
-      <div class="note-txt">
-        <b>Écoute mon message avant de rejoindre</b>
-        <span>Si le bouton ne marche pas chez toi, je t'explique quoi faire.</span>
+    <div class="wa" id="note">
+      <div class="wa-tete">
+        <span class="wa-av"><img src="media/kalim-avatar.jpg" alt="" width="40" height="40"></span>
+        <div><b>Kalim</b><small>message vocal, 1 min 18</small></div>
       </div>
-      <div class="note-bar">
-        <div class="note-piste" role="progressbar" aria-label="Avancement du message" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
-        <span class="note-temps">1:18</span>
+      <div class="wa-fil">
+        <div class="wa-msg wa-txt">Écoute ce vocal avant de rejoindre la chaîne. Si le bouton ne marche pas chez toi, je t'explique quoi faire.<span class="wa-heure">05:28</span></div>
+        <div class="wa-msg wa-vocal">
+          <div class="wa-gauche">
+            <span class="wa-av"><img src="media/kalim-avatar.jpg" alt="" width="50" height="50"><i class="wa-micro"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></i></span>
+            <button class="wa-vitesse" type="button" aria-label="Changer la vitesse de lecture">1×</button>
+          </div>
+          <button class="wa-lire" type="button" aria-label="Écouter le message vocal de Kalim">
+            <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11.13-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+            <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z"/></svg>
+          </button>
+          <div class="wa-piste">
+            <div class="wa-onde" role="progressbar" aria-label="Avancement du vocal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i style="height:8px"></i><i style="height:21px"></i><i style="height:15px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:16px"></i><i style="height:19px"></i><i style="height:7px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:10px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:7px"></i><i style="height:21px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:18px"></i><i style="height:9px"></i><i style="height:21px"></i><i style="height:9px"></i><i style="height:8px"></i><i style="height:15px"></i><i style="height:11px"></i><i style="height:4px"></i><i style="height:11px"></i><i style="height:21px"></i><i style="height:8px"></i><i style="height:9px"></i><i style="height:6px"></i><i style="height:20px"></i><i style="height:9px"></i><i style="height:19px"></i><i style="height:20px"></i><i style="height:13px"></i><i style="height:4px"></i><i style="height:12px"></i><i style="height:4px"></i><span class="wa-pt"></span></div>
+            <div class="wa-bas"><span class="wa-duree">1:18</span><span class="wa-heure">05:28</span></div>
+          </div>
+        </div>
       </div>
       <audio preload="none" src="media/note-chaine.mp3"></audio>
     </div>
@@ -675,46 +735,57 @@ var LIEN_CHAINE = "https://www.whatsapp.com/channel/0029Vb8XIsmFnSzD0G0r5a2G";
     Array.prototype.forEach.call(vids, function (f) { vvo.observe(f.querySelector("video")); });
   }
 
-  /* ---------- Note vocale ----------
-     Un appui lance ou met en pause. On peut toucher la barre pour
-     avancer. Une vidéo de la page qui démarre coupe la note, et
-     inversement, pour ne jamais entendre deux voix à la fois. */
+  /* ---------- Note vocale (façon vocal WhatsApp) ----------
+     Un appui lance ou met en pause. On touche l'onde pour avancer. La
+     pastille 1× remplace la photo pendant l'écoute, comme sur WhatsApp.
+     Une vidéo de la page qui démarre coupe la note, et inversement,
+     pour ne jamais entendre deux voix à la fois. */
   var note = document.getElementById("note");
   if (note) {
     var son = note.querySelector("audio"),
-        piste = note.querySelector(".note-piste"),
-        plein = piste.querySelector("i"),
-        temps = note.querySelector(".note-temps"),
-        DUREE = 78;
+        onde = note.querySelector(".wa-onde"),
+        barres = onde.querySelectorAll("i"),
+        pt = note.querySelector(".wa-pt"),
+        duree = note.querySelector(".wa-duree"),
+        vitesse = note.querySelector(".wa-vitesse"),
+        DUREE = 78, VITESSES = [1, 1.5, 2], NOMS = ["1×", "1,5×", "2×"], iv = 0;
     function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
-    function duree() { return isFinite(son.duration) && son.duration > 0 ? son.duration : DUREE; }
-    note.querySelector(".note-play").addEventListener("click", function () {
-      if (son.paused) {
-        Array.prototype.forEach.call(document.querySelectorAll("video"), function (w) {
-          if (!w.paused && !w.muted) w.pause();
-        });
-        var p = son.play(); if (p && p.catch) p.catch(function () {});
-      } else {
-        son.pause();
-      }
+    function total() { return isFinite(son.duration) && son.duration > 0 ? son.duration : DUREE; }
+    function lance() {
+      Array.prototype.forEach.call(document.querySelectorAll("video"), function (w) {
+        if (!w.paused && !w.muted) w.pause();
+      });
+      son.playbackRate = VITESSES[iv];
+      var p = son.play(); if (p && p.catch) p.catch(function () {});
+    }
+    function dessine() {
+      var x = Math.min(1, son.currentTime / total()), n = Math.round(x * barres.length);
+      pt.style.left = (x * 100) + "%";
+      for (var i = 0; i < barres.length; i++) barres[i].classList.toggle("joue", i < n);
+      onde.setAttribute("aria-valuenow", Math.round(x * 100));
+      duree.textContent = mmss(son.currentTime > 0 ? son.currentTime : total());
+    }
+    note.querySelector(".wa-lire").addEventListener("click", function () {
+      if (son.paused) lance(); else son.pause();
     });
-    son.addEventListener("play", function () { note.classList.add("is-on"); });
+    son.addEventListener("play", function () { note.classList.add("is-on", "is-lu", "is-lance"); });
     son.addEventListener("pause", function () { note.classList.remove("is-on"); });
-    son.addEventListener("timeupdate", function () {
-      var pc = Math.min(100, son.currentTime / duree() * 100);
-      plein.style.width = pc + "%";
-      piste.setAttribute("aria-valuenow", Math.round(pc));
-      temps.textContent = mmss(son.currentTime) + " / " + mmss(duree());
-    });
+    son.addEventListener("timeupdate", dessine);
     son.addEventListener("ended", function () {
-      son.currentTime = 0; plein.style.width = "0";
-      temps.textContent = mmss(duree());
+      note.classList.remove("is-lance");
+      son.currentTime = 0; dessine();
     });
-    piste.addEventListener("click", function (e) {
-      var r = piste.getBoundingClientRect();
+    onde.addEventListener("click", function (e) {
+      var r = onde.getBoundingClientRect();
       var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      son.currentTime = x * duree();
-      if (son.paused) { var p = son.play(); if (p && p.catch) p.catch(function () {}); }
+      son.currentTime = x * total();
+      if (son.paused) lance();
+      dessine();
+    });
+    vitesse.addEventListener("click", function () {
+      iv = (iv + 1) % VITESSES.length;
+      son.playbackRate = VITESSES[iv];
+      vitesse.textContent = NOMS[iv];
     });
     Array.prototype.forEach.call(document.querySelectorAll("video"), function (w) {
       w.addEventListener("play", function () { if (!w.muted && !son.paused) son.pause(); });
