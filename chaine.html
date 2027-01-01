@@ -352,8 +352,8 @@ footer p{ margin: 0 0 14px; }
 @media (min-width: 900px){ footer{ padding-bottom: 46px; } }
 
 /* ---------- Barre mobile ----------
-   Elle monte quand le bouton du héros sort de l'écran, et redescend
-   quand le bouton du bas est visible : jamais deux boutons à la fois. */
+   Toujours visible en bas de l'écran, dès l'arrivée sur la page :
+   le bouton pour rejoindre ne quitte jamais l'écran du téléphone. */
 .dock{
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
   padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom));
@@ -362,9 +362,7 @@ footer p{ margin: 0 0 14px; }
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border-top: 1px solid rgba(0,0,0,.1);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  transform: translateY(105%); transition: transform .4s var(--ease);
 }
-.dock.is-up{ transform: translateY(0); }
 .dock-l{ display: flex; flex-direction: column; line-height: 1.25; }
 .dock-l b{ font-size: 16px; font-weight: 600; }
 .dock-l span{ font-size: 12px; color: var(--ink-3); }
@@ -792,21 +790,7 @@ var LIEN_CHAINE = "https://www.whatsapp.com/channel/0029Vb8XIsmFnSzD0G0r5a2G";
     });
   }
 
-  /* ---------- Barre mobile ---------- */
-  var dock = document.getElementById("dock");
-  var haut = document.getElementById("cta-haut"), bas = document.getElementById("cta-bas");
-  if ("IntersectionObserver" in window) {
-    var visibles = { haut: true, bas: false };
-    var dio = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { visibles[en.target === haut ? "haut" : "bas"] = en.isIntersecting; });
-      /* Au-dessus du bouton du héros (on n'y est pas encore arrivé), la
-         barre reste cachée : seule la sortie par le haut la fait monter. */
-      var depasse = !visibles.haut && haut.getBoundingClientRect().bottom < 0;
-      dock.classList.toggle("is-up", depasse && !visibles.bas);
-    }, { threshold: 0 });
-    dio.observe(haut);
-    dio.observe(bas);
-  }
+  /* La barre mobile est fixe et toujours visible (CSS seul). */
 })();
 </script>
 </body>
